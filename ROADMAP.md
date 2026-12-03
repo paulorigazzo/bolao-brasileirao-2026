@@ -5,7 +5,7 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 ## Referência atual
 
 - Versão funcional: `v6.61.6`.
-- 🟡 Candidata em revisão: progresso ADM com leitura paginada e conferência de completude acima de 1.000 registros. [Nota v6.61.6](docs/releases/v6.61.6-progresso-adm-paginado.md).
+- ✅ Entregue na v6.61.6 (PR #295): progresso ADM com leitura paginada e conferência de completude acima de 1.000 registros. [Nota v6.61.6](docs/releases/v6.61.6-progresso-adm-paginado.md).
 - Logo permanente RIGAZZO, ícones e abertura atualizados. [Nota v6.61.4](docs/releases/v6.61.4-logo-rigazzo.md).
 - Situação da rodada mostra a quantidade por palpitar nos cards de participantes. [Nota v6.61.3](docs/releases/v6.61.3-adm-palpites-por-palpitar.md).
 - Terceiro card dos Destaques do Bolão: recorde por rodada quando a liderança ainda não pode ser exibida. [Nota v6.61.2](docs/releases/v6.61.2-terceiro-card-destaques.md).
@@ -169,6 +169,7 @@ Princípio: o sistema calcula os fatos; a IA apenas explica dados autorizados e 
 
 ## Preparação da temporada 2027
 
+- 🟡 Preparação iniciada em 03/12/2026: [especificação, inventário e acompanhamento](docs/process/INVENTARIO_PREPARACAO_2027.md). Backup inicial autorizado, exportado e restaurado em laboratório isolado: 71 tabelas equivalentes e relatórios das cinco ligas gerados; Standard reconciliada com checkpoint 38. Resultados e rankings finais confirmados pelo responsável. Deploy ativo e metadados Netlify/Auth conferidos. Recuperação independente dos segredos externos e backup final do corte pendentes. Responsável confirmou manter 5 pontos para empates corretos com placar diferente. Progresso ADM corrigido e publicado na v6.61.6 (PR #295). Nenhuma limpeza executada. Próxima adaptação funcional: pontuação por temporada, preservando 2026.
 - 🔵 Direção aprovada: reutilizar este aplicativo, o Supabase atual e suas tabelas; começar a competição de 2027 com dados zerados e novo cadastro dos participantes.
 - 🔵 Encerrar 2026, fazer backup completo e testar restauração antes da limpeza; histórico preservado fora do app de 2027.
 - 🔵 Preparar inventário e procedimento de limpeza, incluindo vínculos, caches, logs, snapshots e checkpoints protegidos; atualizar calendário, clubes, integração e configuração anual.
