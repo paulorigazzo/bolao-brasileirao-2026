@@ -1,3 +1,7 @@
+# v6.61.6 — Progresso completo na ADM
+
+- Evita falsas pendências quando a consulta de progresso ultrapassa 1.000 palpites. Confere páginas, total e duplicidades antes de usar os registros. [Escopo e validação](docs/releases/v6.61.6-progresso-adm-paginado.md).
+
 # v6.61.5 — Abertura mais leve
 
 - Prioriza a tela de destino e carrega os detalhes das partidas conforme o uso. [Nota da entrega](docs/releases/v6.61.5-abertura-mais-leve.md).
