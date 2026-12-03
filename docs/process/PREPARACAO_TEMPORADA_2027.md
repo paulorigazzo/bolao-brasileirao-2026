@@ -8,14 +8,21 @@ Decisões confirmadas pelo responsável em 17/10/2026. A aprovação desta entre
 
 Base: [DEC-2026-066](../ai/DECISION_LOG.md#dec-2026-066--preparação-de-2027-no-supabase-atual), [ligas com palpites compartilhados](../architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md), [recuperação competitiva](../architecture/RECUPERACAO_COMPETITIVA.md) e [roadmap](../../ROADMAP.md).
 
+### Acompanhamento — 03/12/2026
+
+Atualização posterior ao inventário inicial: **backup do banco exportado e restaurado no laboratório isolado**, com 71 tabelas equivalentes, estrutura conferida e relatórios das cinco ligas gerados. [Evidências e pendências](INVENTARIO_PREPARACAO_2027.md#backup-inicial-restaurado--03122026): resultados e rankings finais confirmados pelo responsável; deploy ativo e metadados externos conferidos; preservação independente de segredos externos e backup final do corte permanecem pendentes. Nenhuma limpeza autorizada.
+
+Preparação iniciada pela entrega de [especificação inicial e inventário](INVENTARIO_PREPARACAO_2027.md), em revisão documental. Consultas somente de leitura confirmaram 380 jogos encerrados, 3.374 palpites, snapshots completos e checkpoint final reconciliado. Essa fotografia precedeu o backup, a restauração e os relatórios, posteriormente concluídos. O corte ainda não foi executado. A temporada segue ativa no banco. A divergência D01 sobre empates foi resolvida pelo responsável em 03/12: **manter 5 pontos para empate correto com placar diferente**, preservando o cálculo atual do cliente e do banco. A descrição anterior de 1 ponto para esse caso foi corrigida abaixo; 1 ponto total continua aprovado para placar exato invertido em 2027. Nenhuma regra de pontuação de 2026 foi alterada. O progresso ADM recebeu a correção publicada na v6.61.6 (PR #295).
+
 ## Decisões aprovadas
 
 | Tema | Decisão |
 | --- | --- |
 | Ambiente | Reutilizar o app, o Supabase atual e suas tabelas, funções e políticas, com adaptações específicas aprovadas. |
 | Histórico | Preservar 2026 em backup técnico restaurável e relatórios finais legíveis, fora do app de 2027. |
+| Local do backup | Decisão de 03/12/2026: manter somente uma cópia na pasta privada `C:\Users\user\OneDrive\Documents\Bolao_2026\Backup_2026`, ao lado do repositório, fora do Git e da área publicada. Segundo destino dispensado explicitamente pelo responsável; manter integridade e restauração testada como condições para o corte. |
 | Dados iniciais | Jogos, palpites, resultados, ranking e estatísticas sem resíduos competitivos de 2026; carregar somente os jogos oficiais de 2027 disponíveis. |
-| Pontuação | Manter 10 pontos por exato, 5 por vencedor e saldo, 3 por vencedor e 1 por empate correto com placar diferente. Acrescentar 1 ponto total por placar exato invertido, sem acumulação, desde a rodada 1 de 2027. |
+| Pontuação | Manter 10 pontos por exato, 5 por vencedor e saldo e também por empate correto com placar diferente, e 3 por vencedor. Empates diferentes continuam com 5 conforme decisão de 03/12/2026, preservando o cálculo atual. Acrescentar 1 ponto total por placar exato invertido, sem acumulação, desde a rodada 1 de 2027. |
 | Fechamento | Manter 30 minutos antes de cada partida. |
 | Desempates e exceções | Preservar o comportamento atual para desempates, adiamentos, cancelamentos e correções oficiais; explicitá-lo no regulamento. |
 | Ligas | Iniciar apenas com a Liga Standard. Outras serão criadas conforme a necessidade durante 2027, sem transportar membros automaticamente. |
@@ -28,7 +35,7 @@ Base: [DEC-2026-066](../ai/DECISION_LOG.md#dec-2026-066--preparação-de-2027-no
 | Corte | Após encerrar 2026, testar restauração, aprovar ensaio e obter autorização específica para limpeza e publicação. |
 | Custos | Qualquer custo adicional exige apresentação de valor, finalidade e aprovação prévia. |
 
-Exemplos para o regulamento e os testes: resultado 2 × 1 e palpite 1 × 2 devem render 1 ponto total; palpite 2 × 1 continua rendendo 10. Empates não geram categoria adicional: resultado e palpite 1 × 1 continuam sendo exato de 10 pontos. A nova regra não altera 2026 nem autoriza recalcular seu histórico.
+Exemplos para o regulamento e os testes: resultado 2 × 1 e palpite 1 × 2 devem render 1 ponto total; palpite 2 × 1 continua rendendo 10. Empates não geram categoria adicional: resultado e palpite 1 × 1 continuam sendo exato de 10 pontos; palpite 0 × 0 para resultado 1 × 1 mantém 5 pontos. A nova regra não altera 2026 nem autoriza recalcular seu histórico.
 
 ## Escopo, risco e preservações
 
@@ -40,6 +47,7 @@ Preservar identidade visual, mobile-first, acessibilidade, desempenho, palpites 
 
 - [ ] Transformar as decisões acima em especificação verificável do regulamento, cadastro, ligas e abertura.
 - [ ] Conferir as regras vigentes no código e no banco; documentar divergências antes de implementar.
+- [x] Resolver D01 sobre pontuação dos empates diferentes: responsável confirmou manter 5 em 03/12/2026; descrição do plano alinhada. Homologação dos cálculos/testes permanece para a entrega funcional, sem recalcular 2026.
 - [ ] Designar responsável por execução, conferência, recuperação e aprovação; o responsável humano decide os portões.
 - [ ] Separar entregas documentais, adaptação anual, regulamento, integração e roteiro de corte, com branches e aprovações próprias.
 - [ ] Definir marcos de execução, sem presumir datas, clubes ou disponibilidade da tabela de 2027.
@@ -49,6 +57,7 @@ Saída: especificações por entrega, dependências, critérios e responsáveis 
 ## Fase 2 — Atualizar o inventário e a matriz de tratamento
 
 - [ ] Usar o [inventário histórico](../architecture/R03_INVENTARIO_ORIGEM_2026.md) apenas como ponto de partida; atualizar catálogo e volumes agregados com evidência atual, sem expor dados pessoais.
+- [x] Produzir a primeira fotografia de metadados e volumes atuais: [inventário de 03/12/2026](INVENTARIO_PREPARACAO_2027.md). Revalidar antes do backup/corte; revisão desta entrega e fechamento das pendências não equivalem à conclusão integral da fase.
 - [ ] Confrontar repositório e ambiente real: schemas, tabelas, views, RPCs, políticas, grants, triggers, chaves e dependências.
 - [ ] Classificar cada objeto como preservar, arquivar, limpar ou recriar, com justificativa e conferência prevista.
 - [ ] Incluir jogos, palpites, participantes, autorizações, Auth, sessões, temporadas, ligas, membros e designações.
@@ -82,7 +91,7 @@ Com 30 participantes e 380 jogos, o cenário de participação completa contém 
 | Ranking oficial, provisório, movimentação e contagem de palpites por liga | Agregações no banco retornam uma linha por participante, cerca de 30, embora processem milhares de palpites. | Comparar totais com referência independente; não confundir limite de resposta com limite do cálculo SQL. |
 | Meus palpites | Até 380 por participante na temporada; consulta sem paginação. | Confirmar isolamento anual e quantidade completa após o corte. |
 | Jogos, caches de eventos e detalhes | Até 380 linhas por conjunto no modelo de uma temporada; eventos e jogadores ficam dentro do conteúdo de cada jogo. | Conferir limpeza e escopo anual; reavaliar se passar a haver histórico de várias temporadas no mesmo conjunto. |
-| Progresso administrativo | Consulta sem paginação aos jogos da rodada atual e das rodadas pendentes anteriores; pode superar 1.000 com 34 jogos preenchidos por 30 participantes. | Revisar paginação ou divisão da consulta por conjuntos limitados antes da abertura; ensaiar muitas pendências sem omitir palpites nem criar falsas pendências. |
+| Progresso administrativo | Corrigido na v6.61.6: páginas de 500, ordenação estável, contagem exata e rejeição de leitura incompleta, duplicada ou com total alterado. | PR #295 publicado; testes de fronteiras, 11.400 palpites, 34 jogos × 30 participantes e falha/recuperação. Demais itens de CA13 pendentes. [Evidências](../releases/v6.61.6-progresso-adm-paginado.md). |
 | Acompanhamento de notificações dos participantes e do ADM | Ambas as fontes usam páginas de 500, ordenadas por ID, com falha explícita para volume excessivo. Com um aparelho por participante, os três tipos em 38 rodadas podem gerar até 3.420 trabalhos (30 × 38 × 3), além dos controles. | Validar totais completos e filtros com múltiplos aparelhos; aferir tempo de resposta, pois o servidor agrega o histórico antes de paginar a apresentação. |
 | Processamento de automáticos e consolidados | Seleção e cálculos no banco; reservas de até 100 trabalhos por execução. O histórico total pode superar 1.000 sem ser transferido integralmente ao processador. | Testar processamento de todos os lotes, concorrência, tentativas e continuidade; conferir a nova pontuação nos resumos. |
 | Designações de participantes às ligas | RPC sem paginação retorna também histórico; o limite de 30 ativos não limita o acúmulo de designações. | Medir projeção e tratar completude da consulta quando ultrapassar 1.000, sem depender apenas da quantidade de usuários. |
@@ -91,23 +100,29 @@ Com 30 participantes e 380 jogos, o cenário de participação completa contém 
 | Modo legado de contingência | Desativado; `loadLegacyCompetitiveContext` lê palpites encerrados em uma única consulta sem paginação. | Não reativar para 2027 sem corrigir e homologar essa leitura; não tratá-lo como recuperação segura do histórico completo. |
 | Auditorias de ligas | RPCs limitam intencionalmente as listagens aos 100 registros recentes. | Documentar que a tela não é exportação integral e preservar todo o histórico pelo backup. |
 | Diagnóstico e recuperação | Contagens exatas e agregações no banco não exigem transferir todas as linhas; os logs recentes têm limite intencional. | Conferir resultados agregados e não usar essas telas como cópia integral dos registros. |
-| Backup e exportação | O procedimento completo ainda será definido; uma consulta REST única pode omitir registros de tabelas públicas e privadas. | Comprovar extração e restauração integrais com contagens por objeto, sem tratar o exportador sintético existente como backup. |
+| Backup e exportação | Backup inicial integral por pg_dump e restauração isolada concluídos; procedimento do corte pendente; uma consulta REST única pode omitir registros de tabelas públicas e privadas. | Comprovar extração e restauração integrais com contagens por objeto, sem tratar o exportador sintético existente como backup. |
 
 Fontes do código: [palpites paginados](../../js/league-public-picks.js), [consumidores do app](../../js/app.js), [progresso ADM](../../js/admin-pick-progress.js), [paginação de notificações](../../netlify/functions/_admin-notifications.mjs) e [status de comunicação](../../netlify/functions/status-comunicacao-participantes.mjs). A [release v6.51.4](../releases/v6.51.4-palpites-encerrados-completos.md) registra a correção do histórico de palpites; preservar sua cobertura de regressão.
 
 ## Fase 3 — Preparar e testar a preservação de 2026
 
-- [ ] Definir pacote de backup: estrutura e dados, schemas privados, tratamento de Auth, Storage se utilizado, configurações necessárias, versão do código e referência de deploy.
-- [ ] Definir locais privados para cópia principal e segunda cópia, acesso, retenção e responsável. Manter arquivos sensíveis fora do Git.
-- [ ] Preparar relatórios legíveis dos resultados e rankings finais das ligas, com critérios de desempate.
-- [ ] Restaurar uma cópia em ambiente isolado, sem sincronizações, notificações ou escritas no ambiente real.
-- [ ] Verificar contagens, relacionamentos, permissões, resultados, palpites e equivalência dos rankings; registrar tempo e limitações da recuperação.
-- [ ] Conferir extração integral de `push_subscriptions`, `push_automaticos` e `push_consolidados_adm`, incluindo marcadores, reservas e autorreferências; restaurar sem executar filas nem enviar notificações.
+- [ ] Completar pacote de recuperação independente: banco e código preservados; deploy ativo e metadados Netlify/Auth conferidos em 03/12. Disponibilização segura de segredos externos ainda pendente. [Registro operacional](INVENTARIO_PREPARACAO_2027.md#deploy-e-configurações-externas-conferidos--03122026).
+- [x] Definir destino: pasta privada `Backup_2026` no OneDrive, fora do repositório; criada em 03/12/2026 e utilizada para o pacote privado validado. Responsável dispensou segundo destino.
+- [x] Preparar ferramentas e laboratório local isolado; teste de exportação/restauração com três registros fictícios aprovado em 03/12/2026. [Evidências e limitações](INVENTARIO_PREPARACAO_2027.md#preparação-local-autorizada--03122026). Não substitui o ensaio integral com o backup real.
+- [x] Conferir acesso local restrito, hashes e sincronização do pacote no OneDrive, mantendo arquivos sensíveis fora do Git.
+- [ ] Conferir compartilhamento na nuvem e retenção; recuperação a partir da nuvem ainda não ensaiada.
+- Em 03/12, conexão segura, exportação real, restauração e sincronização concluídas após autorização específica. Código arquivado na v6.61.5; considerar também a publicação posterior da v6.61.6 no pacote final do corte. [Estado detalhado](INVENTARIO_PREPARACAO_2027.md#backup-inicial-restaurado--03122026).
+- [x] Preparar relatórios legíveis dos resultados e rankings finais das ligas, com critérios de desempate. Gerados no pacote privado e confirmados pelo responsável em 03/12/2026.
+- [x] Restaurar uma cópia em ambiente isolado, sem sincronizações, notificações ou escritas no ambiente real. Banco inicial restaurado em 03/12; serviços externos não conectados.
+- [x] Verificar contagens, relacionamentos, permissões, resultados, palpites e equivalência dos rankings. 71 tabelas idênticas, estruturas conferidas e Standard reconciliada com checkpoint 38; [evidências e limitações](INVENTARIO_PREPARACAO_2027.md#backup-inicial-restaurado--03122026). Exportação em aproximadamente 113 segundos; medir separadamente a restauração no ensaio do corte.
+- [x] Conferir extração integral de `push_subscriptions`, `push_automaticos` e `push_consolidados_adm`, incluindo marcadores, reservas e autorreferências; restaurar sem executar filas nem enviar notificações. Contagem e checksum conferem na cópia inicial.
 - [ ] Preparar o procedimento do backup final após suspender escritas na janela de corte; definir sua verificação antes da limpeza.
 
 Portão: restauração comprovada. Snapshots competitivos, exportador sintético e existência de um arquivo de backup não substituem a restauração testada do pacote completo. Confirmar capacidades e limitações atuais do serviço antes de escolher ferramentas e comandos.
 
 ## Fase 4 — Adaptar o aplicativo e homologar 2027
+
+- [x] Corrigir completude do progresso ADM acima de 1.000 registros: v6.61.6 publicada, PR #295 integrado. Demais leituras e homologação integral CA13 permanecem pendentes.
 
 - [ ] Atualizar configuração anual, contexto de temporada e Liga Standard, incluindo filtros e RPCs presos a 2026.
 - [ ] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador.
@@ -191,7 +206,7 @@ Portão: ensaio aprovado pelo responsável, restauração comprovada e nenhuma p
 
 | ID | Critério | Evidência exigida antes da conclusão |
 | --- | --- | --- |
-| CA01 | Histórico de 2026 preservado e recuperável | Restauração isolada, comparação de contagens, relações e rankings; relatórios finais e duas cópias verificadas. |
+| CA01 | Histórico de 2026 preservado e recuperável | Restauração isolada, comparação de contagens, relações e rankings; relatórios finais e integridade do backup no destino único aprovado do OneDrive, com sincronização conferida. Segundo local dispensado por decisão de 03/12/2026. |
 | CA02 | Nenhum resíduo competitivo ou operacional incompatível em 2027 | Matriz de tratamento executada e consultas de integridade por objeto, incluindo schemas privados e caches. |
 | CA03 | Novo cadastro, aprovação, limite de 30 e único administrador | Jornadas completas, tentativa do 31º participante e recuperação administrativa testada. |
 | CA04 | Contas e sessões antigas não recuperam permissões | Testes negativos com sessão antiga, usuário pendente, inativo, comum e sem sessão, inclusive escrita direta e RPCs aplicáveis. |
@@ -216,7 +231,7 @@ As futuras entregas podem envolver `js/config.js`, `js/app.js`, contexto de liga
 
 ## Pendências obrigatórias antes do corte
 
-- [ ] Definir locais privados das duas cópias, acesso e retenção do backup.
+- [ ] Conferir acesso, retenção, integridade e sincronização do backup no destino único aprovado do OneDrive.
 - [ ] Confirmar disponibilidade do endereço preferido; se indisponível, obter decisão sobre alternativa sem ano.
 - [ ] Definir data e duração da manutenção após o encerramento de 2026.
 - [ ] Concluir inventário, planos técnicos, restauração, ensaio e evidências de prontidão.
