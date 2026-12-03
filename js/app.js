@@ -38,7 +38,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.61.5";
+const APP_VERSION = "6.61.6";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -4497,10 +4497,11 @@ function buildAdminSnapshot(){
   const now=Date.now();
   const roundFinished=games.length>0 && games.every(isFinished);
   const roundClosed=games.length>0 && games.every(game=>locked(game));
-  return {round,games,participants,completed,pending,openGames,actionablePending,closeAt,remaining:closeAt?closeAt-now:null,roundFinished,roundClosed,updatedAt:now};
+  return {round,games,participants,completed,pending,openGames,actionablePending,closeAt,remaining:closeAt?closeAt-now:null,roundFinished,roundClosed,updatedAt:now,progressAvailable:state.adminProgressAvailable!==false};
 }
 
 function adminState(snapshot){
+  if(snapshot.progressAvailable===false) return {key:"error",label:"Progresso indisponível",title:"Não foi possível confirmar os palpites da rodada.",description:"Atualize a ADM antes de conferir pendências ou preparar lembretes.",action:"refresh"};
   const pending=snapshot.actionablePending;
   if(!snapshot.games.length) return {key:"error",label:"Sem jogos",title:"Não há jogos cadastrados para a rodada atual.",description:"Verifique a sincronização dos jogos.",action:"refresh"};
   if(snapshot.roundFinished) return {key:"finished",label:"Ranking atualizado",title:"A rodada foi finalizada.",description:"Os resultados já podem ser consultados no ranking.",action:"ranking"};
@@ -4526,6 +4527,7 @@ function sortAdminPendingParticipants(participants,mode="name"){
 
 function renderAdminControlCenter(snapshot=state.adminSnapshot || buildAdminSnapshot()){
   if(!isAdminUser() || !$("adminControlCenter")) return;
+  const progressAvailable=snapshot.progressAvailable!==false;
   const completed=snapshot.participants.length-snapshot.actionablePending.length;
   const totalParticipants=snapshot.participants.length;
   const pending=snapshot.actionablePending.length;
@@ -4533,8 +4535,8 @@ function renderAdminControlCenter(snapshot=state.adminSnapshot || buildAdminSnap
   const totalGames=snapshot.games.length;
   const live=snapshot.games.filter(game=>adminGamePhase(game)==="live").length;
   const active=(state.authorizedParticipants||[]).filter(item=>item.ativo!==false).length || totalParticipants;
-  $("adminControlPicks").textContent=`${completed}/${totalParticipants || 0} em dia`;
-  $("adminControlPicksHint").textContent=pending?`${pending} pendente${pending===1?"":"s"}`:"Nenhuma pendência";
+  $("adminControlPicks").textContent=progressAvailable?`${completed}/${totalParticipants || 0} em dia`:"Indisponível";
+  $("adminControlPicksHint").textContent=progressAvailable?(pending?`${pending} pendente${pending===1?"":"s"}`:"Nenhuma pendência"):"Atualize a ADM";
   $("adminControlGames").textContent=`${finished}/${totalGames || 0} encerrados`;
   $("adminControlGamesHint").textContent=live?`${live} jogo${live===1?"":"s"} ao vivo`:snapshot.roundFinished?"Rodada concluída":`Rodada ${snapshot.round}`;
   $("adminControlParticipants").textContent=`${active} ativo${active===1?"":"s"}`;
@@ -4551,18 +4553,20 @@ function renderAdminControlCenter(snapshot=state.adminSnapshot || buildAdminSnap
     badge.textContent=pending?`${pending} pendência${pending===1?"":"s"} na liga`:"Diagnóstico em verificação";
     badge.className=`admin-control-center-badge ${pending?"is-warning":"is-checking"}`;
   }
+  if(!progressAvailable){badge.textContent="Progresso indisponível";badge.className="admin-control-center-badge is-warning";}
   $("adminControlDeadline").textContent=snapshot.closeAt?`${formatRemaining(snapshot.closeAt-Date.now())} · ${formatDate(snapshot.closeAt)}`:snapshot.roundClosed||snapshot.roundFinished?"Palpites encerrados":"Sem fechamento previsto";
   const view=adminState(snapshot);
   $("adminControlCenterSummary").textContent=view.title;
   $("adminControlUpdatedAt").textContent=`Atualizado às ${new Date(snapshot.updatedAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
   const action=$("adminControlPrimaryAction");
-  action.textContent=pending?`Ver ${pending} pendência${pending===1?"":"s"}`:"Ver situação da rodada";
-  action.dataset.adminTarget=pending?"adminAttentionCard":"adminRoundCard";
+  action.textContent=!progressAvailable?"Verificar progresso":pending?`Ver ${pending} pendência${pending===1?"":"s"}`:"Ver situação da rodada";
+  action.dataset.adminTarget=!progressAvailable||pending?"adminAttentionCard":"adminRoundCard";
 }
 
 function renderAdminAttention(){
   if(!isAdminUser()) return;
   const snapshot=buildAdminSnapshot();
+  const progressAvailable=snapshot.progressAvailable!==false;
   state.adminSnapshot=snapshot;
   const view=adminState(snapshot);
   const card=$("adminAttentionCard");
@@ -4572,7 +4576,7 @@ function renderAdminAttention(){
   $("adminRoundContext").textContent=`${activeLeagueName(state.activeLeague)} • Rodada ${snapshot.round} • ${snapshot.games.length} jogo${snapshot.games.length===1?"":"s"}`;
 
   const completedCount=snapshot.participants.length-snapshot.actionablePending.length;
-  const participantSummary=`<div class="admin-participant-summary ${snapshot.actionablePending.length?'has-pending':'is-complete'}"><span class="admin-participant-summary-label">Em dia nos jogos abertos</span><strong aria-label="${completedCount} de ${snapshot.participants.length} participantes em dia">${completedCount}<small>/${snapshot.participants.length}</small></strong></div>`;
+  const participantSummary=progressAvailable?`<div class="admin-participant-summary ${snapshot.actionablePending.length?'has-pending':'is-complete'}"><span class="admin-participant-summary-label">Em dia nos jogos abertos</span><strong aria-label="${completedCount} de ${snapshot.participants.length} participantes em dia">${completedCount}<small>/${snapshot.participants.length}</small></strong></div>`:"";
   const participantCard=item=>{
     const pct=item.total?Math.min(100,Math.round(item.count/item.total*100)):0;
     const isComplete=!snapshot.actionablePending.includes(item);
@@ -4588,17 +4592,17 @@ function renderAdminAttention(){
     const pushButton=`<button type="button" class="secondary admin-attention-push" data-attention-push-user="${escapeHtml(pushUser?.user_id||"")}" ${pushEnabled?"":"disabled"} title="${pushTitle}" aria-label="${pushTitle}">🔔 <span>Notificação</span></button>`;
     return `<article class="admin-pending-person status-${item.status}"><button class="admin-pending-detail" type="button" data-admin-participant-detail="${escapeHtml(item.email)}" aria-label="Ver detalhes dos palpites de ${escapeHtml(item.name)}"><div class="admin-person-row"><strong>${icon} ${escapeHtml(item.name)}</strong><span>${item.count}/${item.total}</span></div><div class="admin-progress-track"><i style="width:${pct}%"></i></div><small class="admin-pending-meta"><span>${status}</span><span> · ${item.lastUpdate?`Atualizado ${updated}`:updated}</span></small></button><div class="admin-pending-actions">${adminWhatsAppButton(participant,"admin-attention-whatsapp")}${pushButton}<button class="admin-person-detail-hint" type="button" data-admin-participant-detail="${escapeHtml(item.email)}" aria-label="Ver jogos e palpites de ${escapeHtml(item.name)}">Ver jogos <span aria-hidden="true">›</span></button></div></article>`;
   };
-  const showComplete=adminPendingFilter==="all" || adminPendingFilter==="complete";
-  const showPending=adminPendingFilter==="all" || adminPendingFilter==="pending";
-  const inTime=sortAdminPendingParticipants(snapshot.participants.filter(item=>!snapshot.actionablePending.includes(item)),adminPendingSort);
-  const pendingParticipants=sortAdminPendingParticipants(snapshot.actionablePending,adminPendingSort);
+  const showComplete=progressAvailable && (adminPendingFilter==="all" || adminPendingFilter==="complete");
+  const showPending=progressAvailable && (adminPendingFilter==="all" || adminPendingFilter==="pending");
+  const inTime=progressAvailable?sortAdminPendingParticipants(snapshot.participants.filter(item=>!snapshot.actionablePending.includes(item)),adminPendingSort):[];
+  const pendingParticipants=progressAvailable?sortAdminPendingParticipants(snapshot.actionablePending,adminPendingSort):[];
   const completedHtml=showComplete && inTime.length?`<section class="admin-progress-group admin-completed-group"><div class="admin-progress-group-title"><strong>🟢 Em dia nos jogos abertos</strong><span>${inTime.length}</span></div><div class="admin-pending-list">${inTime.map(participantCard).join("")}</div></section>`:"";
   const pendingHtml=showPending && pendingParticipants.length?`<section class="admin-progress-group admin-incomplete-group"><div class="admin-progress-group-title"><strong>🟡 Palpites ainda possíveis</strong><span>${pendingParticipants.length}</span></div><div class="admin-pending-list">${pendingParticipants.map(participantCard).join("")}</div></section>`:"";
-  const emptyFilter=!completedHtml&&!pendingHtml?`<div class="admin-filter-empty">Nenhum participante neste filtro.</div>`:"";
+  const emptyFilter=progressAvailable&&!completedHtml&&!pendingHtml?`<div class="admin-filter-empty">Nenhum participante neste filtro.</div>`:"";
   setAdminContent($("adminAttentionContent"),`<h3>${escapeHtml(view.title)}</h3><p>${escapeHtml(view.description)}</p>${participantSummary}<div class="admin-participant-groups">${pendingHtml}${completedHtml}${emptyFilter}</div>`);
   setAnimatedText("adminFilterAllCount",snapshot.participants.length);
-  setAnimatedText("adminFilterPendingCount",snapshot.actionablePending.length);
-  setAnimatedText("adminFilterCompleteCount",inTime.length);
+  setAnimatedText("adminFilterPendingCount",progressAvailable?snapshot.actionablePending.length:"—");
+  setAnimatedText("adminFilterCompleteCount",progressAvailable?inTime.length:"—");
   document.querySelectorAll("[data-admin-pending-filter]").forEach(filter=>{
     const active=filter.dataset.adminPendingFilter===adminPendingFilter;
     filter.classList.toggle("active",active);
@@ -4616,13 +4620,13 @@ function renderAdminAttention(){
       else if(!snapshot.actionablePending.length) deadline.classList.add("is-ready");
     }
   }
-  $("adminDataFreshness").textContent=`Atualizado agora • ${new Date(snapshot.updatedAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
+  $("adminDataFreshness").textContent=progressAvailable?`Atualizado agora • ${new Date(snapshot.updatedAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:"Progresso indisponível. Recarregue o painel.";
   const button=$("adminAttentionAction");
   const actions={reminder:"📲 Enviar lembrete",ranking:"🏆 Ver Ranking Completo",games:"⚽ Ver jogos",participants:"👥 Ver participantes",refresh:"🔄 Recarregar dados"};
   button.textContent=actions[view.action]||"";
   button.dataset.action=view.action;
   show("adminAttentionAction",Boolean(actions[view.action]) && !(view.action==="participants"));
-  show("adminPushReminderAction",snapshot.actionablePending.length>0 && !snapshot.roundClosed && !snapshot.roundFinished);
+  show("adminPushReminderAction",progressAvailable && snapshot.actionablePending.length>0 && !snapshot.roundClosed && !snapshot.roundFinished);
   renderAdminQuickActions();
   renderAdminParticipants();
   renderAdminExecutiveDashboard();
@@ -5243,7 +5247,8 @@ function renderAdminExecutiveDashboard(){
     : 0;
   const leader=state.ranking?.[0] || null;
   const exactLeader=[...(state.ranking||[])].sort((a,b)=>(Number(b.exact)||0)-(Number(a.exact)||0)||(Number(b.total)||0)-(Number(a.total)||0))[0] || null;
-  const completion=snapshot.participants.length ? Math.round((snapshot.participants.length-snapshot.actionablePending.length)/snapshot.participants.length*100) : 0;
+  const progressAvailable=snapshot.progressAvailable!==false;
+  const completion=progressAvailable?(snapshot.participants.length ? Math.round((snapshot.participants.length-snapshot.actionablePending.length)/snapshot.participants.length*100) : 0):null;
   const roundLifecycle=roundLifecycleSummary(snapshot.games);
   const roundLifecycleView=roundLifecyclePresentation(roundLifecycle);
   const seasonProgress=Math.min(100,Math.round((snapshot.round||0)/38*100));
@@ -5252,7 +5257,7 @@ function renderAdminExecutiveDashboard(){
 
   setAdminContent($('adminExecutiveContent'),`
     <details class="admin-secondary-details"><summary>Ver indicadores do bolão</summary><div class="admin-executive-metrics">
-      <article><span class="admin-executive-icon">👥</span><div><small>Participantes · liga selecionada</small><strong>${participants}</strong><em>${snapshot.participants.length-snapshot.actionablePending.length}/${snapshot.participants.length || participants} em dia nos jogos abertos</em></div></article>
+      <article><span class="admin-executive-icon">👥</span><div><small>Participantes · liga selecionada</small><strong>${participants}</strong><em>${progressAvailable?`${snapshot.participants.length-snapshot.actionablePending.length}/${snapshot.participants.length || participants} em dia nos jogos abertos`:"Progresso indisponível"}</em></div></article>
       <article><span class="admin-executive-icon">⚽</span><div><small>Rodada atual</small><strong>${snapshot.round || '—'}<b>/38</b></strong><em>${seasonProgress}% da temporada</em></div></article>
       <article><span class="admin-executive-icon">🎯</span><div><small>Palpites · liga selecionada</small><strong>${totalPicks}</strong><em>em todas as rodadas</em></div></article>
       <article><span class="admin-executive-icon">🏟️</span><div><small>Jogos · campeonato</small><strong>${finishedGames}<b>/${totalGames}</b></strong><em>com resultado disponível</em></div></article>
@@ -5261,9 +5266,9 @@ function renderAdminExecutiveDashboard(){
     </div>
     <div class="admin-round-integrity tone-${roundLifecycleView.tone}"><div><small>Integridade da rodada</small><strong>${roundLifecycleView.label}</strong><span>${roundLifecycle.concluded}/${roundLifecycle.total} jogos concluídos · ${roundLifecycle.completion}%</span></div><b>${roundLifecycle.isProvisional?"PONTUAÇÃO PROVISÓRIA":"STATUS CONSOLIDADO"}</b></div>
     <div class="admin-executive-health">
-      <div class="admin-executive-health-head"><span>Adesão aos jogos abertos</span><strong>${completion}%</strong></div>
-      <div class="admin-executive-health-track"><i style="width:${completion}%"></i></div>
-      <p>${snapshot.actionablePending.length?`${snapshot.actionablePending.length} participante${snapshot.actionablePending.length===1?'':'s'} ainda ${snapshot.actionablePending.length===1?'precisa':'precisam'} palpitar nos jogos abertos.`:'Todos os jogos abertos têm palpites.'}</p>
+      <div class="admin-executive-health-head"><span>Adesão aos jogos abertos</span><strong>${completion===null?"—":`${completion}%`}</strong></div>
+      <div class="admin-executive-health-track"><i style="width:${completion??0}%"></i></div>
+      <p>${!progressAvailable?"Atualize a ADM para conferir os palpites da rodada.":snapshot.actionablePending.length?`${snapshot.actionablePending.length} participante${snapshot.actionablePending.length===1?'':'s'} ainda ${snapshot.actionablePending.length===1?'precisa':'precisam'} palpitar nos jogos abertos.`:'Todos os jogos abertos têm palpites.'}</p>
     </div>
     <div class="admin-executive-highlight"><span>🔥 Destaque de precisão</span><strong>${exactText}</strong></div></details>`);
 }
@@ -5295,6 +5300,7 @@ function closeAdminParticipantDetail(){
 }
 
 async function sendAdminReminder(){
+  if(state.adminProgressAvailable===false) return message("O progresso dos palpites está indisponível. Atualize a ADM antes de preparar o lembrete.",true);
   const pending=state.adminSnapshot?.actionablePending||[];
   if(!pending.length){ message("Todos os jogos ainda abertos têm palpites registrados."); return; }
   const names=pending.map(item=>item.name).join(", ");
@@ -5324,6 +5330,7 @@ async function sendEarlierRoundReminder(round){
 }
 
 async function requestAdminPush(mode,details={}){
+  if(state.adminProgressAvailable===false) throw new Error("O progresso dos palpites está indisponível. Atualize a ADM antes de preparar o lembrete.");
   const token=await sessionToken();
   const snapshot=state.adminSnapshot||buildAdminSnapshot();
   const response=await fetch("/.netlify/functions/enviar-lembrete-palpites",{
@@ -5835,9 +5842,9 @@ function updateAdminExperience(snapshot=state.adminSnapshot || buildAdminSnapsho
 
   const attentionBadge=$("adminNavAttentionBadge");
   if(attentionBadge){
-    attentionBadge.textContent=String(snapshot.actionablePending.length);
-    attentionBadge.classList.toggle("hidden",snapshot.actionablePending.length===0);
-    attentionBadge.classList.toggle("is-urgent",Boolean(snapshot.remaining!=null && snapshot.remaining<=2*3600000));
+    attentionBadge.textContent=snapshot.progressAvailable===false?"—":String(snapshot.actionablePending.length);
+    attentionBadge.classList.toggle("hidden",snapshot.progressAvailable!==false && snapshot.actionablePending.length===0);
+    attentionBadge.classList.toggle("is-urgent",snapshot.progressAvailable!==false && Boolean(snapshot.remaining!=null && snapshot.remaining<=2*3600000));
   }
   const liveCount=snapshot.games.filter(game=>adminGamePhase(game,now)==="live").length;
   const roundBadge=$("adminNavRoundBadge");

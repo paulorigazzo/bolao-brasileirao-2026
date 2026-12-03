@@ -1,5 +1,5 @@
-6.61.5
+6.61.6
 
-A abertura prioriza o escudo, a vinheta e a tela de destino.
+A ADM confere todas as páginas do progresso de palpites antes de mostrar pendências.
 
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

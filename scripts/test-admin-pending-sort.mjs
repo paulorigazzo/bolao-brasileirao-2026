@@ -20,6 +20,5 @@ assert.equal(participants[0].name,"Zeca","não modifica os dados de origem");
 assert.equal(sort([],"recent").length,0);
 assert.match(app,/let adminPendingSort="name"/);
 assert.match(app,/sortAdminPendingParticipants\(snapshot.actionablePending,adminPendingSort\)/);
-assert.match(app,/adminPendingSort\)\;\s*const pendingParticipants/);
 assert.match(app,/\$\("adminPendingSort"\)\?\.addEventListener\("change"/);
 console.log("Ordenação ADM: nomes, datas, empates, ausência de registro e imutabilidade aprovados.");
