@@ -143,6 +143,8 @@ Saída: versão candidata homologável. Validar ferramentas e documentação ofi
 
 ## Fase 5 — Elaborar o roteiro de corte e recuperação
 
+Roteiro documental preparado em 04/12/2026, em revisão: [roteiro de corte e ensaio](ROTEIRO_CORTE_2027.md). Define sequência, responsáveis, conferências, recuperação e evidências CA01–CA14. Mecanismos pendentes P01–P08, ensaio integral e operação continuam sem execução; os itens abaixo não são considerados concluídos apenas pela criação do documento.
+
 - [ ] Detalhar responsável, alvo, precondição, ação, resultado esperado, conferência e recuperação de cada etapa.
 - [ ] Preparar manutenção e bloqueio de escritas: cadastros, palpites, sincronizações manuais/agendadas, lembretes e demais produtores identificados.
 - [ ] Suspender também os processadores automáticos e de consolidados ADM; resolver ou invalidar reservas de trabalhos em andamento conforme roteiro ensaiado. Antes de remover inscrições, conferir os controles que seriam apagados pelas FKs em cascata e preservar suas evidências no backup.
@@ -324,7 +326,7 @@ O inventário somente de leitura constatou que a tentativa antiga foi publicada 
 
 ### Sequência de preparação e manutenção
 
-1. **Concluir roteiro e ensaio.** Detalhar alvos, ações, conferências, interrupção e recuperação das Fases 5–6. Ensaiar em ambiente isolado os procedimentos de dados, contas, sessões, notificações e inicialização já previstos. Confirmar identidade do único administrador e os critérios gerais de prontidão. Não aguardar tabela completa da API para preparar cadastro e corte homologados; não inventar jogos ou horários.
+1. **Concluir roteiro e ensaio.** Revisar o [roteiro documental de corte e ensaio](ROTEIRO_CORTE_2027.md), preparado em 04/12/2026, e resolver os mecanismos pendentes P01–P08 antes da operação. Ensaiar em ambiente isolado os procedimentos de dados, contas, sessões, notificações e inicialização já previstos. Confirmar identidade do único administrador e os critérios gerais de prontidão. Não aguardar tabela completa da API para preparar cadastro e corte homologados; não inventar jogos ou horários.
 2. **Preparar código e login antes de renomear.** Ajustar endereço oficial, Central, convites, mensagens e verificações de hostname das prévias. Preparar manifesto, instalação, service worker e tratamento dos estados antigos aplicáveis. Conferir Site URL/allowlist do Supabase, origens no Google e callback do mesmo Supabase; especificar mudanças mínimas e testes, sem presumir necessidade de trocar o callback. Código/publicação e configurações remotas terão plano próprio. Não publicar convites para o novo endereço enquanto ele ainda servir a tentativa antiga.
 3. **Definir janela e início da manutenção.** Como o responsável confirmou encerramento e comunicação de 2026, a manutenção pode ser antecipada após ensaio e aprovação do roteiro. Confirmar autorização operacional com ambiente, alvos e versões. Suspender todos os produtores atuais e neutralizar a rotina da tentativa descontinuada; aguardar tarefas/reservas em andamento e impedir escritas por sessões/abas antigas.
 4. **Gerar e conferir backup final.** Com escritas suspensas, preservar dados de 2026, relatórios e código/configuração atuais necessários à recuperação. Conferir integridade e procedimento restaurável antes da limpeza. O destino único aprovado continua sendo `Backup_2026` no OneDrive. A dispensa de arquivar a tentativa antiga não dispensa a preservação da produção e do banco.
