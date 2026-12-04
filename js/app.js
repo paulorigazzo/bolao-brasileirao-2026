@@ -1,3 +1,4 @@
+import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
 import { createAdminNotificationsController } from "./admin-notifications.js";
 import { buildHomeV2Model, buildHomeV2PersonalContext, buildHomeV2LeagueHighlights, buildHomeV2RoundLeader, buildHomeV2RoundRecord } from "./home-v2.js";
@@ -38,7 +39,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.62.0";
+const APP_VERSION = "6.63.0";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -47,7 +48,7 @@ const sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonK
 const TEMPORARY_RANKING_SYNTHETIC_PREVIEW=isTemporaryRankingSyntheticPreview(window.location);
 const TEMPORARY_RANKING_PREVIEW_FIXTURE=TEMPORARY_RANKING_SYNTHETIC_PREVIEW?buildTemporaryRankingSyntheticFixture():null;
 const GAME_GOAL_EVENTS_PREVIEW=isGameGoalEventsPreview(window.location);
-const state = { user:null, participant:null, participants:[], games:[], gameEventProjections:[], gameDetailProjections:[], ownPicks:[], publicPicks:[], pickCounts:[], ranking:[], leagueRanking:[], leagueRankingMovement:[], leagues:[], activeLeague:null, leagueContextStatus:"idle", leagueManagedMembers:[], leagueMemberAudit:[], leagueLifecycleAudit:[], leagueManager:false, administeredLeagues:[], adminTargetLeague:null, leagueDirectory:[], leagueAssignments:[], participantSituations:[], participantApprovalTarget:null, participantApprovalMode:"approve", standings:null, gameFilter:"all", selectedFavoriteTeam:null, selectedRegistrationTeam:null, registrationTeams:[], rankingMovement:{}, adminSnapshot:null, adminPickProgress:[], authorizedParticipants:[], adminCommunicationStatus:null, participantLimit:10, membership:null, openGameId:null, gameAutoOpenContext:null, lastSyncReport:null, pickDrafts:{}, pushRegistration:null, pushSubscription:null, pushActiveDeviceCount:0, pushSubscriptionStatusKnown:false };
+const state = { seasonContext:null, user:null, participant:null, participants:[], games:[], gameEventProjections:[], gameDetailProjections:[], ownPicks:[], publicPicks:[], pickCounts:[], ranking:[], leagueRanking:[], leagueRankingMovement:[], leagues:[], activeLeague:null, leagueContextStatus:"idle", leagueManagedMembers:[], leagueMemberAudit:[], leagueLifecycleAudit:[], leagueManager:false, administeredLeagues:[], adminTargetLeague:null, leagueDirectory:[], leagueAssignments:[], participantSituations:[], participantApprovalTarget:null, participantApprovalMode:"approve", standings:null, gameFilter:"all", selectedFavoriteTeam:null, selectedRegistrationTeam:null, registrationTeams:[], rankingMovement:{}, adminSnapshot:null, adminPickProgress:[], authorizedParticipants:[], adminCommunicationStatus:null, participantLimit:10, membership:null, openGameId:null, gameAutoOpenContext:null, lastSyncReport:null, pickDrafts:{}, pushRegistration:null, pushSubscription:null, pushActiveDeviceCount:0, pushSubscriptionStatusKnown:false };
 const COMPETITIVE_READ_MODE="league"; // "legacy" é mantido apenas para uma publicação de contingência.
 const leagueRequestGate=createLeagueRequestGate();
 let leagueSelectorReturnFocus=null;
@@ -1017,6 +1018,7 @@ function applyCanonicalParticipantNames(){
 }
 
 async function loadLeagueContext(league){
+  if(state.seasonContext && (String(league?.temporada_id)!==String(state.seasonContext.temporada_id)||Number(league?.temporada_ano)!==state.seasonContext.ano)) throw new Error("Liga fora da temporada operacional.");
   if(!league?.liga_id) throw new Error("Nenhuma liga ativa está disponível para esta conta.");
   resetRoundHighlightsContext();
   const requestId=leagueRequestGate.issue();
@@ -1114,8 +1116,11 @@ function loadStartupMatchDetails(){
 }
 
 async function loadData({deferMatchDetails=false}={}){
-  const {data:games,error:gErr}=await sb.from("jogos").select("*").order("rodada").order("inicio");
+  const context=await loadSeasonContext(sb);
+  state.seasonContext=context;
+  const {data:games,error:gErr}=await sb.from("jogos").select("*").eq("temporada",context.ano).order("rodada").order("inicio");
   if(gErr) throw gErr;
+  const gameIds=(games||[]).map(game=>game.id_jogo);
   const {events,details}=deferMatchDetails
     ? {events:[],details:[]}
     : await fetchMatchProjections(games);
@@ -1123,7 +1128,7 @@ async function loadData({deferMatchDetails=false}={}){
   const earlierRounds=legacyPendingRounds(games,mainRound,Date.now(),game=>gameStatusDisplay(game).key);
   const adminGameIds=[...new Set([adminRoundGameIds(games,mainRound),...earlierRounds.map(round=>adminRoundGameIds(games,round))].flat())];
   const [{data:picks,error:pErr},{data:leagues,error:leaguesErr},{data:adminProgress,error:adminProgressErr},{data:authorized,error:authorizedErr},{data:participantLimit,error:participantLimitErr},{data:leagueManager,error:leagueManagerErr},{data:leagueAssignments,error:leagueAssignmentsErr},{data:participantSituations,error:participantSituationsErr},communicationResult] = await Promise.all([
-    sb.from("palpites").select("*").eq("user_id",state.user.id),
+    gameIds.length ? sb.from("palpites").select("*").eq("user_id",state.user.id).in("id_jogo",gameIds) : Promise.resolve({data:[],error:null}),
     sb.rpc("listar_minhas_ligas"),
     loadAdminPickProgress({supabase:sb,isAdmin:isAdminUser(),gameIds:adminGameIds}),
     sb.from("participantes_autorizados").select("id,nome,email,celular,time_favorito,ativo,administrador,status,solicitado_em,aprovado_em,criado_em,atualizado_em").order("nome"),
@@ -1145,7 +1150,7 @@ async function loadData({deferMatchDetails=false}={}){
   if(communicationResult.error) console.warn("O status de comunicação dos participantes não pôde ser carregado.",communicationResult.error);
   startupMatchDetails=deferMatchDetails?{userId:state.user.id,request:null}:null;
   showMatchDetailsStatus("");
-  state.games=games||[]; state.gameEventProjections=events; state.gameDetailProjections=details; state.ownPicks=picks||[]; state.leagues=leagues||[]; state.adminPickProgress=adminProgress||[]; state.authorizedParticipants=authorized||[]; state.adminCommunicationStatus=communicationResult.data; state.participantLimit=Math.max(1,Number(participantLimit)||10); state.leagueManager=leagueManager===true; state.leagueAssignments=leagueAssignments||[]; state.participantSituations=participantSituations||[];
+  state.games=games||[]; state.gameEventProjections=events; state.gameDetailProjections=details; state.ownPicks=picks||[]; state.leagues=leaguesForSeason(leagues,context); state.adminPickProgress=adminProgress||[]; state.authorizedParticipants=authorized||[]; state.adminCommunicationStatus=communicationResult.data; state.participantLimit=Math.max(1,Number(participantLimit)||10); state.leagueManager=leagueManager===true; state.leagueAssignments=leagueAssignments||[]; state.participantSituations=participantSituations||[];
   if(GAME_GOAL_EVENTS_PREVIEW){
     const previews=buildGameGoalEventsRoundPreview(state.games,26);
     const previewIds=new Set(previews.map(item=>Number(item.id_jogo)));
@@ -1328,7 +1333,7 @@ async function submitLeagueDeletion(event){
 async function refreshAdminLeagues(){if(!state.leagueManager)return;$("adminLeaguesStatus").textContent="Carregando ligas…";try{await loadAdministeredLeagues();renderAdminLeagues();$("adminLeaguesStatus").textContent="";}catch(error){$("adminLeaguesStatus").textContent=error.message||"Não foi possível carregar as ligas.";}}
 async function openLeagueCreation(){show("leagueCreateModal",true);document.body.classList.add("modal-open");$("leagueCreateStatus").textContent="";setTimeout(()=>$("newLeagueName")?.focus(),30);}
 function closeLeagueCreation(){show("leagueCreateModal",false);document.body.classList.remove("modal-open");$("adminCreateLeagueButton")?.focus();}
-async function reloadLeagues(preferredId=null){const {data,error}=await sb.rpc("listar_minhas_ligas");if(error)throw error;state.leagues=data||[];const league=state.leagues.find(item=>String(item.liga_id)===String(preferredId))||chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:localStorage});if(!league)throw new Error("Nenhuma liga ativa disponível.");if(COMPETITIVE_READ_MODE==="legacy")await loadLegacyCompetitiveContext(league);else await loadLeagueContext(league);renderLeagueScopedViews();}
+async function reloadLeagues(preferredId=null){const {data,error}=await sb.rpc("listar_minhas_ligas");if(error)throw error;state.leagues=leaguesForSeason(data,state.seasonContext);const league=state.leagues.find(item=>String(item.liga_id)===String(preferredId))||chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:localStorage});if(!league)throw new Error("Nenhuma liga ativa disponível.");if(COMPETITIVE_READ_MODE==="legacy")await loadLegacyCompetitiveContext(league);else await loadLeagueContext(league);renderLeagueScopedViews();}
 async function createLeague(event){event.preventDefault();const name=$("newLeagueName").value.trim();$("leagueCreateStatus").textContent="Criando liga…";try{const {data,error}=await sb.rpc("criar_liga",{p_nome:name});if(error)throw error;const activeId=state.activeLeague?.liga_id;await reloadLeagues(activeId);await refreshAdminLeagues();$("leagueCreateForm").reset();closeLeagueCreation();message(`Liga ${name} criada. A liga ativa não foi alterada.`);[...($("adminLeaguesList")?.querySelectorAll("[data-admin-league-manage]")||[])].find(button=>String(button.dataset.adminLeagueManage)===String(data))?.focus();}catch(error){$("leagueCreateStatus").textContent=error.message||"Não foi possível criar a liga.";}}
 async function renameLeague(event){event.preventDefault();const name=$("leagueNameInput").value.trim();$("leagueAdminStatus").textContent="Renomeando…";try{const {error}=await sb.rpc("renomear_liga",{p_liga_id:state.adminTargetLeague.liga_id,p_nome:name});if(error)throw error;await reloadLeagues(state.activeLeague?.liga_id);await refreshAdminLeagues();state.adminTargetLeague=state.administeredLeagues.find(item=>String(item.liga_id)===String(state.adminTargetLeague.liga_id));renderLeagueManagement();$("leagueAdminStatus").textContent="Liga renomeada.";}catch(error){$("leagueAdminStatus").textContent=error.message||"Não foi possível renomear a liga.";}}
 async function changeLeagueStatus(leagueId,active){if(!confirm(`${active?'Reativar':'Arquivar'} esta liga? Os membros e palpites serão preservados.`))return;try{const {error}=await sb.rpc("alterar_status_liga",{p_liga_id:leagueId,p_ativa:active});if(error)throw error;if(!active)closeLeagueManagement();await reloadLeagues(state.activeLeague?.liga_id);await refreshAdminLeagues();message(active?"Liga reativada. A liga ativa não foi alterada.":"Liga arquivada. Histórico preservado.");}catch(error){message(error.message||"Não foi possível alterar a liga.",true);}}
@@ -4669,8 +4674,9 @@ async function saveParticipantLimit(event){
   const input=$("adminParticipantLimitInput");
   const button=$("saveParticipantLimitBtn");
   const limit=Number.parseInt(input?.value,10);
-  if(!Number.isInteger(limit) || limit<1 || limit>100){
-    setAdminParticipantsFeedback("Informe um limite entre 1 e 100 participantes.","error");
+  const maximum=standardRequired(state.seasonContext)?30:100;
+  if(!Number.isInteger(limit) || limit<1 || limit>maximum){
+    setAdminParticipantsFeedback(`Informe um limite entre 1 e ${maximum} participantes.`,"error");
     input?.focus();
     return;
   }
@@ -4704,6 +4710,7 @@ function renderAdminParticipants(){
   const phonesAvailable=approvedItems.filter(item=>Boolean(normalizeBrazilPhone(item.celular))).length;
   $("adminParticipantsCount").textContent=pending?`${approved}/${limit} ativos • ${pending} pendente${pending===1?"":"s"}`:`${approved}/${limit} participante${approved===1?"":"s"} ativo${approved===1?"":"s"}`;
   const limitInput=$("adminParticipantLimitInput");
+  if(limitInput) limitInput.max=String(standardRequired(state.seasonContext)?30:100);
   if(limitInput && document.activeElement!==limitInput && (limitInput.dataset.adminRenderedLimit==null || limitInput.value===limitInput.dataset.adminRenderedLimit || limitInput.value===String(limit))){
     limitInput.value=String(limit);
     limitInput.dataset.adminRenderedLimit=String(limit);
@@ -4746,12 +4753,14 @@ function renderAdminParticipants(){
 }
 
 function renderParticipantLeagueApproval(){
+  configureSeasonApproval("participantApproveWithoutLeague");
   const target=state.participantApprovalTarget;
   if(!target)return;
   $("participantLeagueApprovalSummary").textContent=`${target.nome} · ${target.email}`;
   $("participantLeagueApprovalOptions").innerHTML=(state.administeredLeagues||[]).filter(league=>league.liga_status==="ativa").map(league=>{
-    const checked=selectedParticipantApprovalLeagues.has(String(league.liga_id));
-    return `<label class="participant-league-option"><input type="checkbox" value="${escapeHtml(league.liga_id)}" ${checked?'checked':''}><span><strong>${escapeHtml(league.liga_nome)}</strong><small>${league.liga_tipo==='standard'?'Liga Standard':'Liga privada'} · ${Number(league.membros_ativos)||0} membros</small></span></label>`;
+    const required=standardRequired(state.seasonContext)&&String(league.liga_id)===String(state.seasonContext.standard_id);
+    const checked=required||selectedParticipantApprovalLeagues.has(String(league.liga_id));
+    return `<label class="participant-league-option"><input type="checkbox" value="${escapeHtml(league.liga_id)}" ${checked?'checked':''} ${required?'disabled':''}><span><strong>${escapeHtml(league.liga_nome)}</strong><small>${league.liga_tipo==='standard'?'Liga Standard':'Liga privada'} · ${Number(league.membros_ativos)||0} membros</small></span></label>`;
   }).join("")||'<p class="muted-note">Nenhuma liga ativa disponível.</p>';
   $("participantLeagueAssignmentsCancel").classList.toggle("hidden",!(state.leagueAssignments||[]).some(row=>String(row.participante_autorizado_id)===String(target.id)&&row.estado==="pendente"));
 }
@@ -4776,7 +4785,8 @@ async function openParticipantLeagueApproval(id,mode="approve"){
 function closeParticipantLeagueApproval(){show("participantLeagueApprovalModal",false);document.body.classList.remove("modal-open");state.participantApprovalTarget=null;selectedParticipantApprovalLeagues.clear();}
 async function submitParticipantLeagueApproval(event){
   event.preventDefault();const target=state.participantApprovalTarget;if(!target)return;
-  const withoutLeague=$("participantApproveWithoutLeague").checked;
+  const withoutLeague=!standardRequired(state.seasonContext)&&$("participantApproveWithoutLeague").checked;
+  selectedParticipantApprovalLeagues=new Set(approvalLeagueIds([...selectedParticipantApprovalLeagues],state.seasonContext));
   if(!withoutLeague&&!selectedParticipantApprovalLeagues.size){$("participantLeagueApprovalStatus").textContent="Selecione ao menos uma liga ou confirme a aprovação sem liga.";return;}
   const button=$("participantLeagueApprovalSubmit");button.disabled=true;$("participantLeagueApprovalStatus").textContent="Aprovando e registrando as ligas…";
   try{const rpc=state.participantApprovalMode==="add"?"adicionar_ligas_participante_autorizado":"aprovar_participante_com_ligas";const params=state.participantApprovalMode==="add"?{p_participante_autorizado_id:target.id,p_liga_ids:[...selectedParticipantApprovalLeagues]}:{p_participante_autorizado_id:target.id,p_liga_ids:[...selectedParticipantApprovalLeagues],p_sem_liga:withoutLeague};const {error}=await sb.rpc(rpc,params);if(error)throw error;await loadData();renderAdminParticipants();closeParticipantLeagueApproval();setAdminParticipantsFeedback(state.participantApprovalMode==="add"?"Ligas adicionadas ou reservadas para o próximo acesso.":withoutLeague?"Participante aprovado sem liga.":"Participante aprovado. As ligas serão aplicadas no próximo acesso.","success");}
@@ -4904,8 +4914,15 @@ async function copyRegistrationLink(){
   message("Link de cadastro copiado.");
 }
 
+function configureSeasonApproval(checkboxId){
+  const input=$(checkboxId),required=standardRequired(state.seasonContext);
+  if(input){ input.checked=required?false:input.checked; input.disabled=required; input.closest("label")?.classList.toggle("hidden",required||(checkboxId==="participantApproveWithoutLeague"&&state.participantApprovalMode==="add")); }
+}
 function renderManualParticipantLeagues(){
-  $("newParticipantLeagueOptions").innerHTML=(state.administeredLeagues||[]).filter(league=>league.liga_status==="ativa").map(league=>`<label class="participant-league-option"><input type="checkbox" value="${escapeHtml(league.liga_id)}" ${selectedManualParticipantLeagues.has(String(league.liga_id))?'checked':''}><span><strong>${escapeHtml(league.liga_nome)}</strong><small>${league.liga_tipo==='standard'?'Liga Standard':'Liga privada'}</small></span></label>`).join("")||'<p class="muted-note">Nenhuma liga ativa disponível.</p>';
+  configureSeasonApproval("newParticipantWithoutLeague");
+  if($("newParticipantLeagueHint")) $("newParticipantLeagueHint").textContent=standardRequired(state.seasonContext)?"A Liga Standard é obrigatória em 2027.":"A Liga Standard é apenas uma sugestão.";
+  selectedManualParticipantLeagues=new Set(approvalLeagueIds([...selectedManualParticipantLeagues],state.seasonContext));
+  $("newParticipantLeagueOptions").innerHTML=(state.administeredLeagues||[]).filter(league=>league.liga_status==="ativa").map(league=>`<label class="participant-league-option"><input type="checkbox" value="${escapeHtml(league.liga_id)}" ${selectedManualParticipantLeagues.has(String(league.liga_id))?'checked':''} ${standardRequired(state.seasonContext)&&String(league.liga_id)===String(state.seasonContext.standard_id)?'disabled':''}><span><strong>${escapeHtml(league.liga_nome)}</strong><small>${league.liga_tipo==='standard'?'Liga Standard':'Liga privada'}</small></span></label>`).join("")||'<p class="muted-note">Nenhuma liga ativa disponível.</p>';
 }
 async function openParticipantManager(){
   $(`adminParticipantForm`).reset();
@@ -4922,7 +4939,8 @@ async function saveAuthorizedParticipant(event){
   event.preventDefault();
   const nome=$(`newParticipantName`).value.trim();
   const email=$(`newParticipantEmail`).value.trim().toLowerCase();
-  const withoutLeague=$("newParticipantWithoutLeague").checked;
+  const withoutLeague=!standardRequired(state.seasonContext)&&$("newParticipantWithoutLeague").checked;
+  selectedManualParticipantLeagues=new Set(approvalLeagueIds([...selectedManualParticipantLeagues],state.seasonContext));
   const status=$(`adminParticipantFormStatus`);
   const button=$(`saveParticipantBtn`);
   if(!nome || !/^\S+@\S+\.\S+$/.test(email)){ status.textContent="Informe um nome e um e-mail válidos."; return; }
@@ -6228,16 +6246,17 @@ function startMatchClockRefresh(){
 
 async function refreshLiveScoresSilently(){
   if(document.hidden || !state.user) return;
+  if(state.seasonContext && Number(state.activeLeague?.temporada_ano)!==state.seasonContext.ano) return;
   if((!shouldRefreshGamesFromSupabase(state.games)&&!publicPicksRefreshPending) || liveScoreRefreshInFlight) return;
   liveScoreRefreshInFlight=true;
   const contextIsCurrent=leagueRequestGate.capture();
-  const leagueId=state.activeLeague?.liga_id,userId=state.user.id;
-  const isCurrent=()=>contextIsCurrent()&&state.user?.id===userId&&state.activeLeague?.liga_id===leagueId&&state.leagueContextStatus==="ready";
+  const leagueId=state.activeLeague?.liga_id,userId=state.user.id,seasonId=state.seasonContext?.temporada_id;
+  const isCurrent=()=>contextIsCurrent()&&state.user?.id===userId&&state.activeLeague?.liga_id===leagueId&&state.seasonContext?.temporada_id===seasonId&&state.leagueContextStatus==="ready";
   try{
     // A sincronização automática da fonte pertence exclusivamente ao agendamento
     // do Netlify. Todas as sessões apenas releem o Supabase; administradores ainda
     // podem usar a ação manual explícita quando uma contingência exigir.
-    const {data,error}=await sb.from("jogos").select("*").order("rodada").order("inicio");
+    const {data,error}=await sb.from("jogos").select("*").eq("temporada",state.seasonContext?.ano).order("rodada").order("inicio");
     if(!isCurrent())return;
     if(error) throw error;
     if(Array.isArray(data)){

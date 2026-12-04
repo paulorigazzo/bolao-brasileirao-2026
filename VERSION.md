@@ -1,5 +1,5 @@
-6.62.0
+6.63.0
 
-Candidata em revisão: pontuação pela temporada do jogo, com placar invertido de 1 ponto somente em 2027. Migração do banco aplicada e conferida; publicação do app pendente.
+Candidata local: preparação de temporada, Standard e cadastro de 2027. Produção permanece v6.62.0; nenhuma inicialização ou corte executado.
 
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

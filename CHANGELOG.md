@@ -1,6 +1,10 @@
-# v6.62.0 — Pontuação por temporada (em revisão)
+# v6.63.0 — Preparação de temporada e cadastro (em revisão)
 
-- Prepara 1 ponto total por placar exato invertido somente nos jogos de 2027, preservando a regra de 2026 e os empates diferentes de 5 pontos. Alinha cálculos e descrições. Migração do banco aplicada e conferida; publicação do app pendente. [Escopo e validação](docs/releases/v6.62.0-pontuacao-por-temporada.md).
+- Prepara contexto anual, Standard obrigatória em 2027, limite de 30 e inicialização/recuperação administrativa restrita. Migração local pendente de revisão; não executa a virada. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
+
+# v6.62.0 — Pontuação por temporada
+
+- Prepara 1 ponto total por placar exato invertido somente nos jogos de 2027, preservando a regra de 2026 e os empates diferentes de 5 pontos. Alinha cálculos e descrições. Migração conciliada e aplicativo publicado pelo PR #297. [Escopo e validação](docs/releases/v6.62.0-pontuacao-por-temporada.md).
 
 # v6.61.6 — Progresso completo na ADM
 
