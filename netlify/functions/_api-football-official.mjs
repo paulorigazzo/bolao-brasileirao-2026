@@ -239,6 +239,15 @@ export async function apiFootballClassification(canonicalGames, fetchImpl = fetc
   const observedAt = new Date().toISOString();
   const { response, payload } = await request(`/standings?league=${API_FOOTBALL_LEAGUE_ID}&season=${seasonContext.year}`, fetchImpl);
   const normalized = normalizeApiFootballStandingsEnvelope(payload, { observedAt, httpStatus: response.status, headers: response.headers });
+  // Only a successful, complete empty envelope means publication is pending.
+  const empty = response.status >= 200 && response.status < 300
+    && Array.isArray(payload?.response) && payload.response.length === 0 && payload.results === 0
+    && payload.errors != null && typeof payload.errors === "object" && Object.keys(payload.errors).length === 0
+    && payload.paging?.current === 1 && payload.paging?.total === 1;
+  if (empty) {
+    assertApiFootballQuota(normalized.observation);
+    throw Object.assign(new Error("classification_pending"), { code: "classification_pending" });
+  }
   if (!normalized.observation.responseValid || !normalized.standings) throw new Error(normalized.observation.errors[0] || "standings_response_invalid");
   assertApiFootballQuota(normalized.observation);
   assertProviderSeason([normalized.standings], seasonContext);

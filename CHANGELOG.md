@@ -1,6 +1,10 @@
-# v6.64.0 — Isolamento anual dos serviços (em revisão)
+# v6.65.0 — Abertura sem calendário completo (em revisão)
 
-- Serviços esportivos e notificações passam a usar a temporada ativa do banco; consultas, respostas, cache e logs isolados por ano. Contexto inválido bloqueia a execução. Sem ativar 2027, carregar jogos ou alterar permissões. [Escopo e evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
+- Distingue classificação ainda não publicada de falha da fonte, trata calendário vazio/parcial e mantém cadastro sem time favorito. Recusa tabelas de outro ano e preserva cache válido da mesma temporada. [Escopo e evidências](docs/releases/v6.65.0-abertura-sem-calendario.md).
+
+# v6.64.0 — Isolamento anual dos serviços
+
+- Publicada pelo PR #300. Serviços esportivos e notificações passam a usar a temporada ativa do banco; consultas, respostas, cache e logs isolados por ano. Contexto inválido bloqueia a execução. Sem ativar 2027, carregar jogos ou alterar permissões. [Escopo e evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
 
 # v6.63.0 — Preparação de temporada e cadastro
 

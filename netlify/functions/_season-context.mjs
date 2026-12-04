@@ -35,3 +35,9 @@ export function validSeasonSnapshot(snapshot, context) {
     && (Number(snapshot?.competitionProviderId) === context.leagueId
       || (snapshot?.competitionProviderId == null && context.year === 2026));
 }
+
+export function pendingClassification(context, reason) {
+  return { ok: true, availability: "pending", reason, season: String(context.year),
+    provider: "api-football", competitionProviderId: context.leagueId, table: [], currentMatchday: null,
+    updatedAt: null };
+}

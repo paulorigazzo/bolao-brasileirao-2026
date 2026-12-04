@@ -65,7 +65,7 @@ await assert.rejects(syncApiFootballGames({supabase:changed,requestImpl:async()=
 }}),/season_/);assert.equal(changed.writes.length,0);
 
 const cache={id:"BSA-2027:api-football",payload:{ok:true,season:"2026",provider:"api-football",table:[]}};
-const cacheDb=database(2027,{classificacao_cache:[cache]});
+const cacheDb=database(2027,{classificacao_cache:[cache],jogos:Array.from({length:20},(_,i)=>({temporada:2027,time_casa:`Clube ${i+1}`,api_football_time_casa_id:i+1}))});
 const handler=createClassificationHandler({client:()=>cacheDb,fetchImpl:async()=>{throw Error("unavailable");}});
 assert.equal((await handler(new Request("https://example.test/"))).status,500);
 assert.equal(cacheDb.writes.length,0);

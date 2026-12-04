@@ -128,7 +128,7 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 
 - [x] Corrigir completude do progresso ADM acima de 1.000 registros: v6.61.6 publicada, PR #295 integrado. Demais leituras e homologação integral CA13 permanecem pendentes.
 
-- [ ] Concluir configuração anual: contexto do cliente, Standard, filtros e RPCs entregues na v6.63.0; configuração e consultas anuais do servidor esportivo ainda pendentes (Fase 11).
+- [x] Preparar contexto anual do cliente/servidor, Standard, filtros e RPCs: v6.63.0 e v6.64.0 publicadas, preservando 2026 ativa. Carga oficial, identidade anual e corte permanecem em seus itens próprios.
 - [x] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador: v6.63.0 publicada; testes isolados concluídos. Inicialização real reservada ao corte.
 - [x] Publicar e validar a regra de placar invertido para 2027: [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md), PR #297 integrado, migração remota conciliada e preservação de 2026 conferida. Homologação integrada da abertura permanece nas fases seguintes.
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
@@ -284,6 +284,10 @@ Risco da implementação futura: **alto**, por sincronização, produção, dado
 | E06 — Entrega verificável | `npm run check`, testes específicos, Netlify Dev e cenários de interface afetados; rollback/mitigação e ordem de publicação definidos. Homologação de 11.400 palpites continua na Fase 6, sem ser dada como concluída por estes testes. |
 
 ### Implementação subsequente autorizada — 04/12/2026
+
+Atualização: isolamento anual v6.64.0 publicado pelo PR #300, merge `4324985fb39bd0c82155d44b2602a36a42f5031b`. Segundo recorte aprovado em implementação na [v6.65.0](../releases/v6.65.0-abertura-sem-calendario.md): calendário/classificação pendentes, cadastro sem favorito e proteção contra tabela antiga. Não executa a abertura real.
+
+Consulta pelo painel autenticado da API-Football em 04/12: `leagues?id=71&season=2027`, `teams?league=71&season=2027`, `fixtures?league=71&season=2027` e `standings?league=71&season=2027` retornaram zero resultados, sem erros e com paginação completa. Status informou plano Pro ativo, limite diário de 7.500 e término em 25/02/2027. São observações daquele momento, sem previsão de publicação, confirmação de cobertura de 2027 ou contratação/renovação. Nenhuma credencial registrada.
 
 Análise publicada pelo PR #299, merge `5749847626745de8e2dc374f547c324e890bdc3c`. Primeiro recorte funcional aprovado na branch `feature/integracao-esportiva-temporada`, candidata v6.64.0: contexto anual do servidor e isolamento de consultas, respostas, cache, logs e consumidores de notificações. [Arquivos, critérios, evidências e reversão](../releases/v6.64.0-isolamento-anual-servidor.md). Sem migração, alteração de permissões, ativação de 2027 ou sincronização real. Classificação indisponível mantém tratamento atual de erro/fallback válido; experiência completa de abertura, cobertura/cota real e carga oficial continuam em entregas próprias. A conciliação documental do changelog e DEC-2026-073 está incluída neste recorte aprovado de versão e documentação.
 
