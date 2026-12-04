@@ -1,5 +1,5 @@
 const LOCAL_PREVIEW_HOSTS=new Set(["localhost","127.0.0.1"]);
-const NETLIFY_PREVIEW_HOST=/^deploy-preview-\d+--bolaorigazzo2026\.netlify\.app$/i;
+const NETLIFY_PREVIEW_HOST=/^deploy-preview-\d+--bolaorigazzo(?:2026)?\.netlify\.app$/i;
 
 export function isTemporaryRankingSyntheticPreview(locationLike={}){
   const hostname=String(locationLike.hostname||"").trim().toLowerCase().replace(/\.$/,"");

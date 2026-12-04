@@ -27,7 +27,9 @@ O Histórico do Bolão está em conversa separada e não é dependência do cort
 | Endereço final | `https://bolaorigazzo.netlify.app/` | Aplicativo principal validado antes dos convites. Endereço de 2026 descontinuado, sem redirecionamento. |
 | Backup privado único | `C:\Users\user\OneDrive\Documents\Bolao_2026\Backup_2026` | Pacote inicial preservado e pacote final separado, íntegro e restaurável; segundo destino dispensado pelo responsável. |
 
-Versão funcional de referência no roadmap: v6.65.0. Reconfirmar deploy/commit efetivos e migrações na preparação operacional; não assumir equivalência apenas pelo número da versão. A temporada 2026 ainda não foi cortada. O backup inicial restaurado não teve suspensão de escritas e não substitui o backup final.
+Versão de produção de referência no roadmap: v6.65.0; preparação dos links em revisão na [candidata v6.65.1](../releases/v6.65.1-endereco-permanente.md). Reconfirmar deploy/commit efetivos e migrações na preparação operacional; não assumir equivalência apenas pelo número da versão. A temporada 2026 ainda não foi cortada. O backup inicial restaurado não teve suspensão de escritas e não substitui o backup final.
+
+Recorte aprovado posteriormente em 04/12: preparar os links e as prévias antes das duas renomeações, antecipando o endereço definitivo para divulgar o Histórico. Esta entrega de código não executa suspensão, renomeação, configuração de login, backup ou limpeza; a conferência do endereço não equivale à homologação do corte. Não desenvolver o mecanismo reutilizável de manutenção anteriormente proposto sem novo escopo aprovado.
 
 ## Fase 2 — Pré-requisitos e procedimentos ainda necessários
 
