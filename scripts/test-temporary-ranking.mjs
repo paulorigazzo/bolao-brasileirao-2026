@@ -49,6 +49,10 @@ assert.equal(model.ranking[1].movement,-1);
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"localhost",search:"?preview=ranking-provisorio"}),true);
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"127.0.0.1",search:"?preview=ranking-provisorio"}),true);
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"deploy-preview-118--bolaorigazzo2026.netlify.app",search:"?preview=ranking-provisorio"}),true);
+assert.equal(isTemporaryRankingSyntheticPreview({hostname:"deploy-preview-118--bolaorigazzo.netlify.app",search:"?preview=ranking-provisorio"}),true);
+for (const hostname of ["bolaorigazzo.netlify.app", "deploy-preview-118--bolaorigazzo.netlify.app.example.org", "deploy-preview-118--bolaorigazzo-descontinuado.netlify.app"]) {
+  assert.equal(isTemporaryRankingSyntheticPreview({hostname,search:"?preview=ranking-provisorio"}),false);
+}
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"bolaorigazzo2026.netlify.app",search:"?preview=ranking-provisorio"}),false);
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"deploy-preview-118--outro-site.netlify.app",search:"?preview=ranking-provisorio"}),false);
 assert.equal(isTemporaryRankingSyntheticPreview({hostname:"localhost",search:"?preview=outro"}),false);

@@ -96,6 +96,10 @@ assert.equal(shouldOfferPushActivation({...promptBase,homeVisible:false}),false)
 assert.equal(shouldOfferPushActivation({...promptBase,shownThisSession:true}),false);
 assert.equal(nextPushActivationPromptDate(1000),1000+PUSH_ACTIVATION_PROMPT_SNOOZE_MS);
 assert.equal(isPushActivationPromptPreview({hostname:"deploy-preview-214--bolaorigazzo2026.netlify.app",search:"?pushActivationPreview=1"}),true);
+assert.equal(isPushActivationPromptPreview({hostname:"deploy-preview-214--bolaorigazzo.netlify.app",search:"?pushActivationPreview=1"}),true);
+for (const hostname of ["bolaorigazzo.netlify.app", "deploy-preview-214--bolaorigazzo.netlify.app.example.org", "deploy-preview-214--bolaorigazzo-descontinuado.netlify.app"]) {
+  assert.equal(isPushActivationPromptPreview({hostname,search:"?pushActivationPreview=1"}),false);
+}
 assert.equal(isPushActivationPromptPreview({hostname:"localhost",search:"?pushActivationPreview=1"}),true);
 assert.equal(isPushActivationPromptPreview({hostname:"bolaorigazzo2026.netlify.app",search:"?pushActivationPreview=1"}),false);
 

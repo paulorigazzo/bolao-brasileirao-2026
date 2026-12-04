@@ -4,7 +4,7 @@ export const PUSH_ACTIVATION_PROMPT_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 export function isPushActivationPromptPreview(location) {
   const hostname = String(location?.hostname || "").toLowerCase();
   const allowed = hostname === "localhost" || hostname === "127.0.0.1"
-    || /^deploy-preview-\d+--bolaorigazzo2026\.netlify\.app$/.test(hostname);
+    || /^deploy-preview-\d+--bolaorigazzo(?:2026)?\.netlify\.app$/.test(hostname);
   return allowed && new URLSearchParams(location?.search || "").get("pushActivationPreview") === "1";
 }
 

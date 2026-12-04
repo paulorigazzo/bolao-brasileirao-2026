@@ -1,5 +1,5 @@
-6.65.0
+6.65.1
 
-Candidata em revisão: abertura sem calendário e classificação completos. Produção permanece v6.64.0; temporada operacional ainda 2026. Nenhuma inicialização ou corte de 2027 executado.
+Preparação dos links para o endereço permanente. Projeto principal renomeado para bolaorigazzo e retornos de login ajustados; temporada operacional ainda 2026, sem corte de dados. Produção de entrada v6.65.0 (PR #301); confirmação da publicação coordenada desta versão no PR #305.
 
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

@@ -39,7 +39,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.65.0";
+const APP_VERSION = "6.65.1";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
