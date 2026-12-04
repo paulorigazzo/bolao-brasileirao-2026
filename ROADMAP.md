@@ -4,10 +4,11 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.65.0` (candidata em revisão; produção v6.64.0, PR #300).
+- Versão funcional: `v6.65.0`, publicada pelo PR #301 em 04/12/2026.
 - ✅ Temporada e cadastro de 2027: preparação publicada, migração aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
-- 🟡 Abertura sem calendário/classificação completos: implementação aprovada na v6.65.0. Cobertura e carga oficial de 2027 continuam pendentes. [Escopo e evidências](docs/releases/v6.65.0-abertura-sem-calendario.md).
+- ✅ Abertura sem calendário/classificação completos publicada na v6.65.0, PR #301. Cobertura e carga oficial de 2027 continuam pendentes. [Escopo e evidências](docs/releases/v6.65.0-abertura-sem-calendario.md).
+- 🟡 Endereço permanente decidido: reutilizar `bolaorigazzo.netlify.app` para o app e preservar `bolaorigazzo2026.netlify.app` como redirecionamento, sem excluir ou renomear projetos. Preparação e troca operacional ainda não executadas. [Roteiro da transição](docs/process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-para-o-endereço-permanente).
 - ✅ Pontuação por temporada publicada na v6.62.0 (PR #297), preservando 2026 e com migração remota conciliada. [Nota v6.62.0](docs/releases/v6.62.0-pontuacao-por-temporada.md).
 - ✅ Entregue na v6.61.6 (PR #295): progresso ADM com leitura paginada e conferência de completude acima de 1.000 registros. [Nota v6.61.6](docs/releases/v6.61.6-progresso-adm-paginado.md).
 - Logo permanente RIGAZZO, ícones e abertura atualizados. [Nota v6.61.4](docs/releases/v6.61.4-logo-rigazzo.md).
