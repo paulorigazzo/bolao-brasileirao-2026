@@ -1,3 +1,4 @@
+import {loadSeasonContext,leaguesForSeason} from "../js/season-context.js";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import {createClient} from "@supabase/supabase-js";
@@ -139,14 +140,14 @@ for(const fail of [false,true]){
  const db=database(seasonRows,(page,n)=>fail&&n===2?{...page,error:Error("falha intermediária")}:page);
  const notices=[];
  const context={state:{user:{id:"admin"},adminPickProgress:[{old:true}]},COMPETITIVE_READ_MODE:"leagues",GAME_GOAL_EVENTS_PREVIEW:false,
-  adminRoundGameIds,loadAdminPickProgress,Date,console:{warn(){}},gameStatusDisplay:()=>({key:"scheduled"}),
+  adminRoundGameIds,loadAdminPickProgress,loadSeasonContext,leaguesForSeason,Date,console:{warn(){}},gameStatusDisplay:()=>({key:"scheduled"}),
   currentRoundNumber:()=>38,legacyPendingRounds:()=>Array.from({length:37},(_,i)=>i+1),
   isAdminUser:()=>true,loadAdminCommunicationStatus:async()=>[],showMatchDetailsStatus(){},chooseActiveLeague:()=>null,
   localStorage:{},locked:()=>false,message:(text,error)=>notices.push({text,error})};
- context.sb={rpc:async name=>({data:name==="sou_gestor_central_ligas"?false:name==="obter_limite_participantes_ativos"?30:[],error:null}),from(table){
+ context.sb={rpc:async name=>({data:name==="obter_contexto_temporada"?{temporada_id:"season-2027",ano:2027,standard_id:"standard-2027"}:name==="sou_gestor_central_ligas"?false:name==="obter_limite_participantes_ativos"?30:[],error:null}),from(table){
   if(table==="progresso_palpites_adm")return db.from(table);
-  if(table==="jogos")return {select(){return this;},order(){return this;},then(resolve){return Promise.resolve({data:seasonGames,error:null}).then(resolve);}};
-  return {select(){return this;},eq(){return Promise.resolve({data:[],error:null});},order(){return Promise.resolve({data:[],error:null});}};
+  if(table==="jogos")return {select(){return this;},eq(key,value){assert.equal(key,"temporada");assert.equal(value,2027);return this;},order(){return this;},then(resolve){return Promise.resolve({data:seasonGames,error:null}).then(resolve);}};
+  return {select(){return this;},eq(){return this;},in(){return Promise.resolve({data:[],error:null});},order(){return Promise.resolve({data:[],error:null});}};
  }};
  vm.createContext(context);vm.runInContext(loadSource+reminderSource,context);
  await context.loadData({deferMatchDetails:true});

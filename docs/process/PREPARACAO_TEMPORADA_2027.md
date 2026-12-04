@@ -14,6 +14,10 @@ Atualização posterior ao inventário inicial: **backup do banco exportado e re
 
 Preparação iniciada pela entrega de [especificação inicial e inventário](INVENTARIO_PREPARACAO_2027.md), em revisão documental. Consultas somente de leitura confirmaram 380 jogos encerrados, 3.374 palpites, snapshots completos e checkpoint final reconciliado. Essa fotografia precedeu o backup, a restauração e os relatórios, posteriormente concluídos. O corte ainda não foi executado. A temporada segue ativa no banco. A divergência D01 sobre empates foi resolvida pelo responsável em 03/12: **manter 5 pontos para empate correto com placar diferente**, preservando o cálculo atual do cliente e do banco. A descrição anterior de 1 ponto para esse caso foi corrigida abaixo; 1 ponto total continua aprovado para placar exato invertido em 2027. Nenhuma regra de pontuação de 2026 foi alterada. O progresso ADM recebeu a correção publicada na v6.61.6 (PR #295).
 
+### Acompanhamento — 04/12/2026
+
+Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remota conciliada e preservação de 2026 conferida. Temporada, Standard e cadastro preparados na [v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md): aplicativo local em revisão e migração de preparação aplicada/conciliada em 04/12, com dados e rankings de 2026 preservados. Nenhuma manutenção, limpeza ou inicialização remota de 2027 executada; acesso a 2026 preservado.
+
 ## Decisões aprovadas
 
 | Tema | Decisão |
@@ -126,7 +130,7 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 
 - [ ] Atualizar configuração anual, contexto de temporada e Liga Standard, incluindo filtros e RPCs presos a 2026.
 - [ ] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador.
-- [ ] Publicar e homologar no projeto canônico a regra de placar invertido para 2027. Implementação local e testes isolados em revisão na [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md); migração remota aplicada e conferida, sem mudar a pontuação de 2026.
+- [x] Publicar e validar a regra de placar invertido para 2027: [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md), PR #297 integrado, migração remota conciliada e preservação de 2026 conferida. Homologação integrada da abertura permanece nas fases seguintes.
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
 - [ ] Tratar calendário incompleto, horários provisórios e recursos ainda indisponíveis sem inventar dados nem liberar jogos sem informações necessárias ao fechamento seguro.

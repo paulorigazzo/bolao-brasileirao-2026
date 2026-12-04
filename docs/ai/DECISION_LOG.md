@@ -2156,8 +2156,18 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 ## DEC-2026-072 — Pontuação pela temporada do jogo
 
 - Data: 2026-12-03.
-- Status: abordagem aprovada; migração remota aplicada e conciliada; aplicativo em revisão.
+- Status: entregue na v6.62.0, PR #297 integrado; migração remota conciliada.
 - Decisão: preservar a função legada de quatro placares e criar cálculo com nome próprio e temporada explícita. Aplicar 1 ponto total por inversão exata não empatada somente em 2027; manter 5 pontos para empate correto com placar diferente, conforme confirmação humana de 03/12.
 - Consequência: consumidores informam a temporada do jogo; a data atual e a seleção da liga não definem a regra. Anos ausentes ou diferentes de 2027 seguem o legado. Não supor vigência em 2028.
 - Controle: comparar dados e rankings de 2026, testar todos os consumidores em laboratório isolado e reconciliar a migração remota antes da publicação. Nenhuma limpeza ou alteração de Auth autorizada por esta decisão.
 - Fonte: [escopo, evidências e reversão v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md).
+
+
+## DEC-2026-073 — Contexto operacional e inicialização de 2027
+
+- Data: 2026-12-04.
+- Status: abordagem aprovada; aplicativo local em revisão e migração de preparação aplicada/conciliada em 04/12, sem inicializar 2027.
+- Decisão: obter a temporada operacional no banco e falhar se não existir exatamente uma ativa. Vincular a gestão à Standard dessa temporada, mantendo 2026 até o corte. Em 2027, exigir Standard e no máximo 30 ativos, contando o administrador.
+- Inicialização: rotina privada, somente para operação administrativa do banco, com identidade Auth verificada. Recusar dados antigos; repetir sem duplicar; recuperação apenas do criador original da Standard. Nenhuma promoção pelo cadastro público.
+- Limites: preparar e testar não autoriza executar corte, limpar dados, excluir contas, revogar sessões ou ativar 2027 em produção. Esses passos dependem do roteiro e de autorização específica.
+- Fonte: [escopo, critérios e recuperação v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md).

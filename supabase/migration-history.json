@@ -32,6 +32,7 @@
     { "version": "20261027172231", "name": "add_automatic_round_push", "status": "applied" },
     { "version": "20261027232038", "name": "add_admin_push_consolidation", "status": "applied" },
     { "version": "20261114005308", "name": "confirmar_agenda_chapecoense_vasco", "status": "applied" },
-    { "version": "20261204003040", "name": "add_season_scoring_2027", "status": "applied" }
+    { "version": "20261204003040", "name": "add_season_scoring_2027", "status": "applied" },
+    { "version": "20261204120224", "name": "prepare_season_onboarding_2027", "status": "applied" }
   ]
 }
