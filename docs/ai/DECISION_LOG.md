@@ -2166,8 +2166,17 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 ## DEC-2026-073 — Contexto operacional e inicialização de 2027
 
 - Data: 2026-12-04.
-- Status: abordagem aprovada; aplicativo local em revisão e migração de preparação aplicada/conciliada em 04/12, sem inicializar 2027.
+- Status: entregue na v6.63.0, PR #298 integrado; migração de preparação aplicada/conciliada, sem inicializar 2027.
 - Decisão: obter a temporada operacional no banco e falhar se não existir exatamente uma ativa. Vincular a gestão à Standard dessa temporada, mantendo 2026 até o corte. Em 2027, exigir Standard e no máximo 30 ativos, contando o administrador.
 - Inicialização: rotina privada, somente para operação administrativa do banco, com identidade Auth verificada. Recusar dados antigos; repetir sem duplicar; recuperação apenas do criador original da Standard. Nenhuma promoção pelo cadastro público.
 - Limites: preparar e testar não autoriza executar corte, limpar dados, excluir contas, revogar sessões ou ativar 2027 em produção. Esses passos dependem do roteiro e de autorização específica.
 - Fonte: [escopo, critérios e recuperação v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md).
+
+## DEC-2026-074 — Contexto anual dos serviços esportivos
+
+- Data: 2026-12-04.
+- Status: implementação aprovada, candidata v6.64.0 em revisão.
+- Decisão: servidor resolve temporada ativa e Standard por leitura com o cliente interno existente, sem ano do relógio, nova migração ou exceção na autorização pública. Aceitar somente o Brasileirão 2026/2027; outros contextos exigem decisão específica.
+- Consequência: sincronização, classificação, diagnóstico, agendamento e consumidores anuais de notificações usam o mesmo ano validado. Respostas de outro ano/competição são recusadas antes de persistir; cache e logs não atravessam temporadas.
+- Limites: logs antigos sem ano explícito ficam fora da saúde/cadência atuais; o diagnóstico pode ficar sem sincronização conhecida até o primeiro sucesso identificado por ano. O corte continua exigindo suspensão dos produtores, pois validações entre requisições não constituem bloqueio transacional global.
+- Fonte: [escopo, critérios e reversão v6.64.0](../releases/v6.64.0-isolamento-anual-servidor.md).

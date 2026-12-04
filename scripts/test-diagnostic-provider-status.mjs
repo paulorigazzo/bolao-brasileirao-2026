@@ -7,14 +7,14 @@ import { SPORTS_DATA_PROVIDER, providerClassificationSnapshotId } from "../netli
 
 const now = new Date("2026-09-15T02:00:00.000Z");
 const logs = [
-  { criado_em: "2026-09-15T01:55:00.000Z", sucesso: true, detalhes: { provider: SPORTS_DATA_PROVIDER } },
+  { criado_em: "2026-09-15T01:55:00.000Z", sucesso: true, detalhes: { provider: SPORTS_DATA_PROVIDER, season:2026 } },
   { criado_em: "2026-09-14T22:00:00.000Z", sucesso: true, detalhes: { provider: "fonte-arquivada" } },
 ];
 
-assert.equal(diagnosticLogsForProvider(logs, SPORTS_DATA_PROVIDER).length, 1);
-assert.equal(diagnosticProviderStatus(logs, SPORTS_DATA_PROVIDER, now).status, "online");
-assert.equal(diagnosticProviderStatus([], SPORTS_DATA_PROVIDER, now).status, "unknown");
-assert.equal(diagnosticProviderStatus([{ criado_em: "2026-09-15T01:59:00.000Z", sucesso: false, detalhes: { provider: SPORTS_DATA_PROVIDER } }], SPORTS_DATA_PROVIDER, now).status, "degraded");
+assert.equal(diagnosticLogsForProvider(logs, SPORTS_DATA_PROVIDER,2026).length, 1);
+assert.equal(diagnosticProviderStatus(logs, SPORTS_DATA_PROVIDER, now,2026).status, "online");
+assert.equal(diagnosticProviderStatus([], SPORTS_DATA_PROVIDER, now,2026).status, "unknown");
+assert.equal(diagnosticProviderStatus([{ criado_em: "2026-09-15T01:59:00.000Z", sucesso: false, detalhes: { provider: SPORTS_DATA_PROVIDER, season:2026 } }], SPORTS_DATA_PROVIDER, now,2026).status, "degraded");
 assert.equal(diagnosticCrestCheck({ ok: false, failures: [{}] }).ok, false);
 assert.equal(diagnosticCrestCheck({ ok: true, clubs: 20, failures: [] }).ok, true);
 assert.equal(providerClassificationSnapshotId("BSA-2026"), "BSA-2026:api-football");

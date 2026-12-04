@@ -145,7 +145,7 @@ export function normalizeApiFootballStatus(rawStatus = {}) {
 
 function normalizeRound(rawRound, competitionId, season, warnings) {
   const roundRaw = nonEmpty(rawRound);
-  if (Number(competitionId) !== 71 || Number(season) !== 2026 || !roundRaw) {
+  if (Number(competitionId) !== 71 || ![2026, 2027].includes(Number(season)) || !roundRaw) {
     if (roundRaw) warnings.push("round_not_normalized");
     return { roundNumber: null, roundRaw };
   }

@@ -1,8 +1,9 @@
+import { loadServerSeasonContext, assertCurrentServerSeason, assertProviderSeason } from "./_season-context.mjs";
 import { normalizeApiFootballFixturesEnvelope, normalizeApiFootballStandingsEnvelope } from "../../src/sports-data/api-football-adapter.mjs";
 import { evolveEstimatedLiveClock } from "../../js/live-match-minute.js";
 import { sanitizeGameForStatus, sanitizeGameSchedule } from "./_sync-policy.mjs";
 import { isMissingTableError, requireEnv, serviceClient } from "./_api-helpers.mjs";
-import { API_FOOTBALL_LEAGUE_ID, CLASSIFICATION_SNAPSHOT_ID, SEASON_YEAR } from "./_constants.mjs";
+import { API_FOOTBALL_LEAGUE_ID, COMPETITION_CODE } from "./_constants.mjs";
 import { providerClassificationSnapshotId, SPORTS_DATA_PROVIDER } from "./_sports-data-provider.mjs";
 import { apiFootballLocalCrestUrl } from "../../src/sports-data/api-football-local-crests.mjs";
 import { canonicalizeApiFootballStandings } from "../../src/sports-data/api-football-team-catalog.mjs";
@@ -113,23 +114,26 @@ export async function syncApiFootballGames(options = {}) {
   const requested = new Set((options.matchIds || []).map(Number).filter(Number.isInteger));
   const supabase = options.supabase || serviceClient();
   const requestImpl = options.requestImpl || request;
-  let query = supabase.from("jogos").select("id_jogo,rodada,time_casa,time_fora,inicio,status,gols_casa,gols_fora,minuto_estimado,periodo_estimado,relogio_referencia_em,situacao_agendamento,fonte_agendamento,agendamento_confirmado_em,data_base,local_partida,time_casa_id,time_fora_id,time_casa_logo,time_fora_logo,api_football_id,api_football_time_casa_id,api_football_time_fora_id");
+  const seasonContext = await loadServerSeasonContext(supabase);
+  if (options.seasonContext && options.seasonContext.id !== seasonContext.id) throw new Error("season_context_changed");
+  let query = supabase.from("jogos").select("temporada,id_jogo,rodada,time_casa,time_fora,inicio,status,gols_casa,gols_fora,minuto_estimado,periodo_estimado,relogio_referencia_em,situacao_agendamento,fonte_agendamento,agendamento_confirmado_em,data_base,local_partida,time_casa_id,time_fora_id,time_casa_logo,time_fora_logo,api_football_id,api_football_time_casa_id,api_football_time_fora_id").eq("temporada", seasonContext.year);
   if (requested.size) query = query.in("id_jogo", [...requested]);
   const { data: canonical, error: canonicalError } = await query;
   if (canonicalError) throw new Error(`Supabase: ${canonicalError.message}`);
   const observedAt = new Date().toISOString();
+  if ((canonical || []).some(game => Number(game.temporada) !== seasonContext.year)) throw new Error("canonical_season_mismatch");
   const scopedCanonical = scopeApiFootballSyncGames(canonical || [], [...requested]);
   const mappedCanonical = scopedCanonical.filter((game) => game.api_football_id && game.api_football_time_casa_id && game.api_football_time_fora_id);
   if (requested.size && mappedCanonical.length !== requested.size) throw new Error("api_football_mapping_incomplete");
   if (!mappedCanonical.length) {
     const { data: previousLogs, error: previousLogError } = await supabase.from("api_sync_log")
       .select("detalhes")
-      .eq("sucesso", true)
+      .eq("sucesso", true).eq("detalhes->>season", String(seasonContext.year)).eq("detalhes->>provider", SPORTS_DATA_PROVIDER)
       .order("criado_em", { ascending: false })
       .limit(1);
     const quota = previousLogError ? null : previousLogs?.[0]?.detalhes?.quota || null;
     const report = {
-      ok: true, provider: SPORTS_DATA_PROVIDER, imported: 0,
+      ok: true, provider: SPORTS_DATA_PROVIDER, season: seasonContext.year, imported: 0,
       unmappedSkipped: scopedCanonical.length, repairedCount: 0,
       terminalSkipped: requested.size ? 0 : (canonical || []).length - scopedCanonical.length,
       repairs: [], apiCalls: 0, syncMode: requested.size ? "live" : "full",
@@ -137,18 +141,21 @@ export async function syncApiFootballGames(options = {}) {
       durationMs: Date.now() - startedAt, synchronizedAt: observedAt, quota,
       skippedReason: "no_mapped_non_terminal_games",
     };
+    await assertCurrentServerSeason(supabase, seasonContext);
     const { error: logError } = await supabase.from("api_sync_log").insert({ origem: trigger, sucesso: true,
       duracao_ms: report.durationMs, chamadas_api: 0, jogos_atualizados: 0, detalhes: report });
     if (logError && !isMissingTableError(logError)) console.warn("Falha ao registrar sincronização:", logError.message);
     return report;
   }
-  const { response, payload } = await requestImpl(`/fixtures?league=${API_FOOTBALL_LEAGUE_ID}&season=${SEASON_YEAR}`);
+  const { response, payload } = await requestImpl(`/fixtures?league=${API_FOOTBALL_LEAGUE_ID}&season=${seasonContext.year}`);
   const normalized = normalizeApiFootballFixturesEnvelope(payload, { observedAt, httpStatus: response.status, headers: response.headers });
   if (!normalized.observation.responseValid) throw new Error(normalized.observation.errors[0] || "fixtures_response_invalid");
   assertApiFootballQuota(normalized.observation);
+  assertProviderSeason(normalized.games, seasonContext);
   const plan = buildApiFootballSyncPlan({ canonicalGames: scopedCanonical, providerGames: normalized.games,
     requestedMatchIds: [...requested], observedAt });
-  const merged = plan.updates;
+  const merged = plan.updates.map(row => ({ ...row, temporada: seasonContext.year }));
+  await assertCurrentServerSeason(supabase, seasonContext);
   const { error: writeError } = await supabase.from("jogos").upsert(merged, { onConflict: "id_jogo" });
   if (writeError) throw new Error(`Supabase: ${writeError.message}`);
   const providersByFixture = new Map(normalized.games.map((game) => [Number(game.providerFixtureId), game]));
@@ -166,6 +173,13 @@ export async function syncApiFootballGames(options = {}) {
         observedAt, httpStatus: detailRequest.response.status, headers: detailRequest.response.headers,
       });
       if (!detailed.observation.responseValid) throw new Error(detailed.observation.errors[0] || "details_response_invalid");
+      assertProviderSeason(detailed.games, seasonContext);
+      const requestedDetails = new Set(detailFixtureIds);
+      if (detailed.games.length !== requestedDetails.size || detailed.games.some(game => !requestedDetails.has(game.providerFixtureId))) throw new Error("details_fixture_scope_invalid");
+      for (const provider of detailed.games) {
+        const canonicalGame = mappedCanonical.find(game => Number(game.api_football_id) === provider.providerFixtureId);
+        apiFootballGameForCanonical(provider, canonicalGame, observedAt);
+      }
       detailedProvidersByFixture = new Map(detailed.games.map((game) => [Number(game.providerFixtureId), game]));
       const rawByFixture = new Map(detailPayload.response.map((item) => [Number(item?.fixture?.id), item]));
       const detailCanonical = mappedCanonical.filter((game) => detailFixtureIds.includes(Number(game.api_football_id)));
@@ -181,6 +195,7 @@ export async function syncApiFootballGames(options = {}) {
         else {
           const existingById = new Map((existing.data || []).map((row) => [Number(row.id_jogo), row]));
           const rows = eligible.map((row) => mergeGameDetailsProjection(existingById.get(Number(row.id_jogo)), row));
+          await assertCurrentServerSeason(supabase, seasonContext);
           const write = await supabase.from("detalhes_partida_cache").upsert(rows, { onConflict: "id_jogo" });
           if (write.error) throw new Error(isMissingTableError(write.error) ? "projection_unavailable" : "details_projection_write_failed");
           detailProjection.updated = rows.length;
@@ -197,11 +212,12 @@ export async function syncApiFootballGames(options = {}) {
   const eventSkipped = eventCandidates.filter((candidate) => !candidate.eligible).map((candidate) => candidate.reason);
   let eventProjectionError = null;
   if (eventRows.length) {
+    await assertCurrentServerSeason(supabase, seasonContext);
     const { error } = await supabase.from("eventos_partida_cache").upsert(eventRows, { onConflict: "id_jogo" });
     if (error) eventProjectionError = isMissingTableError(error) ? "projection_unavailable" : "projection_write_failed";
   }
   const report = {
-    ok: true, provider: SPORTS_DATA_PROVIDER, imported: merged.length,
+    ok: true, provider: SPORTS_DATA_PROVIDER, season: seasonContext.year, imported: merged.length,
     unmappedSkipped: plan.unmappedCount, repairedCount: plan.repairs.length,
     terminalSkipped: requested.size ? 0 : (canonical || []).length - scopedCanonical.length,
     repairs: plan.repairs.slice(0, 50), apiCalls: 1 + detailCalls, syncMode: requested.size ? "live" : "full",
@@ -218,20 +234,22 @@ export async function syncApiFootballGames(options = {}) {
   return report;
 }
 
-export async function apiFootballClassification(canonicalGames, fetchImpl = fetch) {
+export async function apiFootballClassification(canonicalGames, fetchImpl = fetch, seasonContext) {
+  if (!seasonContext) throw new Error("season_context_unavailable");
   const observedAt = new Date().toISOString();
-  const { response, payload } = await request(`/standings?league=${API_FOOTBALL_LEAGUE_ID}&season=${SEASON_YEAR}`, fetchImpl);
+  const { response, payload } = await request(`/standings?league=${API_FOOTBALL_LEAGUE_ID}&season=${seasonContext.year}`, fetchImpl);
   const normalized = normalizeApiFootballStandingsEnvelope(payload, { observedAt, httpStatus: response.status, headers: response.headers });
   if (!normalized.observation.responseValid || !normalized.standings) throw new Error(normalized.observation.errors[0] || "standings_response_invalid");
   assertApiFootballQuota(normalized.observation);
+  assertProviderSeason([normalized.standings], seasonContext);
   return apiFootballClassificationResult(normalized.standings, canonicalGames, observedAt);
 }
 
 export function apiFootballClassificationResult(standing, canonicalGames, observedAt = new Date().toISOString()) {
   const canonicalStanding = canonicalizeApiFootballStandings(standing, canonicalGames);
   return {
-    id: providerClassificationSnapshotId(CLASSIFICATION_SNAPSHOT_ID),
-    result: { ok: true, competition: standing.competitionName, season: String(standing.season), currentMatchday: standing.currentRound,
+    id: providerClassificationSnapshotId(`${COMPETITION_CODE}-${standing.season}`),
+    result: { ok: true, competitionProviderId: standing.competitionProviderId, competition: standing.competitionName, season: String(standing.season), currentMatchday: standing.currentRound,
       updatedAt: observedAt, source: "api", provider: SPORTS_DATA_PROVIDER,
       table: canonicalStanding.table.map((row) => ({ position: row.position, teamId: row.providerTeamId, team: row.teamName,
         crest: apiFootballLocalCrestUrl(row.providerTeamId), playedGames: row.played, won: row.won, draw: row.drawn, lost: row.lost,

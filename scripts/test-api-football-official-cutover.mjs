@@ -1,3 +1,4 @@
+import { withSeasonTables } from "./season-service-fixture.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import fixture from "../fixtures/api-football/fixture-1492340.sanitized.json" with { type: "json" };
@@ -110,16 +111,16 @@ assert.deepEqual(scopeApiFootballSyncGames([
 const noOpWrites = [];
 let noOpApiCalls = 0;
 const noOpCanonical = [
-  ...Array.from({ length: 260 }, (_, index) => ({ id_jogo: index + 1, status: "encerrado" })),
-  ...Array.from({ length: 120 }, (_, index) => ({ id_jogo: index + 261, status: "agendado" })),
-  ...Array.from({ length: 4 }, (_, index) => ({ id_jogo: index + 381, status: "adiado" })),
+  ...Array.from({ length: 260 }, (_, index) => ({ temporada:2026, id_jogo: index + 1, status: "encerrado" })),
+  ...Array.from({ length: 120 }, (_, index) => ({ temporada:2026, id_jogo: index + 261, status: "agendado" })),
+  ...Array.from({ length: 4 }, (_, index) => ({ temporada:2026, id_jogo: index + 381, status: "adiado" })),
 ];
 const noOpSupabase = {
   from(table) {
-    if (table === "jogos") return { select: async () => ({ data: noOpCanonical, error: null }) };
+    if (table === "jogos") return { select: () => ({eq: async () => ({ data: noOpCanonical, error: null })}) };
     if (table === "api_sync_log") return {
       select: () => ({
-        eq: () => ({
+        eq: () => ({eq(){return this;},
           order: () => ({
             limit: async () => ({ data: [{ detalhes: { quota: { dailyRemaining: 7000, dailyLimit: 7500, minuteRemaining: 299, minuteLimit: 300 } } }], error: null }),
           }),
@@ -132,7 +133,7 @@ const noOpSupabase = {
 };
 const noOpReport = await syncApiFootballGames({
   trigger: "agendado:manutencao_6h",
-  supabase: noOpSupabase,
+  supabase: withSeasonTables(noOpSupabase),
   requestImpl: async () => { noOpApiCalls += 1; throw new Error("A API não deveria ser consultada."); },
 });
 assert.equal(noOpApiCalls, 0);
@@ -150,14 +151,14 @@ assert.equal(noOpWrites[0].jogos_atualizados, 0);
 await assert.rejects(
   syncApiFootballGames({
     matchIds: [261],
-    supabase: {
+    supabase: withSeasonTables({
       from(table) {
         if (table === "jogos") return {
-          select: () => ({ in: async () => ({ data: [noOpCanonical[260]], error: null }) }),
+          select: () => ({ eq(){return this;}, in: async () => ({ data: [noOpCanonical[260]], error: null }) }),
         };
         throw new Error(`Tabela inesperada no teste explícito: ${table}`);
       },
-    },
+    }),
     requestImpl: async () => { noOpApiCalls += 1; throw new Error("A API não deveria ser consultada."); },
   }),
   /api_football_mapping_incomplete/,

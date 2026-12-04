@@ -1,7 +1,7 @@
 import webpush from "web-push";
 import {randomUUID} from "node:crypto";
 import {serviceClient} from "./_api-helpers.mjs";
-import {SEASON_YEAR} from "./_constants.mjs";
+import {loadServerSeasonContext,assertCurrentServerSeason} from "./_season-context.mjs";
 import {reminderMessage} from "./_web-push-reminder.mjs";
 import {runAdminConsolidations} from "./_admin-push-consolidation.mjs";
 
@@ -10,7 +10,8 @@ export function automaticPushDue(now=Date.now(),env=name=>globalThis.Netlify?.en
     && new Date(now).getUTCMinutes()%5===0;
 }
 
-export function automaticPushPayload(job,content,season=SEASON_YEAR){
+export function automaticPushPayload(job,content,season){
+  if(![2026,2027].includes(Number(season))) throw new Error("season_context_invalid");
   const round=Number(job.rodada);
   if(job.tipo==="summary"){
     const points=Number(content.points),exact=Number(content.exact);
@@ -31,9 +32,12 @@ export function pushFailureResult(error){
 }
 
 export async function runAutomaticRoundPush({now=Date.now(),env=name=>globalThis.Netlify?.env?.get?.(name)||process.env[name],
-  client,send,worker=randomUUID(),season=SEASON_YEAR,deploymentContext}={}){
+  client,send,worker=randomUUID(),season,seasonContext,deploymentContext}={}){
   if(!automaticPushDue(now,env,deploymentContext)) return {enabled:false};
   const supabase=client||serviceClient();
+  const context=await loadServerSeasonContext(supabase);
+  if((season!==undefined&&Number(season)!==context.year)||(seasonContext&&seasonContext.id!==context.id)) throw new Error("season_context_changed");
+  season=context.year;
   const rpc=async(name,args)=>{
     const request=supabase.rpc(name,args);
     const {data,error}=await (request.abortSignal?request.abortSignal(AbortSignal.timeout(1500)):request);
@@ -46,6 +50,7 @@ export async function runAutomaticRoundPush({now=Date.now(),env=name=>globalThis
     webpush.setVapidDetails(value("VAPID_SUBJECT"),value("VAPID_PUBLIC_KEY"),value("VAPID_PRIVATE_KEY"));
     send=(subscription,payload,options)=>webpush.sendNotification(subscription,payload,options);
   }
+  await assertCurrentServerSeason(supabase,context);
   await rpc("preparar_push_automaticos_com_adm",{p_temporada:season});
   const jobs=await rpc("reservar_push_automaticos",{p_temporada:season,p_worker:worker,p_limite:100})||[];
   // Limite menor nas RPCs administrativas preserva o orçamento da função agendada.
