@@ -1,3 +1,5 @@
+import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./season-presentation.js";
+import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue, writeStoredValue } from "./season-storage.js";
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
 import { createAdminNotificationsController } from "./admin-notifications.js";
@@ -39,7 +41,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.65.1";
+const APP_VERSION = "6.66.0";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -90,8 +92,11 @@ let temporaryRankingAllowUnavailable=false;
 let adminPushReminderReturnFocus=null;
 const $ = id => document.getElementById(id);
 const show = (id, visible=true) => $(id)?.classList.toggle("hidden", !visible);
-const REGISTRATION_DRAFT_KEY="bolaoRegistrationDraft";
-const PUSH_PROMPT_STORAGE_PREFIX="bolao:push-activation-prompt:";
+const REGISTRATION_DRAFT_KEY=publicSeasonKey("registration-draft",PUBLIC_SEASON_YEAR);
+const REGISTRATION_INTENT_KEY=publicSeasonKey("registration-intent",PUBLIC_SEASON_YEAR);
+let pickDraftScope=null;
+applySeasonPresentation(document);
+
 let pushPromptShownThisSession=false;
 let pushPromptTimer=null;
 let pushPromptReturnFocus=null;
@@ -511,12 +516,12 @@ function deadlineText(game){
 
 function isRegistrationLink(){
   const params=new URLSearchParams(location.search);
-  return params.get("cadastro")==="1" || sessionStorage.getItem("bolaoRegistrationIntent")==="1";
+  return params.get("cadastro")==="1" || readStoredValue("sessionStorage",REGISTRATION_INTENT_KEY)==="1";
 }
 
 function readRegistrationDraft(){
   try{
-    const parsed=JSON.parse(sessionStorage.getItem(REGISTRATION_DRAFT_KEY)||"{}");
+    const parsed=JSON.parse(readStoredValue("sessionStorage",REGISTRATION_DRAFT_KEY)||"{}");
     return {
       name:String(parsed?.name||"").trim(),
       phone:normalizeBrazilPhone(parsed?.phone||""),
@@ -553,7 +558,7 @@ function validateRegistrationDraft(draft,{showStatus=true}={}){
 
 function persistRegistrationDraft(){
   const draft=collectRegistrationDraft();
-  sessionStorage.setItem(REGISTRATION_DRAFT_KEY,JSON.stringify(draft));
+  writeStoredValue("sessionStorage",REGISTRATION_DRAFT_KEY,JSON.stringify(draft));
   return draft;
 }
 
@@ -613,7 +618,7 @@ async function login(){
   if(registration){
     draft=persistRegistrationDraft();
     if(!validateRegistrationDraft(draft)) return;
-    sessionStorage.setItem("bolaoRegistrationIntent","1");
+    writeStoredValue("sessionStorage",REGISTRATION_INTENT_KEY,"1");
   }
   if(registration && state.user){
     const button=$("heroLoginBtn");
@@ -621,8 +626,8 @@ async function login(){
     button.textContent="Enviando cadastro…";
     try{
       state.membership=await requestMembership(state.user.email,draft);
-      sessionStorage.removeItem(REGISTRATION_DRAFT_KEY);
-      sessionStorage.removeItem("bolaoRegistrationIntent");
+      writeStoredValue("sessionStorage",REGISTRATION_DRAFT_KEY,null);
+      writeStoredValue("sessionStorage",REGISTRATION_INTENT_KEY,null);
       renderMembershipStatus();
     }catch(error){
       if($("registrationFormStatus")) $("registrationFormStatus").textContent=error.message||"Não foi possível enviar o cadastro.";
@@ -668,7 +673,7 @@ async function loadParticipant(){
   if(!authorization){
     if(!isRegistrationLink()) throw new Error("Esta conta ainda não está autorizada. Use o link de cadastro enviado pelo administrador.");
     authorization=await requestMembership(email);
-    sessionStorage.removeItem(REGISTRATION_DRAFT_KEY);
+    writeStoredValue("sessionStorage",REGISTRATION_DRAFT_KEY,null);
   }
 
   if(authorization){
@@ -794,9 +799,9 @@ function renderPushPreferences(){
   else status.textContent="Os lembretes estão desativados neste aparelho.";
 }
 
-function pushPromptStorageKey(){return `${PUSH_PROMPT_STORAGE_PREFIX}${state.user?.id||"anonymous"}`;}
+function pushPromptStorageKey(){return participantSeasonKey("push-activation-prompt",state.user?.id,state.seasonContext);}
 function pushPromptDismissedUntil(){
-  try{return Number(localStorage.getItem(pushPromptStorageKey()))||0;}catch(_error){return 0;}
+  try{return Number(readStoredValue("localStorage",pushPromptStorageKey()))||0;}catch(_error){return 0;}
 }
 function closePushActivationPrompt({restoreFocus=true}={}){
   show("pushActivationPrompt",false);
@@ -805,7 +810,7 @@ function closePushActivationPrompt({restoreFocus=true}={}){
   pushPromptReturnFocus=null;
 }
 function dismissPushActivationPrompt(){
-  try{localStorage.setItem(pushPromptStorageKey(),String(nextPushActivationPromptDate()));}catch(_error){}
+  try{writeStoredValue("localStorage",pushPromptStorageKey(),String(nextPushActivationPromptDate()));}catch(_error){}
   closePushActivationPrompt();
 }
 function maybeOpenPushActivationPrompt(){
@@ -1054,7 +1059,7 @@ async function loadLeagueContext(league){
   state.leagueRankingMovement=rankingMovement||[];
   state.activeLeague=league;
   state.leagueContextStatus="ready";
-  persistActiveLeague(league,{userId:state.user?.id,storage:localStorage});
+  persistActiveLeague(league,{userId:state.user?.id,storage:browserStorage("localStorage"),seasonContext:state.seasonContext});
   applyCanonicalParticipantNames();
   renderLeagueContext();
   return true;
@@ -1123,7 +1128,11 @@ function loadStartupMatchDetails(){
 
 async function loadData({deferMatchDetails=false}={}){
   const context=await loadSeasonContext(sb);
+  if(state.seasonContext && (String(state.seasonContext.temporada_id)!==String(context.temporada_id)
+      || state.seasonContext.ano!==context.ano)) throw new Error("A temporada mudou. Reabra o app para continuar.");
   state.seasonContext=context;
+  applySeasonPresentation(document,context);
+  loadPickDrafts();
   if(state.standings && !standingsMatchSeason(state.standings,context.ano)) state.standings=null;
   const {data:games,error:gErr}=await sb.from("jogos").select("*").eq("temporada",context.ano).order("rodada").order("inicio");
   if(gErr) throw gErr;
@@ -1163,7 +1172,7 @@ async function loadData({deferMatchDetails=false}={}){
     const previewIds=new Set(previews.map(item=>Number(item.id_jogo)));
     state.gameEventProjections=[...state.gameEventProjections.filter(item=>!previewIds.has(Number(item.id_jogo))),...previews];
   }
-  const league=chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:localStorage});
+  const league=chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:browserStorage("localStorage"),seasonContext:state.seasonContext});
   if(!league){ if(state.leagueManager) await refreshAdminLeagues(); return false; }
   if(COMPETITIVE_READ_MODE==="legacy") await loadLegacyCompetitiveContext(league);
   else await loadLeagueContext(league);
@@ -1340,7 +1349,7 @@ async function submitLeagueDeletion(event){
 async function refreshAdminLeagues(){if(!state.leagueManager)return;$("adminLeaguesStatus").textContent="Carregando ligas…";try{await loadAdministeredLeagues();renderAdminLeagues();$("adminLeaguesStatus").textContent="";}catch(error){$("adminLeaguesStatus").textContent=error.message||"Não foi possível carregar as ligas.";}}
 async function openLeagueCreation(){show("leagueCreateModal",true);document.body.classList.add("modal-open");$("leagueCreateStatus").textContent="";setTimeout(()=>$("newLeagueName")?.focus(),30);}
 function closeLeagueCreation(){show("leagueCreateModal",false);document.body.classList.remove("modal-open");$("adminCreateLeagueButton")?.focus();}
-async function reloadLeagues(preferredId=null){const {data,error}=await sb.rpc("listar_minhas_ligas");if(error)throw error;state.leagues=leaguesForSeason(data,state.seasonContext);const league=state.leagues.find(item=>String(item.liga_id)===String(preferredId))||chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:localStorage});if(!league)throw new Error("Nenhuma liga ativa disponível.");if(COMPETITIVE_READ_MODE==="legacy")await loadLegacyCompetitiveContext(league);else await loadLeagueContext(league);renderLeagueScopedViews();}
+async function reloadLeagues(preferredId=null){const {data,error}=await sb.rpc("listar_minhas_ligas");if(error)throw error;state.leagues=leaguesForSeason(data,state.seasonContext);const league=state.leagues.find(item=>String(item.liga_id)===String(preferredId))||chooseActiveLeague(state.leagues,{userId:state.user?.id,storage:browserStorage("localStorage"),seasonContext:state.seasonContext});if(!league)throw new Error("Nenhuma liga ativa disponível.");if(COMPETITIVE_READ_MODE==="legacy")await loadLegacyCompetitiveContext(league);else await loadLeagueContext(league);renderLeagueScopedViews();}
 async function createLeague(event){event.preventDefault();const name=$("newLeagueName").value.trim();$("leagueCreateStatus").textContent="Criando liga…";try{const {data,error}=await sb.rpc("criar_liga",{p_nome:name});if(error)throw error;const activeId=state.activeLeague?.liga_id;await reloadLeagues(activeId);await refreshAdminLeagues();$("leagueCreateForm").reset();closeLeagueCreation();message(`Liga ${name} criada. A liga ativa não foi alterada.`);[...($("adminLeaguesList")?.querySelectorAll("[data-admin-league-manage]")||[])].find(button=>String(button.dataset.adminLeagueManage)===String(data))?.focus();}catch(error){$("leagueCreateStatus").textContent=error.message||"Não foi possível criar a liga.";}}
 async function renameLeague(event){event.preventDefault();const name=$("leagueNameInput").value.trim();$("leagueAdminStatus").textContent="Renomeando…";try{const {error}=await sb.rpc("renomear_liga",{p_liga_id:state.adminTargetLeague.liga_id,p_nome:name});if(error)throw error;await reloadLeagues(state.activeLeague?.liga_id);await refreshAdminLeagues();state.adminTargetLeague=state.administeredLeagues.find(item=>String(item.liga_id)===String(state.adminTargetLeague.liga_id));renderLeagueManagement();$("leagueAdminStatus").textContent="Liga renomeada.";}catch(error){$("leagueAdminStatus").textContent=error.message||"Não foi possível renomear a liga.";}}
 async function changeLeagueStatus(leagueId,active){if(!confirm(`${active?'Reativar':'Arquivar'} esta liga? Os membros e palpites serão preservados.`))return;try{const {error}=await sb.rpc("alterar_status_liga",{p_liga_id:leagueId,p_ativa:active});if(error)throw error;if(!active)closeLeagueManagement();await reloadLeagues(state.activeLeague?.liga_id);await refreshAdminLeagues();message(active?"Liga reativada. A liga ativa não foi alterada.":"Liga arquivada. Histórico preservado.");}catch(error){message(error.message||"Não foi possível alterar a liga.",true);}}
@@ -1477,12 +1486,15 @@ function goToCurrentRound(){
 }
 function ownPick(gameId){ return state.ownPicks.find(p=>Number(p.id_jogo)===Number(gameId)); }
 
-const PICK_DRAFTS_STORAGE_KEY = "bolao-pick-drafts";
+function pickDraftStorageKey(){return participantSeasonKey("pick-drafts",state.user?.id,state.seasonContext);}
 
 function loadPickDrafts(){
+  const key=pickDraftStorageKey();
+  if(key && key===pickDraftScope) return;
+  pickDraftScope=key;
   try{
-    const stored=JSON.parse(sessionStorage.getItem(PICK_DRAFTS_STORAGE_KEY)||"{}");
-    state.pickDrafts=stored && typeof stored==="object" ? stored : {};
+    const stored=JSON.parse(readStoredValue("sessionStorage",key)||"{}");
+    state.pickDrafts=stored && typeof stored==="object" && !Array.isArray(stored) ? stored : {};
   }catch{
     state.pickDrafts={};
   }
@@ -1490,7 +1502,7 @@ function loadPickDrafts(){
 
 function persistPickDrafts(){
   try{
-    sessionStorage.setItem(PICK_DRAFTS_STORAGE_KEY,JSON.stringify(state.pickDrafts));
+    writeStoredValue("sessionStorage",pickDraftStorageKey(),JSON.stringify(state.pickDrafts));
   }catch(error){
     console.warn(`[Bolão v${APP_VERSION}] Não foi possível preservar os rascunhos de palpites.`,error);
   }
@@ -1580,7 +1592,6 @@ function updateCardDraftUi(card){
   updateSaveControls();
 }
 
-loadPickDrafts();
 
 
 function roundLifecycleSummary(games){
@@ -2904,7 +2915,7 @@ function renderMyTeam(){
   host.innerHTML=`
     <article class="my-team-hero card">
       <div class="my-team-hero-overview">
-        <div class="my-team-hero-main"><span class="my-team-crest">${crest}</span><div><span class="eyebrow">MEU TIME</span><h1 id="myTeamPageTitle">${escapeHtml(teamName)}</h1><p>Brasileirão 2026</p></div></div>
+        <div class="my-team-hero-main"><span class="my-team-crest">${crest}</span><div><span class="eyebrow">MEU TIME</span><h1 id="myTeamPageTitle">${escapeHtml(teamName)}</h1><p>${seasonLabels(state.seasonContext).competition}</p></div></div>
         ${renderMyTeamStandings(row)}
       </div>
       <button class="secondary my-team-campaign-action" type="button" data-my-team-action="campaign">Ver campanha do ${escapeHtml(teamName)} <span aria-hidden="true">›</span></button>
@@ -3199,7 +3210,7 @@ function homeV2LeagueMetric(card){
 }
 function homeV2LeagueHighlights(cards,prefix="homeV2",roundAccess=""){
   return `<section id="${prefix}LeagueHighlightsSection" class="v2-league-highlights ${cards.length||roundAccess?'':'hidden'}" aria-labelledby="${prefix}LeagueHighlightsTitle">
-    <header><h2 id="${prefix}LeagueHighlightsTitle">Destaques do Bolão</h2><p><span class="v2-highlights-league-name">${escapeHtml(activeLeagueName(state.activeLeague))}</span> · Temporada 2026</p></header>
+    <header><h2 id="${prefix}LeagueHighlightsTitle">Destaques do Bolão</h2><p><span class="v2-highlights-league-name">${escapeHtml(activeLeagueName(state.activeLeague))}</span> · ${seasonLabels(state.seasonContext).season}</p></header>
     <div class="v2-league-metrics">${cards.map(homeV2LeagueMetric).join('')}<div id="${prefix}RoundLeaderSlot" class="v2-round-leader-slot"></div></div>${roundAccess}
   </section>`;
 }
@@ -3499,7 +3510,7 @@ function renderRanking(){
       <div class="ranking-hero-meta"><span>${updatedLabel}</span></div>
     </div>
     <div class="ranking-hero-side">
-      <div class="ranking-hero-orbit" aria-hidden="true"><span>🏆</span><small>BR 2026</small></div>
+      <div class="ranking-hero-orbit" aria-hidden="true"><span>🏆</span><small>${seasonLabels(state.seasonContext).shortCompetition}</small></div>
       <strong>${me?me.total:"—"}</strong>
       <span>${me?"pontos":"sem pontuação"}</span>
     </div>
@@ -3571,7 +3582,7 @@ function renderFriendlyRankingsModal(){
   if($('friendlyRankingsHotPhrase')) $('friendlyRankingsHotPhrase').textContent=`“${friendlyRankingsModel.hot.phrase}”`;
   if($('friendlyRankingsEfficiencyList')) $('friendlyRankingsEfficiencyList').innerHTML=friendlyRankingRows(friendlyRankingsModel.efficiency.ranking,'efficiency');
   if($('friendlyRankingsHotList')) $('friendlyRankingsHotList').innerHTML=friendlyRankingRows(friendlyRankingsModel.hot.ranking,'hot');
-  if($('friendlyRankingsRecordsScope')) $('friendlyRankingsRecordsScope').textContent=`${state.activeLeague?.liga_nome||'Liga selecionada'} · Temporada 2026`;
+  if($('friendlyRankingsRecordsScope')) $('friendlyRankingsRecordsScope').textContent=`${state.activeLeague?.liga_nome||'Liga selecionada'} · ${seasonLabels(state.seasonContext).season}`;
   const records=friendlyRankingsModel.records.ranking;
   if($('friendlyRankingsRecordsList')) $('friendlyRankingsRecordsList').innerHTML=records.length
     ? `<ol class="friendly-rankings-list friendly-round-records">${records.map(item=>`<li class="${item.isCurrent?'is-me':''}">
@@ -4861,10 +4872,10 @@ function whatsappTemplateText(type,participant){
   const remaining=progress?snapshot.openGames.filter(game=>!progress.pickedGameIds.includes(Number(game.id_jogo))).length:null;
   const close=snapshot.closeAt?new Date(snapshot.closeAt).toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"em breve";
   const templates={
-    picks:`Olá, ${name}! 👋\n\nVocê ainda tem ${remaining==null?"palpites pendentes":`${remaining} palpite${remaining===1?"":"s"} pendente${remaining===1?"":"s"}`} nos jogos abertos da Rodada ${round} do Bolão Brasileirão 2026. Complete antes do prazo. Boa sorte! ⚽`,
+    picks:`Olá, ${name}! 👋\n\nVocê ainda tem ${remaining==null?"palpites pendentes":`${remaining} palpite${remaining===1?"":"s"} pendente${remaining===1?"":"s"}`} nos jogos abertos da Rodada ${round} do ${seasonLabels(state.seasonContext).appName}. Complete antes do prazo. Boa sorte! ⚽`,
     closes:`Olá, ${name}! ⏰\n\nO próximo jogo aberto da Rodada ${round} fecha em ${close}. Confira seus palpites ainda possíveis. ⚽`,
-    approved:`Olá, ${name}! ✅\n\nSua inscrição no Bolão Brasileirão 2026 foi aprovada. Você já pode entrar com sua conta Google e preencher os palpites.`,
-    welcome:`Olá, ${name}! 🏆\n\nBem-vindo ao Bolão Brasileirão 2026! Faça seus palpites, acompanhe o ranking e boa sorte na disputa.`,
+    approved:`Olá, ${name}! ✅\n\nSua inscrição no ${seasonLabels(state.seasonContext).appName} foi aprovada. Você já pode entrar com sua conta Google e preencher os palpites.`,
+    welcome:`Olá, ${name}! 🏆\n\nBem-vindo ao ${seasonLabels(state.seasonContext).appName}! Faça seus palpites, acompanhe o ranking e boa sorte na disputa.`,
   };
   return appendPoolLinkToWhatsAppMessage(templates[type]||"",configuredPoolUrl());
 }
@@ -5365,7 +5376,7 @@ async function sendAdminReminder(){
   const names=pending.map(item=>item.name).join(", ");
   const round=state.adminSnapshot.round;
   const close=state.adminSnapshot.closeAt?new Date(state.adminSnapshot.closeAt).toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"em breve";
-  const text=appendPoolLinkToWhatsAppMessage(`Olá! Ainda há palpites pendentes nos jogos abertos da Rodada ${round} do Bolão Brasileirão 2026. Pendentes: ${names}. O próximo fechamento será ${close}. Por favor, concluam os palpites antes do prazo. Boa sorte!`,configuredPoolUrl());
+  const text=appendPoolLinkToWhatsAppMessage(`Olá! Ainda há palpites pendentes nos jogos abertos da Rodada ${round} do ${seasonLabels(state.seasonContext).appName}. Pendentes: ${names}. O próximo fechamento será ${close}. Por favor, concluam os palpites antes do prazo. Boa sorte!`,configuredPoolUrl());
   try{
     if(navigator.share) await navigator.share({title:`Bolão • Rodada ${round}`,text});
     else { await navigator.clipboard.writeText(text); message("Lembrete copiado. Agora cole no WhatsApp."); }
@@ -6366,6 +6377,9 @@ function startLiveScoreRefresh(){
 }
 
 async function initialize(session){
+  state.seasonContext=null;
+  state.pickDrafts={};
+  pickDraftScope=null;
   state.user=session.user;
   try{await loadParticipant();}catch(error){renderActivationFailure(error);return;}
   const participantName=(state.participant.nome||"Participante").trim();
@@ -6377,7 +6391,7 @@ async function initialize(session){
     renderMembershipStatus();
     return;
   }
-  sessionStorage.removeItem("bolaoRegistrationIntent");
+  writeStoredValue("sessionStorage",REGISTRATION_INTENT_KEY,null);
   try{const {error}=await sb.rpc("processar_minhas_designacoes_liga");if(error)throw error;}catch(error){renderActivationFailure(error);return;}
   const hasLeague=await loadData({deferMatchDetails:true});
   if(!hasLeague){show("welcome",false);show("app",false);show("noLeagueStatus",true);$("noLeagueStatusEmail").textContent=state.user.email||"";return;}

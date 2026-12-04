@@ -1,10 +1,10 @@
-# Bolão Brasileirão 2026
+# Bolão Brasileirão
 
 Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login Google, fechamento dos palpites 30 minutos antes de cada partida, ranking, estatísticas, classificação oficial e área administrativa.
 
 ## Estado atual
 
-- Versão funcional: `v6.65.1` — endereço permanente; publicação coordenada pelo PR #305, sem corte de 2027. [Escopo e evidências](docs/releases/v6.65.1-endereco-permanente.md).
+- Versão funcional: `v6.66.0` — candidata local de identificação e estados de 2027; produção de entrada v6.65.1 suspensa. Sem corte ou publicação desta candidata. [Escopo e validação](docs/releases/v6.66.0-identidade-temporada-2027.md).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.

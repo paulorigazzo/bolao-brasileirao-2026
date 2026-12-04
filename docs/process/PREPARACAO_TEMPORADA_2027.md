@@ -134,7 +134,7 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
 - [ ] Tratar calendário incompleto, horários provisórios e recursos ainda indisponíveis sem inventar dados nem liberar jogos sem informações necessárias ao fechamento seguro.
-- [ ] Atualizar nome, título, metadados, manifesto PWA, mensagens, regulamento, Central e ativos anuais aplicáveis; revisar vídeos e imagens com ano incorporado.
+- [ ] Atualizar nome, título, metadados, manifesto PWA, mensagens, regulamento, Central e ativos anuais aplicáveis; revisar vídeos e imagens com ano incorporado. Candidata local v6.66.0 em implementação/revisão: [escopo e evidências](../releases/v6.66.0-identidade-temporada-2027.md). Publicação e validação em aparelhos permanecem pendentes.
 - [ ] Preparar as duas renomeações e atualizar links novos, OAuth, URLs de retorno e instalação; validar efeitos da mudança de origem sobre notificações e armazenamento. Sem redirecionamento ou continuidade do endereço de 2026, conforme Fase 12.
 - [ ] Planejar invalidação ou separação dos caches e estados antigos: liga, rascunhos, cadastro, preferências e service worker. Reativar push apenas com nova adesão por aparelho.
 - [ ] Preparar versão e documentação funcional próprias, com mitigação e ordem de aplicação para banco e código.

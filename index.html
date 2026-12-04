@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071b12">
-  <meta name="description" content="Bolão Brasileirão 2026 — palpites, ranking e emoção entre amigos.">
-  <title>Bolão Brasileirão 2026</title>
+  <meta data-season-label="description" name="description" content="Bolão Brasileirão 2027 — palpites, ranking e emoção entre amigos.">
+  <title data-season-label="appName">Bolão Brasileirão 2027</title>
   <link rel="icon" href="./assets/favicon.png?v=rigazzo-1" type="image/png">
   <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png?v=rigazzo-1">
-  <meta property="og:title" content="Bolão Brasileirão 2026">
+  <meta data-season-label="appName" property="og:title" content="Bolão Brasileirão 2027">
   <meta property="og:description" content="Palpites, ranking e emoção rodada a rodada.">
   <meta property="og:image" content="./assets/brand/jarvis-social.png?v=rigazzo-1">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./css/design-system.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/styles.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/home-v2.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/components.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/identity-premium.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/fan-theme.css?v=6.65.1">
-  <link rel="stylesheet" href="./css/admin-center.css?v=6.65.1">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.66.0">
+  <link rel="stylesheet" href="./css/design-system.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/styles.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/home-v2.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/components.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/identity-premium.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/fan-theme.css?v=6.66.0">
+  <link rel="stylesheet" href="./css/admin-center.css?v=6.66.0">
   <script type="module" src="./js/startup-intro.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 </head>
@@ -33,8 +33,8 @@
     <div class="brand">
       <span class="brand-mark"><img src="./assets/brand/jarvis-approved.png?v=rigazzo-1" alt=""></span>
       <div>
-        <h1>Bolão Brasileirão 2026</h1>
-      <p class="brand-version"><span id="appVersion" class="version-pill">v6.65.1</span></p>
+        <h1 data-season-label="appName">Bolão Brasileirão 2027</h1>
+      <p class="brand-version"><span id="appVersion" class="version-pill">v6.66.0</span></p>
         <p id="headerLeagueName" class="brand-league hidden" aria-live="polite"></p>
       </div>
     </div>
@@ -182,7 +182,7 @@
             <button id="currentRoundBtn" class="current-round-button" type="button" aria-label="Ir para a rodada atual" title="Ir para a rodada atual"><span aria-hidden="true">◎</span> Rodada Atual</button>
           </div>
           <button id="nextRound" class="icon-button" aria-label="Próxima rodada">›</button>
-          <div class="round-context"><strong>Brasileirão 2026</strong><span>Escolha a rodada para registrar ou consultar seus palpites.</span></div>
+          <div class="round-context"><strong data-season-label="competition">Brasileirão 2027</strong><span>Escolha a rodada para registrar ou consultar seus palpites.</span></div>
         </div>
 
         <div class="game-filters card" aria-label="Filtros dos jogos">
@@ -237,7 +237,7 @@
         <div class="card championship-card">
           <div class="section-title championship-title">
             <div>
-              <span id="standingsSeasonLabel" class="eyebrow">SÉRIE A 2026</span>
+              <span data-season-label="division" id="standingsSeasonLabel" class="eyebrow">SÉRIE A 2027</span>
               <h2>Classificação do Brasileirão</h2>
               <p id="standingsSubtitle" class="muted-note">Carregando classificação oficial…</p>
             </div>
@@ -772,7 +772,7 @@
         <p id="friendlyRankingsHotPhrase" class="friendly-rankings-phrase"></p><div id="friendlyRankingsHotList"></div>
       </section>
       <section id="friendlyRankingsRecordsPanel" class="friendly-rankings-panel" role="tabpanel" aria-labelledby="friendlyRankingsRecordsTab" hidden>
-        <div class="friendly-rankings-intro"><span aria-hidden="true">🏅</span><div><h3>Recordes por rodada</h3><p>O melhor resultado de cada participante em uma única rodada, comparando o histórico de 2026 da liga selecionada.</p></div></div>
+        <div class="friendly-rankings-intro"><span aria-hidden="true">🏅</span><div><h3>Recordes por rodada</h3><p data-season-label="recordsDescription">O melhor resultado de cada participante em uma única rodada, comparando o histórico de 2027 da liga selecionada.</p></div></div>
         <p id="friendlyRankingsRecordsScope" class="muted-note"></p>
         <div id="friendlyRankingsRecordsList"></div>
       </section>
@@ -922,7 +922,7 @@
     </section>
   </div>
 
-  <footer>Bolão Brasileirão 2026</footer>
+  <footer data-season-label="appName">Bolão Brasileirão 2027</footer>
   <script>
     if(new URLSearchParams(location.search).get("cadastro")==="1"){
       document.getElementById("registrationInviteHint")?.classList.remove("hidden");
@@ -930,6 +930,6 @@
       if(heroButton) heroButton.textContent="Entrar com Google e enviar cadastro";
     }
   </script>
-<script type="module" src="./js/app.js?v=6.65.1"></script>
+<script type="module" src="./js/app.js?v=6.66.0"></script>
 </body>
 </html>

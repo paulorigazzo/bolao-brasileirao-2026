@@ -32,7 +32,8 @@ const runtime={state:{user:{id:'member'}},loadSeasonContext,leaguesForSeason,cho
   isAdminUser:()=>false,loadAdminPickProgress:async()=>({data:[],error:null}),
   loadAdminCommunicationStatus:async()=>null,showMatchDetailsStatus(){},renderSyncStatus(){},
   loadLeagueContext:async league=>{runtime.state.activeLeague=league;},
-  localStorage:{getItem:()=>previousLeague.liga_id},console,
+  localStorage:{getItem:()=>previousLeague.liga_id},browserStorage:()=>({getItem:()=>previousLeague.liga_id}),
+  applySeasonPresentation(){},document:{},loadPickDrafts(){},console,
 };
 runtime.sb={rpc:async name=>({data:name==='obter_contexto_temporada'?context:name==='listar_minhas_ligas'?[previousLeague,currentLeague]:[],error:null}),
   from(table){if(table==='palpites'){pickReads++;throw Error('Não deve consultar palpites com lista vazia');}
@@ -43,4 +44,9 @@ vm.runInContext(app.slice(app.indexOf('async function loadData('),app.indexOf('f
 assert.equal(await runtime.loadData({deferMatchDetails:true}),true);
 assert.equal(runtime.state.activeLeague.liga_id,currentLeague.liga_id);
 assert.equal(runtime.state.games.length,0);assert.equal(runtime.state.ownPicks.length,0);assert.equal(pickReads,0);
+const originalRpc=runtime.sb.rpc;
+runtime.sb.rpc=async name=>name==='obter_contexto_temporada'?{data:old,error:null}:originalRpc(name);
+await assert.rejects(runtime.loadData({deferMatchDetails:true}),/A temporada mudou/);
+assert.equal(runtime.state.seasonContext.ano,2027,'Não relabelar conteúdo existente após mudança remota de temporada.');
+runtime.sb.rpc=originalRpc;
 console.log('Contexto anual: origem remota, falha fechada, isolamento de ligas, Standard obrigatória e calendário vazio aprovados.');

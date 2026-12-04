@@ -1,3 +1,5 @@
+import { seasonLabels } from '../js/season-presentation.js';
+import { browserStorage } from '../js/season-storage.js';
 import assert from 'node:assert/strict';
 import {loadLeaguePublicPicks} from '../js/league-public-picks.js';
 import {createLeagueRequestGate} from '../js/league-context.js';
@@ -67,13 +69,15 @@ function integration({fail=false,cancel=false}={}){
   let rendered=0;
   const gate=createLeagueRequestGate();
   const context={state:{user:{id:'viewer'},activeLeague:{liga_id:'league-a',temporada_id:'season-2027',temporada_ano:2027},seasonContext:{temporada_id:'season-2027',ano:2027},leagueContextStatus:'ready',games:[],publicPicks:[{old:true}],participants:[]},publicPicksRefreshPending:false,liveScoreRefreshInFlight:false,document:{hidden:false},leagueRequestGate:gate,resetRoundHighlightsContext(){},loadLeaguePublicPicks,filterProfilesByMembers:x=>x,persistActiveLeague(){},localStorage:{},applyCanonicalParticipantNames(){},renderLeagueContext(){},shouldRefreshGamesFromSupabase:()=>true,shouldRefreshGameDetails:()=>false,hasNewlyRevealablePublicPicks:()=>true,console:{warn(){}},$:()=>({classList:{contains:()=>true}})};
+  context.browserStorage=name=>browserStorage(name,context);
   const db=database(rows,(p,n)=>{
     if(n===2&&cancel){gate.issue();context.state.activeLeague={liga_id:'league-b'};context.state.publicPicks=[{otherLeague:true}];}
     return n===2&&fail?{...p,error:Error('falha intermediária')}:p;
   });
   context.sb={rpc(name,...args){return name==='obter_palpites_encerrados_liga'?db.rpc(name,...args):Promise.resolve({data:[],error:null});},from(table){return {select(){return {eq(key,value){assert.equal(key,"temporada");assert.equal(value,2027);return this;},order(){return this;},then(resolve){return Promise.resolve({data:table==='jogos'?games:participants,error:null}).then(resolve);}};}};}};
   for(const name of ['renderSyncStatus','renderGames','renderRanking','renderMyTeam','renderStats','renderHome'])context[name]=()=>{rendered++;};
-  vm.createContext(context);vm.runInContext(source.slice(start,end),context);vm.runInContext(source.slice(liveStart,liveEnd),context);
+  context.seasonLabels=seasonLabels;
+vm.createContext(context);vm.runInContext(source.slice(start,end),context);vm.runInContext(source.slice(liveStart,liveEnd),context);
   return {context,rendered:()=>rendered};
 }
 let actual=integration();assert.equal(await vm.runInContext('loadLeagueContext({liga_id:"league-a",temporada_id:"season-2027",temporada_ano:2027})',actual.context),true);assert.equal(actual.context.state.publicPicks.length,1610);
@@ -92,6 +96,7 @@ const node=id=>{
   return nodes.get(id);
 };
 const ui={state:{games,publicPicks:full.data,participants,participant:participants[0],activeLeague:{liga_nome:'Liga de teste'}},$:node,buildFriendlyRankingsModel,isScorableGame:()=>true,points:p=>p.gols_casa===2?10:3,friendlyRankingsModel:null,friendlyRankingsView:'hot',escapeHtml:s=>String(s??'')};
+ui.seasonLabels=seasonLabels;
 vm.createContext(ui);
 vm.runInContext(source.slice(source.indexOf('function friendlyRankingRows('),source.indexOf('function openFriendlyRankings(')),ui);
 const modelStart=source.indexOf('  friendlyRankingsModel=buildFriendlyRankingsModel({');

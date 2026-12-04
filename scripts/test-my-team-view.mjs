@@ -1,3 +1,4 @@
+import { seasonLabels } from '../js/season-presentation.js';
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
@@ -49,6 +50,7 @@ const source=readFileSync(new URL("../js/app.js",import.meta.url),"utf8");
 const start=source.indexOf("function renderMyTeam(){"),end=source.indexOf("let homeFavoriteExpanded=",start);
 const host={innerHTML:"",querySelector:()=>({open:true})};
 const scope={state:{participant:{time_favorito:"Clube"}},$:()=>host,findTeam:()=>({name:"Clube",key:"clube"}),favoriteTeamContext:()=>context,teamDisplayName:x=>String(x||""),escapeHtml:x=>String(x??""),initials:()=>"CL",normalizeTeamKey:x=>String(x||"").toLowerCase(),favoriteTeamResult:()=>"V",favoriteFormMarkup:()=>"",favoriteSynergyLabel:()=>"Boa leitura",renderMyTeamParticipant,renderMyTeamCampaignSummary,renderMyTeamAchievements,renderMyTeamStandings,myTeamClubStatistics:()=>'<section class="club-statistics">Estatísticas por partida</section>'};
+scope.seasonLabels=seasonLabels;
 vm.createContext(scope);
 vm.runInContext(source.slice(start,end),scope);
 vm.runInContext("renderMyTeam()",scope);

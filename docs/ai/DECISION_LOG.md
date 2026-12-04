@@ -2210,3 +2210,14 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 - Controles preservados: suspensão de todos os produtores, neutralização da rotina antiga, backup final verificado de produção e recuperação antes de limpar. Renomear um projeto não desativa funções nem inicializa a temporada; operações de nomes não são atômicas e retorno ao nome anterior não é garantido.
 - Limites: esta decisão substitui a DEC-2026-076, mas não autoriza executar renomeações, alterar Auth, suspender serviços, limpar dados, publicar ou enviar convites nesta entrega documental. Cada operação segue plano específico e aprovação de ambiente, alvos e procedimento. Manter a estrutura do Supabase e não restaurar 2026 por cima de dados novos.
 - Fonte: [sequência simplificada, critérios e próximos portões](../process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-simplificada-para-o-endereço-permanente).
+
+
+## DEC-2026-078 — Identificação pública e estado local por temporada
+
+- Data: 2026-12-04.
+- Status: candidata local v6.66.0, branch `feature/identidade-temporada-2027`, sem publicação ou corte.
+- Decisão: a candidata identifica publicamente 2027; dados autenticados continuam usando a temporada confirmada pelo banco. Mudança de temporada em uma aba já inicializada exige reabrir o app, sem relabelar dados existentes.
+- Estado local: rascunhos de palpites, liga e adiamento do convite push usam participante, ano e ID da temporada. Cadastro anterior ao login usa o ano público da candidata. Não importar nem apagar chaves legadas e não separar palpites por liga.
+- Consequências: storage indisponível não autoriza buscar estados antigos; rascunhos ficam apenas em memória. Não limpar tokens, credenciais, armazenamento geral ou dados de outros aplicativos. Inscrição push antiga sem linha ativa no banco exige nova ação de ativação.
+- Limites: mantém origem, ícones, scope/start_url e worker sem cache offline. Publicação coordenada ao corte e homologação em aparelhos continuam necessárias.
+- Fonte: [contrato e evidências v6.66.0](../releases/v6.66.0-identidade-temporada-2027.md).

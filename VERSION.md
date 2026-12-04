@@ -1,5 +1,6 @@
-6.65.1
+6.66.0
 
-Preparação dos links para o endereço permanente. Projeto principal renomeado para bolaorigazzo e retornos de login ajustados; temporada operacional ainda 2026, sem corte de dados. Produção de entrada v6.65.0 (PR #301); confirmação da publicação coordenada desta versão no PR #305.
+Candidata local: identificação e estados salvos de 2027. Produção de entrada v6.65.1, operação suspensa e temporada ainda 2026; publicação condicionada ao corte e à homologação, sem ativação de 2027 nesta entrega.
 
+- Escopo: [nota da candidata](docs/releases/v6.66.0-identidade-temporada-2027.md)
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

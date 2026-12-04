@@ -1,3 +1,9 @@
+# v6.66.0 — Identificação e estados locais de 2027
+
+- Candidata local: identificação pública, manifesto, mensagens e Central preparados para 2027. Textos autenticados seguem a temporada confirmada pelo banco.
+- Separa rascunhos de palpites, liga e adiamento push por participante/temporada; cadastro anterior ao login por ano da candidata. Ignora chaves legadas sem apagá-las, preservando pontuação, prazo e fluxo de adesão push.
+- Sem publicação, corte de dados ou ativação de 2027 nesta entrega. [Escopo, testes e limites](docs/releases/v6.66.0-identidade-temporada-2027.md).
+
 # v6.65.1 — Preparação do endereço permanente
 
 - Atualiza links compartilhados e instruções da Central para `bolaorigazzo.netlify.app`; aceita prévias do nome novo sem habilitar demonstrações na produção. Não renomeia projetos, altera login remoto ou ativa 2027. Publicação condicionada à liberação e conferência do endereço. [Escopo e validação](docs/releases/v6.65.1-endereco-permanente.md).
