@@ -16,7 +16,7 @@ Preparação iniciada pela entrega de [especificação inicial e inventário](IN
 
 ### Acompanhamento — 04/12/2026
 
-Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remota conciliada e preservação de 2026 conferida. Temporada, Standard e cadastro preparados na [v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md): aplicativo local em revisão e migração de preparação aplicada/conciliada em 04/12, com dados e rankings de 2026 preservados. Nenhuma manutenção, limpeza ou inicialização remota de 2027 executada; acesso a 2026 preservado.
+Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remota conciliada e preservação de 2026 conferida. Temporada, Standard e cadastro preparados e publicados na [v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md), PR #298 integrado e encerrado, com migração aplicada/conciliada e dados e rankings de 2026 preservados. Nenhuma manutenção, limpeza ou inicialização remota de 2027 executada; acesso a 2026 preservado. Próxima entrega funcional proposta: integração esportiva anual, detalhada na Fase 11.
 
 ## Decisões aprovadas
 
@@ -128,8 +128,8 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 
 - [x] Corrigir completude do progresso ADM acima de 1.000 registros: v6.61.6 publicada, PR #295 integrado. Demais leituras e homologação integral CA13 permanecem pendentes.
 
-- [ ] Atualizar configuração anual, contexto de temporada e Liga Standard, incluindo filtros e RPCs presos a 2026.
-- [ ] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador.
+- [ ] Concluir configuração anual: contexto do cliente, Standard, filtros e RPCs entregues na v6.63.0; configuração e consultas anuais do servidor esportivo ainda pendentes (Fase 11).
+- [x] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador: v6.63.0 publicada; testes isolados concluídos. Inicialização real reservada ao corte.
 - [x] Publicar e validar a regra de placar invertido para 2027: [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md), PR #297 integrado, migração remota conciliada e preservação de 2026 conferida. Homologação integrada da abertura permanece nas fases seguintes.
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
@@ -240,3 +240,51 @@ As futuras entregas podem envolver `js/config.js`, `js/app.js`, contexto de liga
 - [ ] Definir data e duração da manutenção após o encerramento de 2026.
 - [ ] Concluir inventário, planos técnicos, restauração, ensaio e evidências de prontidão.
 - [ ] Obter autorizações específicas de execução e publicação. A aprovação do regulamento de 2027 não autoriza alterar 2026 ou apagar dados atuais.
+
+## Fase 11 — Análise da integração esportiva para 2027
+
+Análise documental aprovada em 04/12/2026, branch `docs/integracao-esportiva-2027`, baseada na main `f8661c7933e4c69003753da03cb8a4722f37cf05` (v6.63.0, PR #298). Risco desta etapa **baixo**: leitura do código e atualização de quatro documentos. Não houve consulta nova à API, acesso operacional ao banco, mudança funcional ou contratação. A observação de 03/12 de ausência de dados para 2027 é histórica, não comprova a situação atual nem permite prever uma data de publicação pelo fornecedor.
+
+### Evidências no código vigente
+
+| Área e fonte | Achado e consequência para 2027 |
+| --- | --- |
+| [Constantes](../../netlify/functions/_constants.mjs), [integração oficial](../../netlify/functions/_api-football-official.mjs) | `SEASON_YEAR=2026` define fixtures, standings e namespace da classificação. A leitura canônica dos jogos na sincronização não filtra temporada. Trocar somente a constante não garante isolamento. |
+| [Adaptador](../../src/sports-data/api-football-adapter.mjs) | Normalização de `Regular Season - N` aceita apenas liga 71/2026. Em 2027, rodada vira null com warning. Validação de formato não substitui conferência explícita da competição/temporada esperadas nos consumidores. |
+| [Agendamento](../../netlify/functions/sincronizar-jogos-agendado.mjs) | Seleção de jogos próximos e último log de sucesso não isolam temporada. O mesmo agendamento também executa notificações; mudar a constante alcança os dois fluxos. |
+| [Classificação](../../netlify/functions/classificacao-brasileirao.mjs), [catálogo](../../src/sports-data/api-football-team-catalog.mjs) | Nomes canônicos vêm dos jogos, sem filtro anual na consulta. A cobertura deve corresponder exatamente aos clubes da classificação: calendário vazio ou parcial pode impedir essa correspondência. Ausência de standings hoje resulta em fallback do mesmo ID de cache ou erro, sem estado específico de início de temporada. |
+| [Eventos](../../src/sports-data/api-football-event-projection.mjs), [detalhes](../../src/sports-data/api-football-game-details.mjs) | Projeções do fluxo automático não exigem rodada 25/26. Detalhes são buscados para jogos ao vivo ou agendados na janela definida; não há busca de detalhes pós-jogo nessa seleção. Estatísticas e escalações ausentes são recusadas/preservadas conforme o componente, sem inventar valores. Exigir teste da transição ao encerramento, não prometer recuperação final automática já existente. |
+| [Ferramentas de eventos](../../src/sports-data/api-football-event-reprocessing.mjs), [carga de gols](../../src/sports-data/api-football-event-backfill.mjs), [carga de detalhes](../../src/sports-data/api-football-game-details-backfill.mjs) | Restrições a 2026 e rodadas 25/26 pertencem a utilitários manuais históricos importados por scripts, não pelo fluxo automático das Functions. Preservar essas travas; eventual ferramenta de carga de 2027 terá escopo próprio. |
+| [Escudos](../../src/sports-data/api-football-local-crests.mjs), [sondagem](../../netlify/functions/_api-football-local-crests.mjs) | Lista fixa de 20 IDs determina cobertura e sondagem. O caminho de imagem aceita outros IDs, mas isso não comprova arquivo existente nem lista correta de 2027. Conferir clubes oficiais antes de alterar catálogo/ativos. |
+| [Diagnóstico](../../netlify/functions/diagnostico-sistema.mjs) | Logs filtrados por fornecedor, não temporada; jogos recentes sem filtro anual. Fallback do cache mais recente pode diagnosticar outra temporada. Exigir contexto anual também na evidência de saúde e distinguir ausência esperada de dados de falha de transporte. |
+| [Push automático](../../netlify/functions/_automatic-round-push.mjs), [acompanhamento](../../netlify/functions/acompanhamento-notificacoes.mjs) | Usam `SEASON_YEAR` nos trabalhos, payloads ou consultas. Configuração anual compartilhada requer coerência com o banco antes de sincronização ou notificações; não liberar trabalho de outro ano. |
+
+### Sequência funcional proposta — ainda sem autorização de implementação
+
+1. **Contexto anual do servidor e isolamento.** Resolver competição/temporada por fonte coerente com o contexto operacional existente, sem usar o relógio. Validar contexto antes de chamadas e escritas; filtrar jogos da sincronização, classificação, agendamento e diagnóstico. Conferir ano/competição das respostas, IDs e lados do confronto. Separar cache/logs por temporada. Incluir os consumidores de notificações da configuração compartilhada, preservando adesão e processamento atuais. A forma de acesso ao contexto pelo servidor deve ser revisada: a consulta pública atual exige participante aprovado e não deve ganhar exceção de autorização apenas para acomodar o serviço.
+2. **Início de temporada sem dados completos.** Definir resposta explícita para calendário e classificação indisponíveis, sem exibir 2026 como 2027. Preservar cache válido do mesmo ano em falha da fonte. Com calendário parcial, validar cobertura do catálogo e não promover nomes externos automaticamente. Calendário vazio não autoriza criar jogos; horário provisório/desconhecido não deve liberar fechamento inseguro.
+3. **Cobertura e carga oficial.** Consultar disponibilidade, plano/cota, clubes, formato de rodadas e fixtures por canal autorizado, registrando horário, endpoint lógico, contagem, erros e limites sem credenciais. Ausência de dados não impede testes sintéticos ou cadastro homologado. Preparar carga/reconciliação de 2027 separada, sem reaproveitar jogos ou vínculos de 2026. Revisar escudos após confirmar clubes; não ampliar contrato de 38 rodadas/20 clubes sem evidência e decisão.
+4. **Dados auxiliares desde a rodada 1.** Homologar eventos, estatísticas e escalações com fixtures sintéticas de 2027 e depois observação real disponível. Cobrir dados vazios, parciais, correções e encerramento. Se for necessária recuperação pós-jogo, propor comportamento, janela e orçamento específicos antes de implementar. Preservar utilitários históricos restritos a 2026.
+
+Esforço relativo: **alto** para contexto/isolamento (servidor, agendamento, diagnóstico e consumidores de push); **médio** para normalização e estados indisponíveis; **variável** para catálogo/carga e cobertura real, dependentes do fornecedor. Isso não é estimativa de prazo: o recorte final e a disponibilidade da fonte ainda precisam ser confirmados. Recomenda-se dividir em entregas focadas na ordem acima.
+
+### Arquivos potenciais e validação da primeira entrega funcional
+
+Escopo potencial: `netlify/functions/_constants.mjs`, `_api-football-official.mjs`, `sincronizar-jogos-agendado.mjs`, `classificacao-brasileirao.mjs`, `diagnostico-sistema.mjs`, consumidores anuais de push/acompanhamento; `src/sports-data/api-football-adapter.mjs`; testes de adaptador, cutover, diagnóstico, janela de sincronização e notificações em `scripts/`. Novo módulo de contexto ou migração somente se justificado no plano específico, com permissões e rollback revisados. Não há autorização ampla para todos esses arquivos.
+
+Risco da implementação futura: **alto**, por sincronização, produção, dados competitivos e interação com notificações. Branch sugerida para a primeira entrega: `feature/integracao-esportiva-temporada`. Versão, changelog, release, roadmap e decisões deverão acompanhar o escopo final aprovado. A documentação histórica da API permanece referência; sua evolução normativa deve constar da mesma proposta quando necessária.
+
+| Critério proposto | Evidência exigida |
+| --- | --- |
+| E01 — 2026 preservado | Equivalência de requisições válidas, atualizações, cache e dados competitivos de 2026; testes específicos e comparação isolada. |
+| E02 — Isolamento anual | Cenários com jogos/logs/cache de dois anos; respostas de outro ano/competição e IDs conflitantes recusados antes da escrita; contexto ausente/ambíguo não chama fornecedor nem dispara push. |
+| E03 — Rodada 1 de 2027 | Normalização sintética de liga 71/2027, fronteiras 1/38, formato desconhecido e ausência de rodada; sem alterar ferramentas históricas. |
+| E04 — Abertura sem calendário | Calendário vazio/parcial e standings ausentes distinguíveis de erro; nenhuma reutilização de cache de 2026 nem criação de dados fictícios em produção. |
+| E05 — Coerência operacional | Sincronização manual/agendada, classificação, diagnóstico e consumidores anuais concordam sobre temporada; nenhum envio real nos testes. Reservas de cota e fechamento de 30 minutos preservados. |
+| E06 — Entrega verificável | `npm run check`, testes específicos, Netlify Dev e cenários de interface afetados; rollback/mitigação e ordem de publicação definidos. Homologação de 11.400 palpites continua na Fase 6, sem ser dada como concluída por estes testes. |
+
+### Limites e estado desta análise
+
+Alterados somente este plano, `ROADMAP.md`, `VERSION.md` e a nota v6.63.0, para registrar análise e publicação confirmada do PR #298. Número de versão mantido; nenhuma alteração em código, banco, configuração, segredos, Auth, escudos ou ambiente publicado. Anexos pessoais preservados. O título inicial do changelog e o status da DEC-2026-073 ainda refletem revisão; sua conciliação fica para a próxima entrega documental autorizada que inclua esses arquivos, sem alterar a evidência de publicação registrada aqui.
+
+Disponibilidade atual e cota da API não foram reconsultadas; não há compromisso de data do fornecedor nem confirmação de clubes de 2027 nesta etapa. Identidade visual, endereço, OAuth/PWA, caches do navegador, nova adesão push, corte e recuperação completos continuam com escopos próprios. Nenhum commit, push ou PR autorizado por esta aprovação documental. O próximo portão é revisar e aprovar o recorte da primeira implementação funcional, com os arquivos e critérios finais.
