@@ -1,7 +1,7 @@
 self.addEventListener("push",event=>{
   let payload={};
   try{ payload=event.data?.json?.()||{}; }catch{ payload={body:event.data?.text?.()||""}; }
-  const title=payload.title||"Bolão Brasileirão 2026";
+  const title=payload.title||"Bolão Brasileirão 2027";
   event.waitUntil(self.registration.showNotification(title,{
     body:payload.body||"Você ainda tem palpites pendentes.",
     icon:"/assets/brand/jarvis-approved.png?v=rigazzo-1",

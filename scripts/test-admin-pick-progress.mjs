@@ -1,3 +1,4 @@
+import { seasonLabels } from '../js/season-presentation.js';
 import {loadSeasonContext,leaguesForSeason} from "../js/season-context.js";
 import assert from "node:assert/strict";
 import vm from "node:vm";
@@ -143,13 +144,13 @@ for(const fail of [false,true]){
   adminRoundGameIds,loadAdminPickProgress,loadSeasonContext,leaguesForSeason,Date,console:{warn(){}},gameStatusDisplay:()=>({key:"scheduled"}),
   currentRoundNumber:()=>38,legacyPendingRounds:()=>Array.from({length:37},(_,i)=>i+1),
   isAdminUser:()=>true,loadAdminCommunicationStatus:async()=>[],showMatchDetailsStatus(){},chooseActiveLeague:()=>null,
-  localStorage:{},locked:()=>false,message:(text,error)=>notices.push({text,error})};
+  applySeasonPresentation(){},document:{},loadPickDrafts(){},browserStorage:()=>null,localStorage:{},locked:()=>false,message:(text,error)=>notices.push({text,error})};
  context.sb={rpc:async name=>({data:name==="obter_contexto_temporada"?{temporada_id:"season-2027",ano:2027,standard_id:"standard-2027"}:name==="sou_gestor_central_ligas"?false:name==="obter_limite_participantes_ativos"?30:[],error:null}),from(table){
   if(table==="progresso_palpites_adm")return db.from(table);
   if(table==="jogos")return {select(){return this;},eq(key,value){assert.equal(key,"temporada");assert.equal(value,2027);return this;},order(){return this;},then(resolve){return Promise.resolve({data:seasonGames,error:null}).then(resolve);}};
   return {select(){return this;},eq(){return this;},in(){return Promise.resolve({data:[],error:null});},order(){return Promise.resolve({data:[],error:null});}};
  }};
- vm.createContext(context);vm.runInContext(loadSource+reminderSource,context);
+ context.seasonLabels=seasonLabels;vm.createContext(context);vm.runInContext(loadSource+reminderSource,context);
  await context.loadData({deferMatchDetails:true});
  assert.equal(context.state.adminProgressAvailable,!fail);
  assert.equal(context.state.adminPickProgress.length,fail?0:11400);
@@ -175,7 +176,7 @@ const ui={state:uiState,$:element,CONFIG:{lockMinutesBefore:30},Date,adminPendin
  setAdminContent:(el,html)=>el.innerHTML=html,setAnimatedText:(id,text)=>element(id).textContent=String(text),show:(id,on)=>element(id).hidden=!on,
  renderAdminQuickActions(){},renderAdminParticipants(){},roundLifecycleSummary:()=>({concluded:0,total:10,completion:0,isProvisional:false}),roundLifecyclePresentation:()=>({tone:"neutral",label:"Em aberto"}),
  document:{querySelectorAll:()=>[]}};
-vm.createContext(ui);
+ui.seasonLabels=seasonLabels;vm.createContext(ui);
 vm.runInContext(["buildAdminSnapshot","adminState","sortAdminPendingParticipants","renderAdminControlCenter","renderAdminAttention","renderAdminExecutiveDashboard","updateAdminExperience"].map(functionSource).join("\n"),ui);
 for(const available of [true,false,true]){
  uiState.adminProgressAvailable=available;uiState.adminPickProgress=available?seasonRows:[];
@@ -194,7 +195,7 @@ for(const available of [true,false,true]){
 let transports=0;
 const reminderNotices=[];
 const reminderContext={state:{adminProgressAvailable:false,adminSnapshot:{round:38,actionablePending:[{name:"Pessoa fictícia"}],closeAt:null}},message:(text,error)=>reminderNotices.push({text,error}),navigator:{share:async()=>{transports++;}},configuredPoolUrl:()=>"https://fixture.example.invalid",appendPoolLinkToWhatsAppMessage:text=>text,sessionToken:async()=>{transports++;throw Error("não deve iniciar sessão");}};
-vm.createContext(reminderContext);vm.runInContext(functionSource("sendAdminReminder")+functionSource("requestAdminPush"),reminderContext);
+reminderContext.seasonLabels=seasonLabels;vm.createContext(reminderContext);vm.runInContext(functionSource("sendAdminReminder")+functionSource("requestAdminPush"),reminderContext);
 await reminderContext.sendAdminReminder();assert.equal(reminderNotices.length,1);assert.equal(reminderNotices[0].error,true);
 for(const mode of ["preview","send"])await assert.rejects(reminderContext.requestAdminPush(mode),/progresso.*indisponível/);
 assert.equal(transports,0,"falha bloqueia compartilhamento e requisições antes de iniciar transporte");

@@ -1,3 +1,4 @@
+import { seasonLabels } from '../js/season-presentation.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -24,6 +25,7 @@ function extract(name){const start=source.indexOf('function '+name+'(');assert.o
 const nodes=new Map();function node(id){if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',classList:{contains:()=>true},value:'',addEventListener(){},focus(){}});return nodes.get(id);}
 let admin=true;
 const context={publicPicksRefreshPending:false,roundHighlightsLoader:{peek:()=>null},roundHighlightsKey:()=>'test',roundHighlightsAvailable:()=>false,buildRoundLiveHighlightsModel,buildHomeV2RoundLeader,buildHomeV2PersonalContext,buildHomeV2LeagueHighlights,buildFriendlyRankingsModel,buildRoundHighlights:()=>({facts:{personal:[{key:"personal-round-performance",title:"Você fez 10 pontos na rodada",detail:"Resumo dos resultados oficiais."},{key:"new-personal-best",title:"Sua melhor rodada até agora",detail:"Novo recorde pessoal: 10 pontos."}],group:[]},isProvisional:false}),teamNamesDisplayText:x=>x,provisionalRoundHighlightFact:x=>x,normalizeTeamKey:x=>String(x||"").toLowerCase(),CSS:{escape:x=>x},buildHomeV2Model,$:node,isAdminUser:()=>admin,show(){},closeHomeV2Picks(){},calculateRanking(){},state:{participant:{nome:'Teste'},leagueContextStatus:'ready',ranking:[{key:'me',name:'Teste',total:25}],games:games.slice(0,3),ownPicks:[]},currentRoundNumber:()=>29,ownPick:inputs.ownPick,locked:g=>g.status!=='open',isFinished:g=>g.status==='finished',isScorableGame:inputs.isScorable,gameStatusDisplay:g=>({key:g.status,label:g.status}),points:inputs.points,calculatePredictionPoints:inputs.livePoints,roundLifecycleSummary:()=>({finished:1,live:1,postponed:0,cancelled:0,status:'PARTIAL'}),pendingEarlierRounds:()=>[],isPostponed:g=>g.status==='postponed',homeRoundHighlightsContext:()=>({round:29,mode:'live'}),isCurrentRankingParticipant:p=>p.key==='me',findTeam:()=>null,activeLeagueName:()=> 'Liga de teste',teamDisplayName:x=>x||'Clube',escapeHtml:x=>String(x??''),rankingAvatar:()=>'<span class="ranking-avatar">T</span>',teamLogo:()=>'<span>⚽</span>',deadlineText:()=>"Fecha em 45 min",liveMatchMinute:()=> '20',hasValidScore:()=>false,homeDeadline:()=> '20:00',formatDate:()=>'',Date,homeV2PicksRound:null};
+context.seasonLabels=seasonLabels;
 vm.createContext(context);
 for(const name of ['homeV2Model','homeV2Button','homeV2Help','homeV2FriendlyRankings','homeV2LeagueMetricContent','homeV2LeagueMetric','homeV2LeagueHighlights','homeRoundHighlightsAccess','renderHomeV2RoundLeader','renderHomeV2','renderHomeV2Picks'])vm.runInContext(extract(name),context);
 vm.runInContext('renderHomeV2()',context);
@@ -149,6 +151,7 @@ const leaderSlot={innerHTML:'',querySelector(){return this.button||null;}};
 const leaderSection={classList:{toggle(_name,value){this.hidden=value;}},querySelector:()=>leaderSlot.innerHTML||leaderSlot.button||null};
 const leaderTab={classList:{contains:()=>false}};
 const leaderContext={publicPicksRefreshPending:false,buildHomeV2RoundRecord,homeV2FriendlyRankings:()=>null,isScorableGame:()=>false,gameStatusDisplay:()=>({key:'scheduled'}),hasValidScore:()=>false,$:id=>({homeV2RoundLeaderSlot:leaderSlot,homeV2LeagueHighlightsSection:leaderSection,homeV2Tab:leaderTab}[id]),isAdminUser:()=>true,state:{games:[],user:{id:'me'},activeLeague:{liga_id:'a'},leagueContextStatus:'ready'},currentRoundNumber:()=>29,buildHomeV2RoundLeader,buildRoundLiveHighlightsModel,escapeHtml:context.escapeHtml};
+leaderContext.seasonLabels=seasonLabels;
 vm.createContext(leaderContext);
 for(const name of ['homeV2LeagueMetricContent','homeV2LeagueMetric','renderHomeV2RoundLeader'])vm.runInContext(extract(name),leaderContext);
 leaderContext.entry={data:leaderPayload};vm.runInContext('renderHomeV2RoundLeader(entry,29)',leaderContext);
@@ -182,6 +185,7 @@ leaderContext.publicPicksRefreshPending=false;
 // A consulta compartilhada só ganha a rodada atual enquanto a Home 2.0 está visível.
 let roundLoads=0,roundRenders=0,releaseRound,delayRound=false,hiddenV2=false;
 const refreshContext={document:{hidden:false},$:id=>id==='homeV2Tab'?{classList:{contains:()=>hiddenV2}}:null,isAdminUser:()=>true,state:{user:{id:'me'},activeLeague:{liga_id:'a'},leagueContextStatus:'ready'},currentRoundNumber:()=>29,roundHighlightsAvailable:()=>true,roundHighlightsSelection:null,roundHighlightsSession:0,roundHighlightsKey:()=>refreshContext.state.activeLeague.liga_id,roundHighlightsLoader:{load:async()=>{roundLoads++;if(delayRound)return new Promise(resolve=>{releaseRound=resolve;});return {data:leaderPayload};}},renderHomeV2RoundLeader:()=>{roundRenders++;}};
+refreshContext.seasonLabels=seasonLabels;
 vm.createContext(refreshContext);
 const refreshStart=source.indexOf('async function refreshRoundHighlightsViews(');
 vm.runInContext(source.slice(refreshStart,source.indexOf('\nfunction roundHighlightsPicks(',refreshStart)),refreshContext);

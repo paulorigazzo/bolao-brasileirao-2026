@@ -1,27 +1,33 @@
+import { participantSeasonKey } from "./season-storage.js";
+
 const DEFAULT_STORAGE_PREFIX = "bolao-active-league";
 
 const leagueId = league => String(league?.liga_id || league?.id || "").trim();
 
-export function leaguePreferenceKey(userId, prefix = DEFAULT_STORAGE_PREFIX) {
+export function leaguePreferenceKey(userId, prefix = DEFAULT_STORAGE_PREFIX, seasonContext = null) {
+  if (seasonContext) return participantSeasonKey('active-league',userId,seasonContext);
   const id = String(userId || "").trim();
   return id ? `${prefix}:${id}` : prefix;
 }
 
-export function chooseActiveLeague(leagues = [], { userId, storage } = {}) {
+export function chooseActiveLeague(leagues = [], { userId, storage, seasonContext } = {}) {
   const available = leagues.filter(league => leagueId(league));
   if (!available.length) return null;
   let saved = "";
-  try { saved = String(storage?.getItem?.(leaguePreferenceKey(userId)) || ""); } catch (_error) {}
+  const key=leaguePreferenceKey(userId,DEFAULT_STORAGE_PREFIX,seasonContext);
+  try { saved = key ? String(storage?.getItem?.(key) || "") : ""; } catch (_error) {}
   return available.find(league => leagueId(league) === saved)
     || available.find(league => String(league?.liga_tipo || league?.tipo || "") === "standard")
     || available[0];
 }
 
-export function persistActiveLeague(league, { userId, storage } = {}) {
+export function persistActiveLeague(league, { userId, storage, seasonContext } = {}) {
   const id = leagueId(league);
   if (!id) return false;
   try {
-    storage?.setItem?.(leaguePreferenceKey(userId), id);
+    const key=leaguePreferenceKey(userId,DEFAULT_STORAGE_PREFIX,seasonContext);
+    if (!key) return false;
+    storage?.setItem?.(key, id);
     return true;
   } catch (_error) {
     return false;
