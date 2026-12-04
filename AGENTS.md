@@ -152,7 +152,8 @@ Não alterar sem tarefa específica, critérios de aceite e testes:
 - 10 pontos para placar exato;
 - 5 pontos para vencedor e saldo de gols;
 - 3 pontos para vencedor;
-- 1 ponto para empate correto com placar diferente;
+- 5 pontos para empate correto com placar diferente, conforme decisão de 03/12/2026;
+- 1 ponto total por placar exato invertido não empatado somente em 2027, sem acumulação;
 - dados históricos e resultados oficiais;
 - estrutura e políticas do Supabase;
 - compatibilidade mobile-first;

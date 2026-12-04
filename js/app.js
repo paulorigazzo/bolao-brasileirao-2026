@@ -38,7 +38,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.61.6";
+const APP_VERSION = "6.62.0";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -436,6 +436,7 @@ function calculatePredictionPoints(pick, game){
   const ph=Number(pick.gols_casa), pa=Number(pick.gols_fora), gh=Number(game.gols_casa), ga=Number(game.gols_fora);
   if(ph===gh && pa===ga) return 10;
   const ps=Math.sign(ph-pa), gs=Math.sign(gh-ga);
+  if(Number(game.temporada)===2027 && gh!==ga && ph===ga && pa===gh) return 1;
   if(ps!==gs) return 0;
   if(ph-pa===gh-ga) return 5;
   if(gs===0) return 1;
@@ -449,9 +450,9 @@ function points(pick, game){
 
 function predictionResultLabel(earned,{live=false}={}){
   if(earned===10) return live?"Placar exato até o momento":"Placar exato";
-  if(earned===5) return live?"Diferença exata até o momento":"Diferença exata";
+  if(earned===5) return live?"Saldo exato ou empate correto até o momento":"Saldo exato ou empate correto";
   if(earned===3) return live?"Acertando o vencedor":"Acertou o vencedor";
-  if(earned===1) return live?"Acertando o empate":"Acertou o empate";
+  if(earned===1) return live?"Placar invertido até o momento":"Placar invertido";
   return live?"Resultado diferente no momento":"Não pontuou";
 }
 
@@ -466,9 +467,9 @@ function resultPanel(pick, earned){
   const prediction=`${pick.gols_casa} × ${pick.gols_fora}`;
   const states={
     10:{className:"result-exact",icon:"🎯",title:"Placar exato"},
-    5:{className:"result-difference",icon:"🏅",title:"Vencedor e diferença exata"},
+    5:{className:"result-difference",icon:"🏅",title:"Saldo exato ou empate correto"},
     3:{className:"result-winner",icon:"✓",title:"Acertou o vencedor"},
-    1:{className:"result-draw",icon:"✓",title:"Acertou o empate"},
+    1:{className:"result-draw",icon:"✓",title:"Placar invertido"},
     0:{className:"result-miss",icon:"×",title:"Não pontuou"}
   };
   const state=states[earned] || states[0];
@@ -1167,6 +1168,7 @@ function renderSyncStatus(){
 }
 
 function renderLeagueContext(){
+  show("invertedScoreRule",Number(state.activeLeague?.temporada_ano)===2027);
   const name=activeLeagueName(state.activeLeague);
   if($("leagueShortcutName")) $("leagueShortcutName").textContent=name;
   if($("headerLeagueName")){
@@ -3922,7 +3924,7 @@ function renderStatsExecutive(model){
 function renderStats(){
   calculateRanking();
   const entries=ownFinishedEntries().sort((a,b)=>new Date(a.game.inicio)-new Date(b.game.inicio));
-  const counts={exact:0,difference:0,winner:0,draw:0,miss:0};
+  const counts={exact:0,difference:0,winner:0,inverted:0,miss:0};
   let totalPoints=0;
   entries.forEach(({pick,game})=>{
     const pts=points(pick,game);
@@ -3930,7 +3932,7 @@ function renderStats(){
     if(pts===10) counts.exact++;
     else if(pts===5) counts.difference++;
     else if(pts===3) counts.winner++;
-    else if(pts===1) counts.draw++;
+    else if(pts===1) counts.inverted++;
     else counts.miss++;
   });
 
@@ -4007,7 +4009,7 @@ function renderStats(){
 
   if($("hitBreakdown")){
     const max=Math.max(1,...Object.values(counts));
-    const labels=[['exact','Placar exato','10 pts'],['difference','Diferença exata','5 pts'],['winner','Vencedor','3 pts'],['draw','Empate','1 pt'],['miss','Sem pontos','0 pt']];
+    const labels=[['exact','Placar exato','10 pts'],['difference','Saldo exato ou empate correto','5 pts'],['winner','Vencedor','3 pts'],...(Number(state.activeLeague?.temporada_ano)===2027?[['inverted','Placar invertido','1 pt']]:[]),['miss','Sem pontos','0 pt']];
     $("hitBreakdown").innerHTML=finished
       ? labels.map(([key,label,value])=>`<div class="breakdown-row"><div><span>${label}<small>${value} · ${Math.round(counts[key]/finished*100)}%</small></span><strong>${counts[key]}</strong></div><div class="mini-track"><div style="width:${counts[key]/max*100}%"></div></div></div>`).join("")
       : '<div class="stats-empty-state"><span aria-hidden="true">🎯</span><strong>Nenhum palpite avaliado</strong><p>Os tipos de acerto serão detalhados após o encerramento dos primeiros jogos com palpite.</p></div>';
