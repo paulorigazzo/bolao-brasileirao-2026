@@ -1,3 +1,4 @@
+import {withSeasonTables} from "./season-service-fixture.mjs";
 import assert from 'node:assert/strict';
 import {notificationFilters,nextReminderWindow,buildAdminNotifications,readNotificationPages} from '../netlify/functions/_admin-notifications.mjs';
 import {createAdminNotificationsHandler,loadAdminNotifications} from '../netlify/functions/acompanhamento-notificacoes.mjs';
@@ -89,7 +90,7 @@ response=await handler(new Request('https://test.example/'));assert.equal(respon
 // Exercita a consulta real com um cliente que oferece somente leitura e registra as colunas solicitadas.
 const selected=[];
 const client={from(table){const q={select(fields){selected.push([table,fields]);return q;},eq(){return q;},order(){return q;},abortSignal(){return q;},in(){return q;},then(resolve,reject){return Promise.resolve({data:profiles}).then(resolve,reject);},range(start,end){return Promise.resolve({data:(table==='push_automaticos'?many:games).slice(start,end+1)});}};return q;}};
-model=await loadAdminNotifications(client,filters,now);assert.equal(model.total,1207);
+model=await loadAdminNotifications(withSeasonTables(client),filters,now);assert.equal(model.total,1207);
 assert.equal(selected.some(([,fields])=>/endpoint|p256dh|\bauth\b|email/.test(fields)),false,'não consulta chaves ou contatos');
 // As duas fontes usam só leitura e ficam isoladas mesmo quando o usuário é o mesmo.
 for(const audience of ['participants','admins']){
@@ -100,7 +101,7 @@ for(const audience of ['participants','admins']){
     then(resolve,reject){return Promise.resolve({data:profiles}).then(resolve,reject);},
     range(start,end){return Promise.resolve({data:({push_automaticos:many,push_consolidados_adm:adminMany,jogos:games}[table]||[]).slice(start,end+1)});}
   };return q;}};
-  const data=await loadAdminNotifications(audienceClient,{...filters,audience,page:2},now);
+  const data=await loadAdminNotifications(withSeasonTables(audienceClient),{...filters,audience,page:2},now);
   const expected=audience==='admins'?'push_consolidados_adm':'push_automaticos';
   assert.equal(data.audience,audience);assert.equal(data.total,1207);assert.equal(data.rows.length,25);
   assert.equal(data.summary.accepted,audience==='admins'?0:1207);

@@ -16,7 +16,7 @@ Preparação iniciada pela entrega de [especificação inicial e inventário](IN
 
 ### Acompanhamento — 04/12/2026
 
-Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remota conciliada e preservação de 2026 conferida. Temporada, Standard e cadastro preparados e publicados na [v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md), PR #298 integrado e encerrado, com migração aplicada/conciliada e dados e rankings de 2026 preservados. Nenhuma manutenção, limpeza ou inicialização remota de 2027 executada; acesso a 2026 preservado. Próxima entrega funcional proposta: integração esportiva anual, detalhada na Fase 11.
+Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remota conciliada e preservação de 2026 conferida. Temporada, Standard e cadastro preparados e publicados na [v6.63.0](../releases/v6.63.0-temporada-cadastro-2027.md), PR #298 integrado e encerrado, com migração aplicada/conciliada e dados e rankings de 2026 preservados. Nenhuma manutenção, limpeza ou inicialização remota de 2027 executada; acesso a 2026 preservado. Primeiro recorte da integração esportiva anual em implementação aprovada na [v6.64.0](../releases/v6.64.0-isolamento-anual-servidor.md), conforme Fase 11.
 
 ## Decisões aprovadas
 
@@ -282,6 +282,10 @@ Risco da implementação futura: **alto**, por sincronização, produção, dado
 | E04 — Abertura sem calendário | Calendário vazio/parcial e standings ausentes distinguíveis de erro; nenhuma reutilização de cache de 2026 nem criação de dados fictícios em produção. |
 | E05 — Coerência operacional | Sincronização manual/agendada, classificação, diagnóstico e consumidores anuais concordam sobre temporada; nenhum envio real nos testes. Reservas de cota e fechamento de 30 minutos preservados. |
 | E06 — Entrega verificável | `npm run check`, testes específicos, Netlify Dev e cenários de interface afetados; rollback/mitigação e ordem de publicação definidos. Homologação de 11.400 palpites continua na Fase 6, sem ser dada como concluída por estes testes. |
+
+### Implementação subsequente autorizada — 04/12/2026
+
+Análise publicada pelo PR #299, merge `5749847626745de8e2dc374f547c324e890bdc3c`. Primeiro recorte funcional aprovado na branch `feature/integracao-esportiva-temporada`, candidata v6.64.0: contexto anual do servidor e isolamento de consultas, respostas, cache, logs e consumidores de notificações. [Arquivos, critérios, evidências e reversão](../releases/v6.64.0-isolamento-anual-servidor.md). Sem migração, alteração de permissões, ativação de 2027 ou sincronização real. Classificação indisponível mantém tratamento atual de erro/fallback válido; experiência completa de abertura, cobertura/cota real e carga oficial continuam em entregas próprias. A conciliação documental do changelog e DEC-2026-073 está incluída neste recorte aprovado de versão e documentação.
 
 ### Limites e estado desta análise
 

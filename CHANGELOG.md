@@ -1,6 +1,10 @@
-# v6.63.0 — Preparação de temporada e cadastro (em revisão)
+# v6.64.0 — Isolamento anual dos serviços (em revisão)
 
-- Prepara contexto anual, Standard obrigatória em 2027, limite de 30 e inicialização/recuperação administrativa restrita. Migração local pendente de revisão; não executa a virada. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
+- Serviços esportivos e notificações passam a usar a temporada ativa do banco; consultas, respostas, cache e logs isolados por ano. Contexto inválido bloqueia a execução. Sem ativar 2027, carregar jogos ou alterar permissões. [Escopo e evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
+
+# v6.63.0 — Preparação de temporada e cadastro
+
+- Prepara contexto anual, Standard obrigatória em 2027, limite de 30 e inicialização/recuperação administrativa restrita. Publicada pelo PR #298, com migração aplicada e conciliada; não executa a virada. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
 
 # v6.62.0 — Pontuação por temporada
 

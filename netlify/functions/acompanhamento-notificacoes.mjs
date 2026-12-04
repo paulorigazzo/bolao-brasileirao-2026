@@ -1,16 +1,17 @@
 import {jsonResponse,methodNotAllowed,requireAdmin} from './_api-helpers.mjs';
-import {SEASON_YEAR} from './_constants.mjs';
+import {loadServerSeasonContext} from './_season-context.mjs';
 import {buildAdminNotifications,notificationFilters,readNotificationPages} from './_admin-notifications.mjs';
 
 export async function loadAdminNotifications(supabase,filters,now=Date.now()){
+  const context=await loadServerSeasonContext(supabase);
   const signal=AbortSignal.timeout(15000);
   const table=filters.audience==='admins'?'push_consolidados_adm':'push_automaticos';
   const [records,games]=await Promise.all([
     readNotificationPages(()=>supabase.from(table)
       .select('id,rodada,tipo,estado,tentativas,subscription_id,proxima_tentativa,criado_em,atualizado_em,subscription:push_subscriptions(user_id)')
-      .eq('temporada',Number(SEASON_YEAR)).order('id').abortSignal(signal)),
+      .eq('temporada',context.year).order('id').abortSignal(signal)),
     readNotificationPages(()=>supabase.from('jogos').select('rodada,inicio,status')
-      .eq('temporada',Number(SEASON_YEAR)).order('id_jogo').abortSignal(signal)),
+      .eq('temporada',context.year).order('id_jogo').abortSignal(signal)),
   ]);
   const ids=[...new Set(records.map(row=>(Array.isArray(row.subscription)?row.subscription[0]:row.subscription)?.user_id).filter(Boolean))];
   const profiles=[];
@@ -19,7 +20,7 @@ export async function loadAdminNotifications(supabase,filters,now=Date.now()){
     if(error)throw new Error('Participantes indisponíveis.');
     profiles.push(...(data||[]));
   }
-  return buildAdminNotifications({records,games,profiles,filters,now,season:Number(SEASON_YEAR)});
+  return buildAdminNotifications({records,games,profiles,filters,now,season:context.year});
 }
 
 export function createAdminNotificationsHandler({authorize=requireAdmin,load=loadAdminNotifications,clock=Date.now}={}){

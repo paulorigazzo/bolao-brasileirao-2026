@@ -1,3 +1,4 @@
+import {withSeasonTables} from "./season-service-fixture.mjs";
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -46,7 +47,7 @@ const client={async rpc(name,args){calls.push([name,args]);
   if(name==='reservar_consolidados_push_adm')return {error:{message:'PRIVATE-ERROR'}};
   return {data:name==='reservar_push_automaticos'?[{id:'participant',tipo:'summary',rodada:33}]:name==='obter_conteudo_push_automatico'?{...content,points:43,exact:2}:true};
 }};
-result=await runAutomaticRoundPush({client,send:async(...args)=>sent.push(args),worker:'worker',season:2026,
+result=await runAutomaticRoundPush({client:withSeasonTables(client),send:async(...args)=>sent.push(args),worker:'worker',season:2026,
   now:Date.parse('2026-10-27T20:00:00Z'),deploymentContext:'production',env:()=> 'true'});
 assert.equal(result.accepted,1);assert.equal(sent.length,1);assert.deepEqual(result.admin,{unavailable:true});
 assert.equal(calls.find(([name])=>name==='concluir_push_automatico_com_adm')[1].p_tentado,true);

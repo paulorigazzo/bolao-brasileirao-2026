@@ -4,11 +4,11 @@
 
 - **Versão do contrato:** 1.0.
 - **Estado:** aprovado e em uso pela integração oficial.
-- **Escopo:** jogos e classificação do Brasileirão Série A 2026.
+- **Escopo:** jogos e classificação do Brasileirão Série A; extensão compatível para o contexto operacional 2026/2027 preparada na v6.64.0, ainda em revisão.
 - **Fornecedor adotado:** API-Football.
 - **Fonte oficial atual:** API-Football.
 - **Recuperação:** cache da classificação, snapshots competitivos e reversão do deploy.
-- **Última atualização:** 2026-09-15.
+- **Última atualização:** 2026-12-04.
 
 Este documento especifica a fronteira interna entre fornecedores esportivos e o
 Bolão. Ele é normativo para adaptadores futuros, mas **não autoriza** alteração
@@ -127,6 +127,10 @@ não pode apagar nem substituir um valor competitivo anterior.
 `roundNumber` pode ser extraído de `Regular Season - N` somente para a
 competição e temporada configuradas e quando `N` estiver entre 1 e 38. Outro
 formato resulta em `null` e warning; nunca se deve inventar a rodada.
+
+Na extensão v6.64.0, o adaptador reconhece esse formato para liga 71 em 2026 e 2027; o consumidor oficial confere também competição e temporada de cada resposta contra o contexto ativo obtido no banco. O servidor exige exatamente uma temporada ativa e uma Standard ativa, usando acesso interno já existente e sem ampliar a consulta pública dos participantes. Ano diferente, contexto ausente ou ambíguo bloqueiam a operação. Não inferir suporte a 2028.
+
+Cache oficial e logs operacionais devem pertencer ao mesmo fornecedor/ano do contexto. Cache com payload de outro ano não serve como fallback, e o diagnóstico não busca o registro mais recente de outro namespace. A migração operacional de temporada continua exigindo suspensão dos produtores: verificações de contexto antes da escrita não substituem uma transação de corte entre múltiplas requisições.
 
 ### Times
 

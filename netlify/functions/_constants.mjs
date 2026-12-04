@@ -1,7 +1,5 @@
-export const APP_VERSION = "6.63.0";
+export const APP_VERSION = "6.64.0";
 export const COMPETITION_CODE = "BSA";
-export const SEASON_YEAR = "2026";
-export const CLASSIFICATION_SNAPSHOT_ID = `${COMPETITION_CODE}-${SEASON_YEAR}`;
 export const API_FOOTBALL_LEAGUE_ID = 71;
 export const MAX_API_CALLS_PER_SYNC = 8;
 export const SCHEDULE_CHECK_MINUTES = 1;

@@ -2,7 +2,7 @@ import { readFile, access, readdir } from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { APP_VERSION, CLASSIFICATION_SNAPSHOT_ID, MAX_API_CALLS_PER_SYNC } from "../netlify/functions/_constants.mjs";
+import { APP_VERSION, COMPETITION_CODE, MAX_API_CALLS_PER_SYNC } from "../netlify/functions/_constants.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const required = [
@@ -34,7 +34,7 @@ if (!diagnostic.includes("APP_VERSION")) failures.push("diagnóstico não usa a 
 if (!html.includes('id="registrationForm"')) failures.push("formulário de cadastro consolidado ausente");
 if (!app.includes('sb.rpc("solicitar_participacao_v2"')) failures.push("app não usa a RPC de cadastro consolidado");
 if (!registrationMigration.includes("registrar_meu_perfil_consolidado")) failures.push("migração não materializa o perfil consolidado");
-if (CLASSIFICATION_SNAPSHOT_ID !== "BSA-2026") failures.push("ID do cache inesperado");
+if (COMPETITION_CODE !== "BSA") failures.push("competição esportiva inesperada");
 if (MAX_API_CALLS_PER_SYNC > 8) failures.push("limite interno da API excede 8");
 
 // Verifica imports nomeados entre módulos locais, reproduzindo a classe de erro detectada pelo bundler do Netlify.
