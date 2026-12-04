@@ -4,8 +4,9 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.63.0` (candidata em revisão; produção permanece v6.62.0).
-- 🟡 Temporada e cadastro de 2027: aplicativo local em revisão; migração de preparação aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
+- Versão funcional: `v6.63.0`, publicada pelo PR #298 em 04/12/2026.
+- ✅ Temporada e cadastro de 2027: preparação publicada, migração aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
+- 🟡 Próxima entrega de preparação: integração esportiva anual, com isolamento de temporada, calendário vazio e classificação indisponível. Análise documental concluída; implementação depende de aprovação específica. [Escopo proposto](docs/process/PREPARACAO_TEMPORADA_2027.md#fase-11--análise-da-integração-esportiva-para-2027).
 - ✅ Pontuação por temporada publicada na v6.62.0 (PR #297), preservando 2026 e com migração remota conciliada. [Nota v6.62.0](docs/releases/v6.62.0-pontuacao-por-temporada.md).
 - ✅ Entregue na v6.61.6 (PR #295): progresso ADM com leitura paginada e conferência de completude acima de 1.000 registros. [Nota v6.61.6](docs/releases/v6.61.6-progresso-adm-paginado.md).
 - Logo permanente RIGAZZO, ícones e abertura atualizados. [Nota v6.61.4](docs/releases/v6.61.4-logo-rigazzo.md).
