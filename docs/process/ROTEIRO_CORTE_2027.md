@@ -4,9 +4,9 @@
 
 Documento preparado em 04/12/2026 na branch `docs/roteiro-corte-2027`. Complementa as Fases 5–8 e 12 do [plano aprovado](PREPARACAO_TEMPORADA_2027.md), sem substituir suas decisões ou seus critérios CA01–CA14. Fontes: [inventário e matriz de tratamento](INVENTARIO_PREPARACAO_2027.md), [preparação de temporada e cadastro](../releases/v6.63.0-temporada-cadastro-2027.md), [isolamento anual](../releases/v6.64.0-isolamento-anual-servidor.md), [abertura sem calendário completo](../releases/v6.65.0-abertura-sem-calendario.md) e [workflow](../ai/CODEX_WORKFLOW.md).
 
-**Estado: roteiro documental em revisão; ensaio integral e corte não executados.** A aprovação desta entrega autoriza somente os três documentos previstos. Não autoriza comandos de limpeza, novas migrações, operações Auth, mudanças remotas, backup adicional, publicação ou liberação. Não é um script pronto para execução: os mecanismos pendentes da Fase 2 devem ser implementados, revisados e ensaiados em entrega própria antes de preencher a autorização operacional.
+**Estado atualizado em 04/12: endereço permanente concluído, operação de 2026 suspensa e backup final restaurado/validado; corte de produção não executado.** A autorização documental original não autorizava operações remotas. Suspensão e backup foram posteriormente aprovados e executados em etapas próprias. A preparação e o ensaio isolado dos procedimentos têm aprovação específica na branch `feature/ensaio-transicao-2027`; resultados e limites em [procedimentos do laboratório](../../supabase/operations/README.md). Isso não autoriza limpeza de produção, publicação ou liberação.
 
-Risco desta entrega: **baixo**, sem mudança funcional. Implementação dos mecanismos, manipulação de dados reais, ensaio com cópia privada e execução operacional: **alto**, com planos e autorizações próprios. Não há contratação nem custo adicional autorizado.
+Risco da entrega documental original: **baixo**, sem mudança funcional. Preparação dos procedimentos, manipulação de dados reais na cópia e ensaio da branch atual: **alto**, com aprovação própria. Execução em produção continua dependendo de plano e autorização específicos. Não há contratação nem custo adicional autorizado.
 
 | Responsabilidade | Designação e limite |
 | --- | --- |
@@ -21,17 +21,26 @@ O Histórico do Bolão está em conversa separada e não é dependência do cort
 
 | Papel | Identidade aprovada | Resultado esperado |
 | --- | --- | --- |
-| Produção principal Netlify | `bolaorigazzo2026`, ID `097353e0-40fe-432e-97ff-79d904c9337d` | Mesmo ID, vínculo Git e infraestrutura, renomeado para `bolaorigazzo`. |
-| Projeto descartável Netlify | `bolaorigazzo`, ID `5f6ccbaa-5418-46c3-9d86-909d89068cd4` | Rotina antiga neutralizada e nome liberado por renomeação para nome válido/disponível, por exemplo `bolaorigazzo-descontinuado`. Não excluir implicitamente. |
+| Produção principal Netlify | `bolaorigazzo`, ID `097353e0-40fe-432e-97ff-79d904c9337d` | Já renomeado; preservar ID, vínculo Git e infraestrutura. |
+| Projeto descartável Netlify | `bolaorigazzo-descontinuado`, ID `5f6ccbaa-5418-46c3-9d86-909d89068cd4` | Já renomeado e desativado. Não repetir nem excluir implicitamente. |
 | Supabase canônico | `hfrygykchiqhxcgabedm` | Mesmo projeto, estruturas preservadas, contexto operacional 2027 após o corte. |
 | Endereço final | `https://bolaorigazzo.netlify.app/` | Aplicativo principal validado antes dos convites. Endereço de 2026 descontinuado, sem redirecionamento. |
 | Backup privado único | `C:\Users\user\OneDrive\Documents\Bolao_2026\Backup_2026` | Pacote inicial preservado e pacote final separado, íntegro e restaurável; segundo destino dispensado pelo responsável. |
 
-Versão de produção de referência no roadmap: v6.65.0; preparação dos links em revisão na [candidata v6.65.1](../releases/v6.65.1-endereco-permanente.md). Reconfirmar deploy/commit efetivos e migrações na preparação operacional; não assumir equivalência apenas pelo número da versão. A temporada 2026 ainda não foi cortada. O backup inicial restaurado não teve suspensão de escritas e não substitui o backup final.
+Produção conferida na v6.65.1, commit `efc693bf7937f912b3648441da92b511f42ae61c`; [entrega de endereço permanente](../releases/v6.65.1-endereco-permanente.md). Reconfirmar deploy/commit efetivos e migrações antes de nova operação; não assumir equivalência apenas pelo número da versão. A temporada 2026 ainda não foi cortada.
 
 Recorte aprovado posteriormente em 04/12: preparar os links e as prévias antes das duas renomeações, antecipando o endereço definitivo para divulgar o Histórico. Esta entrega de código não executa suspensão, renomeação, configuração de login, backup ou limpeza; a conferência do endereço não equivale à homologação do corte. Não desenvolver o mecanismo reutilizável de manutenção anteriormente proposto sem novo escopo aprovado.
 
-Registro posterior à aprovação operacional em 04/12: alvos da tabela já renomeados, descartável desativado e retornos de login ajustados; login Google validado na origem nova. [Evidências da operação de endereço](../releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas). As etapas de renomeação não devem ser repetidas no corte; reconfirmar IDs e estado antes de qualquer nova operação. Produtores do principal, contas, dados e contexto de 2026 ainda não foram suspensos ou limpos; backup final e ensaio de corte permanecem pendentes.
+Registro posterior à aprovação operacional em 04/12: alvos da tabela já renomeados, descartável desativado e retornos de login ajustados; login Google validado na origem nova antes da suspensão. [Evidências da operação de endereço](../releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas). As etapas de renomeação não devem ser repetidas no corte; reconfirmar IDs e estado antes de qualquer nova operação.
+
+### Suspensão e backup final — operações posteriores autorizadas
+
+- Supabase: Data API desativada, novos cadastros bloqueados e provedores Google/e-mail desativados. Projeto ativo e conexão administrativa preservada. Não houve alteração de schema, RLS ou migração; contas/sessões não foram removidas. Não declarar congelamento de toda escrita interna Auth.
+- Netlify: `AUTOMATIC_ROUND_PUSH_ENABLED=false` em produção, com republicação do mesmo commit. Deploy `6b131a03ad2b2e0a2fc549c9`, publicado em 04/12 às 16h52 de Brasília. Agendamento ainda cadastrado; processamento impedido pelo bloqueio da Data API antes de carregar o contexto. Sem nova tela ou mecanismo de manutenção.
+- Conferências: consulta REST indisponível; login Google recusado como provedor desativado; Central e Histórico estático acessíveis. Observações SQL após suspensão e após backup mantiveram 380 jogos, 3.374 palpites, 23 contas, 21.008 logs de sincronização e zero reservas/trabalhos push em curso. Não equivalem a teste integral de reabertura ou de todas as Functions remotas.
+- Pacote final privado `banco-2026-12-04T20-06-39-876Z`, separado do pacote inicial: snapshot consistente de 71 tabelas, papéis sem senhas, catálogo/relatórios, código v6.65.1 e configuração operacional sem segredos. Restauração em `bolao_2026_final_restore_20261204`: 71/71 tabelas idênticas; 89 funções, 216 constraints, 19 políticas, 27 triggers e 778 colunas equivalentes; RLS nas 33 tabelas do app; cinco ligas/51 posições e checkpoint final dos 23 sem diferenças. Storage sem objetos.
+- Integridade e sincronização: hashes conferidos e 21 arquivos observados como sincronizados pela API Cloud Files do Windows. Restauração do banco levou aproximadamente 7,8 segundos no laboratório; não é estimativa de toda a janela de corte. Sem ensaio de download da nuvem ou auditoria de compartilhamento/retenção; destino único mantido por decisão do responsável.
+- Nenhum dado de produção limpo e 2027 não inicializado. O próximo portão é a revisão dos procedimentos e evidências do ensaio, seguida de autorização operacional própria.
 
 ## Fase 2 — Pré-requisitos e procedimentos ainda necessários
 
@@ -47,6 +56,8 @@ Cada pendência recebe um identificador. Para encerrá-la, registrar versão/arq
 | P06 | Preparar configurações de login e duas renomeações. | Alterações mínimas de Site URL/retornos Supabase e origens Google especificadas; callback do mesmo Supabase conferido. Disponibilidade dos nomes e método de neutralização da rotina antiga comprovados. |
 | P07 | Completar recuperabilidade do pacote e acesso ao destino privado. | Configurações/segredos externos necessários recuperáveis por canal privado, acesso/retenção/compartilhamento na nuvem conferidos e recuperação da nuvem ensaiada. Não copiar valores para Git, chat ou logs; não retomar leitura ampla de variáveis já bloqueada em análise anterior. |
 | P08 | Consolidar plano de ensaio e evidências CA01–CA14. | Ambiente isolado identificado, sem saída para serviços reais; testes, referência independente, métricas e registros privados definidos. |
+
+Situação posterior ao ensaio autorizado: **P01/P04 exercitados no laboratório**, com manifesto das 33 tabelas, sete exceções nominais e rollback; executor remoto ainda não preparado/aprovado. **P02/P03 parcialmente comprovados**: bloqueios de produção já aplicados e API oficial de contas/sessões testada na cópia, mas identidade real, prazo máximo dos tokens e homologação remota permanecem pendentes. **P06 concluído** antes da suspensão. **P07 parcial**: backup final restaurado e sincronização local conferida, sem ensaio de recuperação da nuvem ou exportação de segredos. **P05 e a homologação completa de P08 continuam pendentes**; os [resultados EC01–EC07](../../supabase/operations/README.md#fase-6--execução-e-evidências) não fecham automaticamente CA01–CA14 nem a autorização de produção.
 
 A rotina existente `private.inicializar_temporada_2027(uuid,text,text,boolean)` já foi implementada e testada na v6.63.0, mas não resolve P02–P04. Exige dados/contexto antigos tratados e somente a conta Auth do administrador; não apaga registros. A execução exige identidade e e-mail confirmado conferidos por canal privado, operação administrativa do banco e permissões restritas. Não conceder acesso dessa rotina ao navegador ou ao serviço para facilitar o corte.
 
@@ -154,4 +165,4 @@ Esta entrega cria este roteiro e atualiza referências no plano e no roadmap, se
 - D03 — Decisão de endereço, backup único, novo cadastro, Standard, administrador e limite 30 preservados; nenhuma operação remota ou de laboratório executada nesta entrega.
 - D04 — Diff restrito aos três arquivos aprovados, links/estrutura revisados e `npm run check` executado; evidências e limitações informadas na revisão.
 
-Próximo portão: revisão desta documentação. Commit, push, PR, merge e encerramento dependem das respectivas autorizações. Depois, planejar a implementação dos mecanismos pendentes e o ensaio isolado com arquivos, risco alto, evidências e autorização próprios. Não iniciar o corte apenas por aprovar ou publicar o roteiro.
+O portão documental original foi concluído. O trabalho atual prepara os [procedimentos e o ensaio isolado](../../supabase/operations/README.md), com aprovação própria e risco alto. Commit, push, PR, merge e encerramento desta entrega dependem das respectivas autorizações. Não iniciar o corte apenas por aprovar ou publicar o roteiro ou os testes.
