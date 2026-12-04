@@ -126,7 +126,7 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 
 - [ ] Atualizar configuração anual, contexto de temporada e Liga Standard, incluindo filtros e RPCs presos a 2026.
 - [ ] Preparar cadastro, aprovação manual, limite de 30, associação à Standard e inicialização segura do único administrador.
-- [ ] Implementar a regra de placar invertido para 2027, alinhando todos os cálculos relevantes no cliente e no banco, sem mudar a pontuação de 2026.
+- [ ] Publicar e homologar no projeto canônico a regra de placar invertido para 2027. Implementação local e testes isolados em revisão na [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md); migração remota aplicada e conferida, sem mudar a pontuação de 2026.
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
 - [ ] Tratar calendário incompleto, horários provisórios e recursos ainda indisponíveis sem inventar dados nem liberar jogos sem informações necessárias ao fechamento seguro.

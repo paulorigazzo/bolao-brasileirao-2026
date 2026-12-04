@@ -502,9 +502,9 @@ export function buildStatisticsDashboardModel({
 
   const specialtyDirectory = [
     { key: "exact", label: "Placares exatos", title: "Rei dos Placares", icon: "🎯" },
-    { key: "difference", label: "Diferenças exatas", title: "Mestre do Saldo", icon: "📐" },
+    { key: "difference", label: "Saldos exatos ou empates corretos", title: "Mestre do Saldo", icon: "📐" },
     { key: "winner", label: "Vencedores corretos", title: "Leitor de Jogo", icon: "🏁" },
-    { key: "draw", label: "Empates", title: "Mestre dos Empates", icon: "⚖️" },
+    { key: "inverted", label: "Placares invertidos", title: "Placar Invertido", icon: "🔄" },
   ];
   const specialty = specialtyDirectory.map(item => ({ ...item, value: Number(counts[item.key]) || 0 })).sort((a, b) => b.value - a.value)[0];
 

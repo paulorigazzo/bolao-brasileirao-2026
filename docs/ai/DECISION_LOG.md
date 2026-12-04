@@ -2151,3 +2151,13 @@ O app mantém o fluxo completo quando afetado. A Central utiliza o deploy Git ex
 ## 2026-11-18 — Marca permanente RIGAZZO
 
 Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a temporada nos textos do app. A primeira etapa abrange imagens, ícones, Central e abertura do aplicativo. Os vídeos existentes terão atualização própria. A fonte vigente e os derivados estão definidos em [Diretrizes da marca](../BRAND_GUIDELINES.md). Não antecipa a virada dos dados para 2027.
+
+
+## DEC-2026-072 — Pontuação pela temporada do jogo
+
+- Data: 2026-12-03.
+- Status: abordagem aprovada; migração remota aplicada e conciliada; aplicativo em revisão.
+- Decisão: preservar a função legada de quatro placares e criar cálculo com nome próprio e temporada explícita. Aplicar 1 ponto total por inversão exata não empatada somente em 2027; manter 5 pontos para empate correto com placar diferente, conforme confirmação humana de 03/12.
+- Consequência: consumidores informam a temporada do jogo; a data atual e a seleção da liga não definem a regra. Anos ausentes ou diferentes de 2027 seguem o legado. Não supor vigência em 2028.
+- Controle: comparar dados e rankings de 2026, testar todos os consumidores em laboratório isolado e reconciliar a migração remota antes da publicação. Nenhuma limpeza ou alteração de Auth autorizada por esta decisão.
+- Fonte: [escopo, evidências e reversão v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md).

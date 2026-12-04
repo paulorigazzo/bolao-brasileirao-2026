@@ -1,3 +1,7 @@
+# v6.62.0 — Pontuação por temporada (em revisão)
+
+- Prepara 1 ponto total por placar exato invertido somente nos jogos de 2027, preservando a regra de 2026 e os empates diferentes de 5 pontos. Alinha cálculos e descrições. Migração do banco aplicada e conferida; publicação do app pendente. [Escopo e validação](docs/releases/v6.62.0-pontuacao-por-temporada.md).
+
 # v6.61.6 — Progresso completo na ADM
 
 - Evita falsas pendências quando a consulta de progresso ultrapassa 1.000 palpites. Confere páginas, total e duplicidades antes de usar os registros. [Escopo e validação](docs/releases/v6.61.6-progresso-adm-paginado.md).
