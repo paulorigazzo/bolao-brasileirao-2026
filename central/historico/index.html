@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Histórico do Bolão | Central do Participante</title>
+  <link rel="stylesheet" href="../central.css?v=atualizacao-655-1">
+  <link rel="stylesheet" href="./historico.css?v=1">
+  <script src="./historico.js?v=1" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header>
+    <nav aria-label="Navegação principal">
+      <a class="brand" href="../"><img src="../logo.png?v=rigazzo-1" alt="Logo do Bolão"><span>Bolão Brasileirão<small>CENTRAL DO PARTICIPANTE</small></span></a>
+      <a class="outline" href="../">← Voltar à Central</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="history-heading">
+      <div><span class="eyebrow">MEMÓRIA DA DISPUTA</span><h1>Histórico do Bolão</h1><p>Relembre os resultados finais da Liga Standard.</p></div>
+      <div class="field"><label for="temporada">Temporada</label><select id="temporada" disabled><option>Carregando…</option></select></div>
+    </div>
+    <p id="status" role="status" aria-live="polite">Carregando o histórico…</p>
+    <button id="tentar-novamente" class="outline" type="button" hidden>Tentar novamente</button>
+    <div id="historico" hidden>
+      <section class="champion-panel" aria-labelledby="champion-title">
+        <span class="eyebrow" id="champion-title">CAMPEÃO DA TEMPORADA</span>
+        <h2 id="campeao"></h2><p id="campeao-resumo"></p><span class="season-badge" id="season-badge"></span>
+      </section>
+      <div class="history-sections" aria-label="Seções do histórico"><a href="#ranking">Ranking final</a><a href="#desempenho">Desempenho</a><a href="#estatisticas">Estatísticas gerais</a></div>
+      <section id="ranking" aria-labelledby="ranking-title">
+        <div class="section-heading"><span class="eyebrow">A CLASSIFICAÇÃO DEFINITIVA</span><h2 id="ranking-title">Ranking final</h2></div>
+        <p class="section-note">Ordem final preservada. Desempates: mais pontos, mais placares exatos e nome em ordem alfabética.</p>
+        <div class="ranking-wrap"><table><caption class="sr-only">Classificação final da Liga Standard na temporada selecionada</caption><thead><tr><th scope="col" class="position">Pos.</th><th scope="col">Participante</th><th scope="col" class="numeric">Pontos</th><th scope="col" class="numeric">Exatos</th></tr></thead><tbody id="classificacao"></tbody></table></div>
+      </section>
+      <section id="desempenho" aria-labelledby="desempenho-title">
+        <div class="section-heading"><span class="eyebrow">OS NÚMEROS DE CADA PARTICIPANTE</span><h2 id="desempenho-title">Desempenho</h2></div>
+        <div class="field participant-field"><label for="participante">Escolha um participante</label><select id="participante"></select></div>
+        <div id="participant-summary" aria-live="polite" aria-atomic="true"><h3 id="participante-titulo"></h3><dl class="metrics" id="participante-numeros"></dl><p class="section-note" id="participante-indicadores"></p></div>
+      </section>
+      <section id="estatisticas" aria-labelledby="estatisticas-title">
+        <div class="section-heading"><span class="eyebrow">A TEMPORADA EM NÚMEROS</span><h2 id="estatisticas-title">Estatísticas gerais</h2></div>
+        <dl class="metrics" id="totais"></dl>
+        <p class="section-note" id="periodo"></p>
+      </section>
+    </div>
+    <noscript><p>Ative o JavaScript para consultar o ranking e os números das temporadas.</p></noscript>
+  </main>
+  <footer>Histórico do Bolão · Liga Standard<br><br><a href="../">Voltar à Central do Participante</a></footer>
+</body>
+</html>

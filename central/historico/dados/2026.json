@@ -1,0 +1,203 @@
+{
+  "formato": 1,
+  "ano": 2026,
+  "liga": "Liga Standard",
+  "encerrada": true,
+  "conferencia": "2026-12-03",
+  "participacao": {
+    "primeiraRodada": 4,
+    "ultimaRodada": 38
+  },
+  "totais": {
+    "participantes": 23,
+    "palpites": 3374,
+    "pontos": 7529,
+    "exatos": 297
+  },
+  "participantes": [
+    {
+      "id": "p01",
+      "posicao": 1,
+      "nome": "Jose Rigazzo",
+      "pontos": 512,
+      "exatos": 22,
+      "avaliados": 191
+    },
+    {
+      "id": "p02",
+      "posicao": 2,
+      "nome": "Romis",
+      "pontos": 508,
+      "exatos": 23,
+      "avaliados": 177
+    },
+    {
+      "id": "p03",
+      "posicao": 3,
+      "nome": "Paulo",
+      "pontos": 471,
+      "exatos": 20,
+      "avaliados": 191
+    },
+    {
+      "id": "p04",
+      "posicao": 4,
+      "nome": "Daniela",
+      "pontos": 441,
+      "exatos": 18,
+      "avaliados": 191
+    },
+    {
+      "id": "p05",
+      "posicao": 5,
+      "nome": "isa",
+      "pontos": 424,
+      "exatos": 19,
+      "avaliados": 172
+    },
+    {
+      "id": "p06",
+      "posicao": 6,
+      "nome": "Sylvio Augusto",
+      "pontos": 418,
+      "exatos": 19,
+      "avaliados": 173
+    },
+    {
+      "id": "p07",
+      "posicao": 7,
+      "nome": "Diego",
+      "pontos": 410,
+      "exatos": 15,
+      "avaliados": 170
+    },
+    {
+      "id": "p08",
+      "posicao": 8,
+      "nome": "Dumara Rigazzo",
+      "pontos": 404,
+      "exatos": 16,
+      "avaliados": 172
+    },
+    {
+      "id": "p09",
+      "posicao": 9,
+      "nome": "Guilherme",
+      "pontos": 379,
+      "exatos": 13,
+      "avaliados": 165
+    },
+    {
+      "id": "p10",
+      "posicao": 10,
+      "nome": "Vinicius",
+      "pontos": 372,
+      "exatos": 15,
+      "avaliados": 165
+    },
+    {
+      "id": "p11",
+      "posicao": 11,
+      "nome": "Alexandre",
+      "pontos": 341,
+      "exatos": 12,
+      "avaliados": 169
+    },
+    {
+      "id": "p12",
+      "posicao": 12,
+      "nome": "Gustavo",
+      "pontos": 333,
+      "exatos": 11,
+      "avaliados": 171
+    },
+    {
+      "id": "p13",
+      "posicao": 13,
+      "nome": "Raphael e Leo",
+      "pontos": 329,
+      "exatos": 12,
+      "avaliados": 162
+    },
+    {
+      "id": "p14",
+      "posicao": 14,
+      "nome": "Lucas",
+      "pontos": 318,
+      "exatos": 16,
+      "avaliados": 119
+    },
+    {
+      "id": "p15",
+      "posicao": 15,
+      "nome": "Camilo",
+      "pontos": 295,
+      "exatos": 12,
+      "avaliados": 124
+    },
+    {
+      "id": "p16",
+      "posicao": 16,
+      "nome": "Gabriel",
+      "pontos": 279,
+      "exatos": 10,
+      "avaliados": 131
+    },
+    {
+      "id": "p17",
+      "posicao": 17,
+      "nome": "Pedro Bueno",
+      "pontos": 272,
+      "exatos": 13,
+      "avaliados": 119
+    },
+    {
+      "id": "p18",
+      "posicao": 18,
+      "nome": "Matheus Guevara",
+      "pontos": 265,
+      "exatos": 6,
+      "avaliados": 171
+    },
+    {
+      "id": "p19",
+      "posicao": 19,
+      "nome": "Antônio Costola",
+      "pontos": 218,
+      "exatos": 9,
+      "avaliados": 123
+    },
+    {
+      "id": "p20",
+      "posicao": 20,
+      "nome": "Rai",
+      "pontos": 175,
+      "exatos": 4,
+      "avaliados": 92
+    },
+    {
+      "id": "p21",
+      "posicao": 21,
+      "nome": "Paulo Henrique",
+      "pontos": 134,
+      "exatos": 3,
+      "avaliados": 95
+    },
+    {
+      "id": "p22",
+      "posicao": 22,
+      "nome": "André David",
+      "pontos": 118,
+      "exatos": 4,
+      "avaliados": 69
+    },
+    {
+      "id": "p23",
+      "posicao": 23,
+      "nome": "Ana Flávia Rigazzo",
+      "pontos": 113,
+      "exatos": 5,
+      "avaliados": 62
+    }
+  ]
+}
