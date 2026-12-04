@@ -2193,9 +2193,20 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 ## DEC-2026-076 — Endereço permanente com os dois projetos existentes
 
 - Data: 2026-12-04.
-- Status: desenho aprovado; registro documental em revisão, sem execução operacional.
+- Status: **superada pela DEC-2026-077** após decisão posterior do responsável em 04/12. Registro original publicado no PR #302; mantido abaixo como histórico, sem execução operacional.
 - Decisão: reutilizar o projeto Netlify existente `bolaorigazzo` para o aplicativo em `https://bolaorigazzo.netlify.app/`; preservar `bolaorigazzo2026` e seu nome para redirecionar os links antigos. Não excluir nem renomear os projetos.
 - Preservação: conferir e arquivar a publicação antiga v6.1.2 do endereço permanente antes de substituí-la. Manter o projeto Supabase atual; não transportar dados de outro ambiente com base apenas no nome dos sites.
 - Consequência: preparar agora e realizar a troca pública na manutenção de 2027, após ensaio. Somente um projeto poderá executar sincronizações e notificações; o anterior deverá operar apenas como entrada de redirecionamento. Novo login, instalação e adesão push devem ser validados por origem.
 - Limites: esta decisão não autoriza publicação, cópia/exposição de segredos, alteração de Auth, substituição de deploy, suspensão/ativação de serviços, redirecionamento ou limpeza. Cada implementação/execução exige escopo e autorização específicos. A cópia antiga v6.1.2 é arquivo histórico, não rollback homologado de 2027.
-- Fonte: [transição, critérios e recuperação](../process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-para-o-endereço-permanente).
+- Fonte histórica: [PR #302](https://github.com/paulorigazzo/bolao-brasileirao-2026/pull/302). A [Fase 12 vigente](../process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-simplificada-para-o-endereço-permanente) incorpora a decisão posterior.
+
+## DEC-2026-077 — Renomear produção e descontinuar o endereço de 2026
+
+- Data: 2026-12-04.
+- Status: decisão final aprovada; atualização documental em revisão, sem operação remota.
+- Contexto humano confirmado: campeonato e bolão de 2026 encerrados, vencedor definido e todos comunicados. A tentativa no endereço sem ano foi descontinuada, é descartável e nunca foi acessada por participantes. Não há necessidade de manter acesso à campanha ou aos links de 2026.
+- Decisão: liberar `bolaorigazzo` renomeando o projeto descartável e atribuir esse nome ao projeto atual de produção, mantendo seu ID, infraestrutura e banco. Não reconstruir produção no projeto antigo, arquivar sua v6.1.2, criar ponte ou redirecionar/reivindicar novamente o endereço com 2026. Excluir o projeto descartável não é etapa necessária nem implícita; o recorte escolhido usa renomeação.
+- Abertura: preparar a manutenção após roteiro e ensaio, sem aguardar calendário completo para liberar cadastros homologados. Convites somente com o link novo, depois da validação; manter novo cadastro, aprovação, time favorito opcional, único administrador, Standard e limite 30. Nova adesão push por aparelho continua obrigatória.
+- Controles preservados: suspensão de todos os produtores, neutralização da rotina antiga, backup final verificado de produção e recuperação antes de limpar. Renomear um projeto não desativa funções nem inicializa a temporada; operações de nomes não são atômicas e retorno ao nome anterior não é garantido.
+- Limites: esta decisão substitui a DEC-2026-076, mas não autoriza executar renomeações, alterar Auth, suspender serviços, limpar dados, publicar ou enviar convites nesta entrega documental. Cada operação segue plano específico e aprovação de ambiente, alvos e procedimento. Manter a estrutura do Supabase e não restaurar 2026 por cima de dados novos.
+- Fonte: [sequência simplificada, critérios e próximos portões](../process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-simplificada-para-o-endereço-permanente).

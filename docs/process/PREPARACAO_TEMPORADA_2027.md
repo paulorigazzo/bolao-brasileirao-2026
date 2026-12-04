@@ -32,7 +32,7 @@ Pontuação por temporada publicada na v6.62.0 pelo PR #297, com migração remo
 | Ligas | Iniciar apenas com a Liga Standard. Outras serão criadas conforme a necessidade durante 2027, sem transportar membros automaticamente. |
 | Administração | Somente o responsável atual como administrador; prever recuperação de seu acesso. |
 | Participantes | Limite inicial de 30; novo cadastro e aprovação manual de todos, com associação à Standard. |
-| Nome e endereço | Nome público Bolão Brasileirão 2027; decisão de 04/12: usar o projeto existente `bolaorigazzo.netlify.app` e manter `bolaorigazzo2026.netlify.app` para redirecionamento. Sem excluir ou renomear projetos. Preparar agora e trocar na manutenção, conforme Fase 12. |
+| Nome e endereço | Nome público Bolão Brasileirão 2027; decisão final de 04/12: liberar o nome ocupado pelo projeto descartável e renomear o projeto atual de produção para `bolaorigazzo`. Descontinuar o endereço com 2026, sem redirecionamento. Convites somente com o link novo; Fase 12. |
 | Home | Manter a vigente; avaliar a Home 2.0 em entrega própria, sem dependência para a virada. |
 | Notificações | Exigir nova ativação por aparelho após o cadastro de 2027. |
 | Abertura | Permitir cadastros após homologação, mesmo com calendário incompleto, informando essa condição. |
@@ -135,7 +135,7 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
 - [ ] Tratar calendário incompleto, horários provisórios e recursos ainda indisponíveis sem inventar dados nem liberar jogos sem informações necessárias ao fechamento seguro.
 - [ ] Atualizar nome, título, metadados, manifesto PWA, mensagens, regulamento, Central e ativos anuais aplicáveis; revisar vídeos e imagens com ano incorporado.
-- [ ] Conferir disponibilidade do endereço sem ano; planejar mudança, links antigos, OAuth, URLs de retorno, instalação e efeitos da mudança de origem sobre notificações e armazenamento.
+- [ ] Preparar as duas renomeações e atualizar links novos, OAuth, URLs de retorno e instalação; validar efeitos da mudança de origem sobre notificações e armazenamento. Sem redirecionamento ou continuidade do endereço de 2026, conforme Fase 12.
 - [ ] Planejar invalidação ou separação dos caches e estados antigos: liga, rascunhos, cadastro, preferências e service worker. Reativar push apenas com nova adesão por aparelho.
 - [ ] Preparar versão e documentação funcional próprias, com mitigação e ordem de aplicação para banco e código.
 
@@ -173,8 +173,8 @@ Portão: ensaio aprovado pelo responsável, restauração comprovada e nenhuma p
 
 ## Fase 7 — Encerrar 2026 e preparar a abertura
 
-- [ ] Confirmar conclusão oficial das partidas e resolver adiamentos, divergências e ocorrências de recuperação.
-- [ ] Conferir resultados, desempates e rankings finais de todas as ligas; emitir relatórios finais.
+- [x] Responsável confirmou em 04/12 que o campeonato e o bolão de 2026 terminaram, o vencedor está definido e todos foram comunicados. A conferência técnica final de integridade/ocorrências integra o roteiro de corte; esta confirmação não substitui essa conferência.
+- [x] Resultados e rankings finais das cinco ligas conferidos em cópia restaurada, relatórios emitidos e confirmados pelo responsável em 03/12. Atualizar/verificar o pacote no backup final do corte.
 - [ ] Confirmar cobertura esportiva e dados disponíveis para 2027, sem exigir tabela completa para abrir cadastros homologados.
 - [ ] Combinar data, duração prevista e comunicação da manutenção; informar novo cadastro, regulamento, endereço e ativação de notificações.
 - [ ] Aprovar checklist de prontidão, custos eventuais e roteiro de corte antes de qualquer operação de limpeza.
@@ -236,7 +236,7 @@ As futuras entregas podem envolver `js/config.js`, `js/app.js`, contexto de liga
 ## Pendências obrigatórias antes do corte
 
 - [ ] Conferir acesso, retenção, integridade e sincronização do backup no destino único aprovado do OneDrive.
-- [x] Confirmar controle do endereço permanente e definir abordagem: dois projetos existentes na mesma conta, conferidos em 04/12; reutilizar o endereço sem ano e preservar o antigo para redirecionamento. Preparação, validação e troca seguem pendentes na Fase 12.
+- [x] Confirmar controle do endereço permanente e definir abordagem: dois projetos na mesma conta; nome desejado ocupado pelo projeto descartável. Liberar esse nome e renomear a produção atual, sem preservar o endereço de 2026. Preparação e operação seguem pendentes na Fase 12.
 - [ ] Definir data e duração da manutenção após o encerramento de 2026.
 - [ ] Concluir inventário, planos técnicos, restauração, ensaio e evidências de prontidão.
 - [ ] Obter autorizações específicas de execução e publicação. A aprovação do regulamento de 2027 não autoriza alterar 2026 ou apagar dados atuais.
@@ -297,54 +297,63 @@ Alterados somente este plano, `ROADMAP.md`, `VERSION.md` e a nota v6.63.0, para 
 
 Disponibilidade atual e cota da API não foram reconsultadas; não há compromisso de data do fornecedor nem confirmação de clubes de 2027 nesta etapa. Identidade visual, endereço, OAuth/PWA, caches do navegador, nova adesão push, corte e recuperação completos continuam com escopos próprios. Nenhum commit, push ou PR autorizado por esta aprovação documental. O próximo portão é revisar e aprovar o recorte da primeira implementação funcional, com os arquivos e critérios finais.
 
-## Fase 12 — Transição para o endereço permanente
+## Fase 12 — Transição simplificada para o endereço permanente
 
-Desenho aprovado em 04/12/2026: preparar agora, trocar publicamente durante a manutenção de 2027. Registro na branch `docs/endereco-permanente-2027`, a partir da main `54067d7d6476de8a4f182be587dc5a0bf75dd5c7` (PR #301 integrado; app v6.65.0 publicado e arquivos conferidos no encerramento). Risco **baixo nesta entrega**, restrita a este plano, `ROADMAP.md` e `docs/ai/DECISION_LOG.md`. A transição funcional/operacional futura será de risco **alto**, por hospedagem, autenticação, sessões e notificações.
+Decisão final de 04/12/2026, posterior ao roteiro documental do [PR #302](https://github.com/paulorigazzo/bolao-brasileirao-2026/pull/302): preservar a infraestrutura do projeto atual e renomeá-lo para `bolaorigazzo`. O projeto descontinuado que ocupa esse nome é descartável e nunca foi acessado por participantes, conforme confirmação do responsável. Não preservar o endereço de 2026 e não implementar redirecionamento. Esta seção substitui o roteiro anterior; a DEC-2026-076 permanece apenas como histórico, superada pela DEC-2026-077.
 
-### Alvos e evidências observadas
+Registro na branch `docs/transicao-simplificada-2027`, a partir da main `8abf81f5504a1ded6a6f8850f55cae7b01c96f50`. Risco **baixo nesta entrega**, restrita ao plano, roadmap e registro de decisões. Preparação funcional e corte futuros continuam de risco **alto**. A produção permanece v6.65.0, sem mudança de número de versão ou de ambiente nesta etapa.
 
-| Papel | Projeto Netlify e endereço | Evidência de 04/12 e preservação |
+### Alvos e escopo da decisão
+
+| Papel | Projeto Netlify | Tratamento previsto |
 | --- | --- | --- |
-| Destino permanente | `bolaorigazzo`, ID `5f6ccbaa-5418-46c3-9d86-909d89068cd4`; `https://bolaorigazzo.netlify.app/` | Conector retornou projeto na conta e deploy pronto. Página pública respondeu HTTP 200, título Bolão Brasileirão 2026 e versão v6.1.2. Ainda não arquivado nem substituído. |
-| Produção atual e futura entrada antiga | `bolaorigazzo2026`, ID `097353e0-40fe-432e-97ff-79d904c9337d`; `https://bolaorigazzo2026.netlify.app/` | Projeto de produção atual; preservar nome, identificação, configuração recuperável e links. Na troca, deverá servir redirecionamento, sem serviços ativos do bolão. |
-| Banco canônico | Supabase `hfrygykchiqhxcgabedm` | Mantido. Nenhum banco novo ou cópia de dados de outro projeto integra esta decisão. Temporada operacional continua 2026 até o corte específico. |
+| Aplicativo principal | `bolaorigazzo2026`, ID `097353e0-40fe-432e-97ff-79d904c9337d` | Renomear para `bolaorigazzo`, mantendo o mesmo projeto, vínculo Git e infraestrutura. Novo endereço oficial: `https://bolaorigazzo.netlify.app/`. Conferir configurações e integrações após a troca; não reconstruí-las em outro projeto. |
+| Tentativa descontinuada | `bolaorigazzo`, ID `5f6ccbaa-5418-46c3-9d86-909d89068cd4` | Conteúdo descartável; arquivamento da v6.1.2 dispensado pelo responsável. Liberar o nome por renomeação para outro nome válido/disponível, por exemplo `bolaorigazzo-descontinuado`. Excluir o projeto não é necessário para esta abordagem e não será executado como etapa implícita. |
+| Banco canônico | Supabase `hfrygykchiqhxcgabedm` | Manter o projeto. A mudança de nome/endereço não migra nem limpa dados; limpeza e inicialização de 2027 seguem o corte específico das Fases 5–8. |
+| Endereço de 2026 | `https://bolaorigazzo2026.netlify.app/` | Descontinuar quando o projeto principal for renomeado. Não reivindicar novamente o nome, criar site auxiliar ou manter links antigos por requisito desta preparação. |
 
-O nome do destino já está sob controle da conta; não há etapa de liberar/reivindicar nome. A existência de uma publicação antiga não confirma qual banco, repositório, tarefas ou configurações ela usa. Conferir essas relações antes de conectar serviços ou substituir o deploy, sem alcançar o produto Rigazzo congelado ou outros projetos. Se houver conflito de finalidade, interromper e obter decisão específica.
+O inventário somente de leitura constatou que a tentativa antiga foi publicada manualmente, sem vínculo Git identificado, aponta no cliente para o mesmo Supabase e contém configuração de sincronização a cada cinco minutos. Isso não comprova credenciais válidas, execução bem-sucedida ou escrita no banco. Renomear esse projeto não desativa suas funções; a rotina antiga deve ser neutralizada por procedimento específico antes de concluir a transição. Não retomar a leitura geral de variáveis que possa recuperar segredos fora do escopo autorizado.
 
-### Sequência de preparação e troca
+### O que foi simplificado
 
-1. **Inventariar e preservar o destino.** Responsável: executor autorizado, com conferência do proprietário. Ler vínculo Git, branch/build/publicação, Functions/agendamentos, aliases, configurações de login e nomes/escopos das variáveis dos dois sites. Arquivar deploy antigo e metadados recuperáveis em pasta privada fora do Git, com hashes e identificação dos alvos; proteger segredos por procedimento próprio. Conferir a possibilidade de restaurar antes de substituir. Não considerar a captura inicial do banco ou a listagem de projetos como backup desse deploy.
-2. **Definir o controle dos serviços antes de publicar a cópia.** Preparar desativação explícita da sincronização e dos dois processadores de notificações no destino de ensaio. O agendamento esportivo atual não possui uma chave geral de desligamento: não basta copiar o site e desabilitar apenas push. Definir mecanismo suportado e testável para manter todos os produtores suspensos. Identificar também escritas incidentais de classificação/cache e ações manuais; testes iniciais usam serviços simulados. Não copiar segredos operacionais para uma publicação que possa despertar agendamentos sem controle.
-3. **Preparar código e implantação do destino.** Usar versão aprovada do repositório atual e o banco canônico, nunca o código antigo v6.1.2 como base funcional. Definir vínculo Git/build e entrega do destino; evitar que uma atualização futura de main volte a publicar o app completo no site que virou redirecionamento. Preparar configuração privada mínima por canal autorizado, sem expor valores. Validar sem divulgação pública e sem enviar notificações reais. Recurso de proteção que tenha custo ou altere permissões exige sua própria autorização.
-4. **Preparar login, links e instalação.** Conferir Site URL e allowlist do Supabase, origens autorizadas no Google e callback do mesmo projeto Supabase. Adicionar o destino de forma restrita, sem wildcard geral nem troca automática de callback. Validar Google e retorno ao endereço correto; manter os retornos antigos somente pelo período operacional necessário. Atualizar `CONFIG.bolaoUrl`, links da Central, convites/mensagens e verificações de hostname das prévias. Conferir manifesto, instalação e service worker. A lista final de URLs, alterações e credenciais a preservar deverá ser revisada antes da execução.
-5. **Ensaiar redirecionamento e recuperação.** Preparar uma publicação mínima para o site antigo, sem Functions/agendamentos ou segredos operacionais. Começar com redirecionamento temporário; manter os dois projetos por prazo indeterminado. Conferir raiz, `/central/`, caminhos e parâmetros de convite/rodada/notificação, ausência de ciclos, HTTPS e erros de rota. Não tratar tokens, códigos OAuth ou fragmentos de autenticação como parâmetros comuns a transportar entre origens; concluir ou reiniciar login no destino correto e testar retornos antigos separadamente. Ensaiar sem substituir o site público atual.
-6. **Executar na manutenção especificamente autorizada.** Confirmar alvos, artefatos, versão, ordem conjunta com o corte de dados e plano de retorno. Suspender produtores e aguardar tarefas/reservas em andamento; concluir backup final e o restante do portão de corte. Publicar o app compatível no destino com serviços ainda suspensos, configurar o endereço oficial e conferir acesso. Só então converter o site de 2026 em redirecionamento e validar links antigos. Reativar tarefas exclusivamente no destino depois das conferências; nunca sobrepor os dois processadores. Um GET redirecionado não comprova suspensão de tarefas agendadas.
-7. **Liberar e acompanhar.** Responsável aprova a liberação após evidências. Comunicar URL permanente, novo cadastro previsto no plano, novo login, instruções de instalação e nova adesão push por aparelho. Monitorar login, links, agendamentos, erros e ausência de disparos duplicados. Confirmar que atualização posterior do repositório não restaura serviços no site antigo. Nenhuma mensagem será enviada aos participantes sem autorização explícita.
+- Não migrar o aplicativo/configuração de produção para o projeto descontinuado, nem copiar segredos entre projetos como estratégia da mudança.
+- Não arquivar/restaurar o código antigo v6.1.2, testar instalações de participantes nesse endereço ou manter esse projeto como ponte.
+- Não preparar redirecionamento, preservar convites de 2026 ou testar continuidade dos links antigos como critérios de abertura.
+- Incluir o link novo desde o primeiro convite e cadastro de 2027. Novo cadastro, aprovação manual, escolha opcional de time e nova adesão push por aparelho permanecem no plano.
+- Acesso dos participantes à campanha de 2026 deixa de ser condição para avançar. Durante a manutenção ele poderá ser interrompido; não houve bloqueio ou alteração de acesso nesta entrega documental.
 
-### Efeitos da mudança de origem
+### Sequência de preparação e manutenção
 
-Sessões, local/session storage, permissões, service workers e inscrições push dependem da origem. Não prometer transferência automática ou migração silenciosa de tokens/rascunhos. O serviço no novo endereço não controla diretamente o armazenamento do endereço antigo. Validar o comportamento de atalhos/instalações existentes no Android e iPhone, orientar instalação pelo endereço novo e remoção do atalho antigo quando necessária. Exigir nova adesão push, preservando a exigência geral do plano de não retomar trabalhos de 2026. Os dados canônicos permanecem no mesmo banco, sujeitos ao novo cadastro e tratamento do corte já aprovados.
+1. **Concluir roteiro e ensaio.** Detalhar alvos, ações, conferências, interrupção e recuperação das Fases 5–6. Ensaiar em ambiente isolado os procedimentos de dados, contas, sessões, notificações e inicialização já previstos. Confirmar identidade do único administrador e os critérios gerais de prontidão. Não aguardar tabela completa da API para preparar cadastro e corte homologados; não inventar jogos ou horários.
+2. **Preparar código e login antes de renomear.** Ajustar endereço oficial, Central, convites, mensagens e verificações de hostname das prévias. Preparar manifesto, instalação, service worker e tratamento dos estados antigos aplicáveis. Conferir Site URL/allowlist do Supabase, origens no Google e callback do mesmo Supabase; especificar mudanças mínimas e testes, sem presumir necessidade de trocar o callback. Código/publicação e configurações remotas terão plano próprio. Não publicar convites para o novo endereço enquanto ele ainda servir a tentativa antiga.
+3. **Definir janela e início da manutenção.** Como o responsável confirmou encerramento e comunicação de 2026, a manutenção pode ser antecipada após ensaio e aprovação do roteiro. Confirmar autorização operacional com ambiente, alvos e versões. Suspender todos os produtores atuais e neutralizar a rotina da tentativa descontinuada; aguardar tarefas/reservas em andamento e impedir escritas por sessões/abas antigas.
+4. **Gerar e conferir backup final.** Com escritas suspensas, preservar dados de 2026, relatórios e código/configuração atuais necessários à recuperação. Conferir integridade e procedimento restaurável antes da limpeza. O destino único aprovado continua sendo `Backup_2026` no OneDrive. A dispensa de arquivar a tentativa antiga não dispensa a preservação da produção e do banco.
+5. **Executar as duas renomeações.** Confirmar IDs para não trocar o alvo. Renomear o projeto descartável para o nome alternativo disponível, liberando `bolaorigazzo`; em seguida renomear a produção atual para `bolaorigazzo`. Conferir o resultado real de cada operação, o mesmo ID da produção, HTTPS e URLs. As operações não são atômicas; não garantir recuperação imediata de nomes liberados. Se o nome desejado ficar indisponível, interromper sem iniciar limpeza por esse motivo e avaliar a recuperação. Não há exigência de recuperar `bolaorigazzo2026` ou manter seu acesso.
+6. **Concluir o corte de dados e publicar a versão compatível.** Seguir ordem ensaiada para contas, sessões, autorizações, membros, caches e três controles push do inventário. Inicializar somente 2027, Standard, administrador e limite 30. Conferir ausência de resíduos de 2026 e manter regras/estrutura protegidas. Essas operações não são autorizadas apenas pela decisão sobre nomes. Manter serviços suspensos até confirmar código, contexto e configuração coerentes.
+7. **Validar e liberar cadastros.** Conferir novo endereço, login Google, cadastro pendente/aprovado, perfil, administração, Standard, limite, calendário vazio/incompleto, classificação e notificações com nova adesão. Reativar produtores somente no projeto principal. Cadastros podem abrir sem calendário completo após homologação; importar somente dados oficiais disponíveis por entrega autorizada. Aprovar liberação e enviar convites exclusivamente com o link novo; envio de mensagens exige autorização explícita.
 
-### Critérios de prontidão da transição
+### Impactos mantidos e limites
 
-| Critério | Evidência antes da troca/liberação |
+A renomeação preserva a identidade do projeto de produção; conferir GitHub, configurações, Functions e publicação após a mudança, sem afirmar que isso dispensa testes. Ela não altera por si só a temporada no banco. Pode ser separada do corte de dados se o roteiro indicar vantagem; a sequência final deve ser ensaiada antes de executar.
+
+Mudar o endereço muda a origem no navegador. Participantes atuais poderão precisar entrar novamente, instalar pelo endereço novo e ativar notificações nele. Não transportar automaticamente tokens, permissões, rascunhos ou inscrições da origem antiga. O responsável informou que nenhum participante acessou a tentativa sem ano; somente os próprios dispositivos usados em testes podem ter estado legado nesse endereço. Não é necessário ensaiar migração de participantes da v6.1.2. Novo cadastro e tratamento de sessões antigas continuam necessários mesmo que a mudança de endereço fosse cancelada.
+
+Não há prazo para manter links com 2026: eles podem deixar de funcionar na renomeação. O novo endereço estará pronto antes dos convites. A comunicação de encerramento de 2026 está concluída segundo o responsável; ainda devem ser combinadas a janela e as instruções de acesso/instalação de 2027, sem exigir anúncio de continuidade dos links antigos.
+
+### Critérios de prontidão atualizados
+
+| Critério | Evidência exigida |
 | --- | --- |
-| U01 — Alvos e preservação | IDs, finalidade, deploy antigo e configuração recuperável identificados; arquivo privado íntegro e recuperação conferida antes de substituir. |
-| U02 — Um único executor | Destino preparado com produtores suspensos; site antigo sem Functions/agendamentos na publicação de redirecionamento; ensaio e observação comprovam ausência de processamento duplicado. |
-| U03 — Login e autorização | Login/saída/retorno Google no endereço novo; administrador, aprovado, pendente e sem sessão; URLs antigas e falhas tratadas sem ampliar acesso ou transportar credenciais entre origens. |
-| U04 — Links antigos | Raiz, Central, convites e destinos de rodada/notificação chegam ao destino correto, sem ciclos e sem executar mutações por redirecionamento. Retornos OAuth são testados à parte. |
-| U05 — Celular e notificações | Android/iPhone, instalação antiga/nova, desktop, retorno pelo ícone e nova adesão por aparelho; nenhum trabalho ou consentimento antigo tratado como adesão nova. Transportes reais somente no ensaio autorizado. |
-| U06 — Recuperação | Falha antes e durante a troca: serviços continuam suspensos ou retomam somente em um site; artefato compatível, endereço e Auth recuperáveis, sem reverter dados de 2027 silenciosamente. |
-| U07 — Publicação controlada | Código e documentação revisados, `npm run check`, Netlify Dev/prévia e checks de entrega; autorizações específicas de publicação, configuração, janela, merge e encerramento. Nenhum custo adicional sem aprovação. |
+| U01 — Identidade e nome | Dois IDs confirmados; projeto atual permanece o principal após renomeação; nome alternativo válido e resultado de cada mudança conferidos. Arquivo da v6.1.2 dispensado. |
+| U02 — Controle dos produtores | Escritas da produção suspensas para o corte; rotina antiga neutralizada; nenhum processamento duplicado ou trabalho de 2026 retomado. Somente o projeto principal é reativado. |
+| U03 — Login e acesso | Google retorna ao endereço novo; administrador, aprovado, pendente e sem sessão testados, sem ampliar privilégios ou transportar credenciais entre origens. |
+| U04 — Links novos | App, Central, convites e destinos de rodada/notificação apontam corretamente para o endereço novo. Links de 2026 e redirecionamento não são critérios de aceite. |
+| U05 — Celular e cadastro | Android/iPhone e desktop, instalação pelo novo endereço, cadastro sem jogos, aprovação/Standard, limite 30 e nova adesão push por aparelho. Nenhum convite enviado antes da validação. |
+| U06 — Recuperação e dados | Ensaio aprovado, backup final verificado e recuperação compatível. Falha em obter o nome ou em login interrompe a liberação; não presumir que renomear de volta será possível. Dados novos nunca sobrescritos por restauração automática de 2026. |
+| U07 — Publicação e liberação | Escopo funcional revisado, check/testes/Netlify Dev e configurações conferidos; autorização específica para a janela, operações remotas, limpeza, publicação e liberação. Sem custo adicional não aprovado. |
 
-### Interrupção e recuperação
+### Interrupção e próximos portões
 
-Interromper antes da troca se faltar preservação do destino, login correto, controle dos produtores, evidência de redirecionamento, recuperação ou aprovação de custo. A v6.1.2 preservada serve como arquivo histórico e não é versão homologada para operar 2027.
+Falta de controle das escritas, backup final verificável, ensaio, identidade administrativa, nome pretendido, login ou versão compatível impede prosseguir para limpeza/liberação. Encerramento do campeonato remove a necessidade de preservar acesso à campanha antiga; não remove os critérios de integridade e recuperação. Após novos cadastros/palpites, qualquer recuperação deve preservá-los e ter procedimento próprio. Não usar a tentativa antiga como rollback do app atual.
 
-Antes de liberar a nova temporada, uma falha pode exigir remover o redirecionamento e republicar no endereço antigo um artefato atual e compatível, restaurando as configurações de URL/Auth correspondentes. Manter produtores desligados até provar qual site os executará. Não presumir que restaurar apenas um deploy desfaça toda a mudança de origem. Depois de novos cadastros/palpites, qualquer retorno deve preservar esses dados e ter procedimento específico; não restaurar automaticamente o banco de 2026.
-
-### Escopo documental e próximos portões
-
-Esta aprovação registra a decisão e o roteiro; nenhuma preservação nova de deploy, mudança de hospedagem, cópia de segredo, alteração de Auth, publicação, redirecionamento ou suspensão de serviços foi executada. Sem alteração do número de versão, código, banco, manifesto ou Central. Arquivos pessoais em `.codex-attachments/` preservados e excluídos da entrega. Validação desta etapa: diff, consistência, links e verificações documentais aplicáveis; sem teste visual por ausência de mudança de interface.
-
-A primeira implementação deverá propor escopo e branch próprios após o inventário detalhado, incluindo, conforme necessário, `js/config.js`, `js/app.js`, verificações de prévia, manifesto/service worker, Central, configuração de hospedagem/redirecionamento, controle dos serviços, testes e documentação funcional. Esta relação não autoriza editar esses arquivos. Operações remotas, preservação privada e janela de manutenção exigem plano concreto e aprovação específica; commit/push/PR desta documentação também aguardam autorização.
+Esta entrega altera somente este plano, `ROADMAP.md` e `docs/ai/DECISION_LOG.md`. Sem mudança de código, versão, banco, Auth, configuração de hospedagem, nome de projeto ou acesso em produção. Anexos pessoais preservados fora da entrega. Validação documental: diff, consistência, links e verificações aplicáveis; sem teste visual por ausência de mudança de interface. A próxima entrega deve preparar o roteiro executável e seus pré-requisitos/ensaios com escopo e branch próprios, reutilizando as rotinas de inicialização já testadas. Commit, push, PR, merge, encerramento e execução operacional não estão incluídos nesta aprovação documental.
