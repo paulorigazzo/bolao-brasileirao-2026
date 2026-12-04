@@ -31,6 +31,8 @@ Versão de produção de referência no roadmap: v6.65.0; preparação dos links
 
 Recorte aprovado posteriormente em 04/12: preparar os links e as prévias antes das duas renomeações, antecipando o endereço definitivo para divulgar o Histórico. Esta entrega de código não executa suspensão, renomeação, configuração de login, backup ou limpeza; a conferência do endereço não equivale à homologação do corte. Não desenvolver o mecanismo reutilizável de manutenção anteriormente proposto sem novo escopo aprovado.
 
+Registro posterior à aprovação operacional em 04/12: alvos da tabela já renomeados, descartável desativado e retornos de login ajustados; login Google validado na origem nova. [Evidências da operação de endereço](../releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas). As etapas de renomeação não devem ser repetidas no corte; reconfirmar IDs e estado antes de qualquer nova operação. Produtores do principal, contas, dados e contexto de 2026 ainda não foram suspensos ou limpos; backup final e ensaio de corte permanecem pendentes.
+
 ## Fase 2 — Pré-requisitos e procedimentos ainda necessários
 
 Cada pendência recebe um identificador. Para encerrá-la, registrar versão/arquivo do procedimento, revisão, teste isolado e resultado; uma descrição de intenção não comprova execução.

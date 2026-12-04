@@ -1,6 +1,7 @@
-# v6.65.1 — Preparação do endereço permanente (em revisão)
+# v6.65.1 — Preparação do endereço permanente
 
 - Atualiza links compartilhados e instruções da Central para `bolaorigazzo.netlify.app`; aceita prévias do nome novo sem habilitar demonstrações na produção. Não renomeia projetos, altera login remoto ou ativa 2027. Publicação condicionada à liberação e conferência do endereço. [Escopo e validação](docs/releases/v6.65.1-endereco-permanente.md).
+- Operação autorizada no PR #305: descartável desativado e renomeado, produção atual renomeada com ID preservado, retornos Supabase ajustados e login Google conferido. Sem exclusão de dados ou contas.
 
 # v6.65.0 — Abertura sem calendário completo
 

@@ -1,5 +1,5 @@
 6.65.1
 
-Candidata em revisão: preparação dos links para o endereço permanente. Produção permanece v6.65.0, publicada pelo PR #301; temporada operacional ainda 2026. Nenhuma renomeação, alteração remota de login ou corte executado nesta entrega.
+Preparação dos links para o endereço permanente. Projeto principal renomeado para bolaorigazzo e retornos de login ajustados; temporada operacional ainda 2026, sem corte de dados. Produção de entrada v6.65.0 (PR #301); confirmação da publicação coordenada desta versão no PR #305.
 
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

@@ -4,8 +4,8 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.65.1`, candidata em revisão; produção v6.65.0, publicada pelo PR #301 em 04/12/2026.
-- 🟡 Links do endereço permanente preparados na candidata v6.65.1: app, Central e prévias ajustados; duas renomeações, configurações remotas e validação no endereço definitivo pendentes. [Escopo e critérios](docs/releases/v6.65.1-endereco-permanente.md).
+- Versão funcional: `v6.65.1`, entrega de endereço permanente no PR #305; produção de entrada v6.65.0 (PR #301). Conferência de publicação no encerramento da PR; temporada operacional ainda 2026.
+- 🟡 Endereço permanente configurado em 04/12: descartável desativado/renomeado e produção atual renomeada para `bolaorigazzo`, com ID preservado; retornos Supabase e login Google conferidos. Links preparados na candidata v6.65.1, publicação coordenada pelo PR #305. Sem corte de dados ou ativação de 2027. [Escopo, critérios e evidências](docs/releases/v6.65.1-endereco-permanente.md).
 - ✅ Temporada e cadastro de 2027: preparação publicada, migração aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
 - ✅ Abertura sem calendário/classificação completos publicada na v6.65.0, PR #301. Cobertura e carga oficial de 2027 continuam pendentes. [Escopo e evidências](docs/releases/v6.65.0-abertura-sem-calendario.md).
