@@ -39,7 +39,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.64.0";
+const APP_VERSION = "6.65.0";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -48,7 +48,7 @@ const sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonK
 const TEMPORARY_RANKING_SYNTHETIC_PREVIEW=isTemporaryRankingSyntheticPreview(window.location);
 const TEMPORARY_RANKING_PREVIEW_FIXTURE=TEMPORARY_RANKING_SYNTHETIC_PREVIEW?buildTemporaryRankingSyntheticFixture():null;
 const GAME_GOAL_EVENTS_PREVIEW=isGameGoalEventsPreview(window.location);
-const state = { seasonContext:null, user:null, participant:null, participants:[], games:[], gameEventProjections:[], gameDetailProjections:[], ownPicks:[], publicPicks:[], pickCounts:[], ranking:[], leagueRanking:[], leagueRankingMovement:[], leagues:[], activeLeague:null, leagueContextStatus:"idle", leagueManagedMembers:[], leagueMemberAudit:[], leagueLifecycleAudit:[], leagueManager:false, administeredLeagues:[], adminTargetLeague:null, leagueDirectory:[], leagueAssignments:[], participantSituations:[], participantApprovalTarget:null, participantApprovalMode:"approve", standings:null, gameFilter:"all", selectedFavoriteTeam:null, selectedRegistrationTeam:null, registrationTeams:[], rankingMovement:{}, adminSnapshot:null, adminPickProgress:[], authorizedParticipants:[], adminCommunicationStatus:null, participantLimit:10, membership:null, openGameId:null, gameAutoOpenContext:null, lastSyncReport:null, pickDrafts:{}, pushRegistration:null, pushSubscription:null, pushActiveDeviceCount:0, pushSubscriptionStatusKnown:false };
+const state = { seasonContext:null, user:null, participant:null, participants:[], games:[], gameEventProjections:[], gameDetailProjections:[], ownPicks:[], publicPicks:[], pickCounts:[], ranking:[], leagueRanking:[], leagueRankingMovement:[], leagues:[], activeLeague:null, leagueContextStatus:"idle", leagueManagedMembers:[], leagueMemberAudit:[], leagueLifecycleAudit:[], leagueManager:false, administeredLeagues:[], adminTargetLeague:null, leagueDirectory:[], leagueAssignments:[], participantSituations:[], participantApprovalTarget:null, participantApprovalMode:"approve", standings:null, gameFilter:"all", selectedFavoriteTeam:null, selectedRegistrationTeam:null, registrationTeams:[], registrationTeamsPending:false, rankingMovement:{}, adminSnapshot:null, adminPickProgress:[], authorizedParticipants:[], adminCommunicationStatus:null, participantLimit:10, membership:null, openGameId:null, gameAutoOpenContext:null, lastSyncReport:null, pickDrafts:{}, pushRegistration:null, pushSubscription:null, pushActiveDeviceCount:0, pushSubscriptionStatusKnown:false };
 const COMPETITIVE_READ_MODE="league"; // "legacy" é mantido apenas para uma publicação de contingência.
 const leagueRequestGate=createLeagueRequestGate();
 let leagueSelectorReturnFocus=null;
@@ -561,7 +561,9 @@ function renderRegistrationTeamSelector(){
   const grid=$("registrationFavoriteTeamGrid");
   if(!grid) return;
   if(!state.registrationTeams.length){
-    grid.innerHTML='<p class="muted-note">Não foi possível carregar a lista agora. Você pode continuar sem escolher um time.</p>';
+    grid.innerHTML=state.registrationTeamsPending
+      ? '<p class="muted-note">A lista de clubes desta temporada ainda não está disponível. Você pode continuar sem escolher um time.</p>'
+      : '<p class="muted-note">Não foi possível carregar a lista agora. Você pode continuar sem escolher um time.</p>';
     return;
   }
   renderTeamOptions(grid,state.registrationTeams,state.selectedRegistrationTeam,team=>{
@@ -572,10 +574,13 @@ function renderRegistrationTeamSelector(){
 }
 
 async function loadRegistrationTeams(){
+  state.registrationTeamsPending=false;
   try{
     const response=await fetch("/.netlify/functions/classificacao-brasileirao",{headers:{Accept:"application/json"},cache:"default"});
     const result=await response.json();
-    if(!response.ok || !result.ok || !Array.isArray(result.table)) throw new Error(result.error||"Classificação indisponível.");
+    if(!response.ok || !result.ok || !standingsMatchSeason(result)) throw new Error(result.error||"Classificação indisponível.");
+    state.registrationTeamsPending=result.availability==="pending";
+    if(!result.table.length) state.selectedRegistrationTeam=null;
     state.registrationTeams=result.table
       .map(row=>({name:String(row.team||"").trim(),key:normalizeTeamKey(row.team),logo:row.crest||""}))
       .filter(team=>team.name && team.key)
@@ -583,6 +588,7 @@ async function loadRegistrationTeams(){
   }catch(error){
     console.warn("Não foi possível carregar os clubes no cadastro.",error);
     state.registrationTeams=[];
+    state.selectedRegistrationTeam=null;
   }
   renderRegistrationTeamSelector();
 }
@@ -1118,6 +1124,7 @@ function loadStartupMatchDetails(){
 async function loadData({deferMatchDetails=false}={}){
   const context=await loadSeasonContext(sb);
   state.seasonContext=context;
+  if(state.standings && !standingsMatchSeason(state.standings,context.ano)) state.standings=null;
   const {data:games,error:gErr}=await sb.from("jogos").select("*").eq("temporada",context.ano).order("rodada").order("inicio");
   if(gErr) throw gErr;
   const gameIds=(games||[]).map(game=>game.id_jogo);
@@ -4269,7 +4276,30 @@ function standingsTeamExpandedContent(row){
   </div>`;
 }
 
+function standingsMatchSeason(result,year=state.seasonContext?.ano){
+  return Boolean(result?.ok && result.provider==="api-football" && [2026,2027].includes(Number(result.season))
+    && (year==null || Number(result.season)===Number(year)) && Array.isArray(result.table)
+    && (result.availability!=="pending" || result.table.length===0));
+}
+
 function renderStandings(){
+  if(!standingsMatchSeason(state.standings)){
+    state.standings=null;
+    show("standingsTableWrap",false);show("standingsMobileList",false);
+    return;
+  }
+  const pending=state.standings.availability==="pending";
+  $("standingsSeasonLabel").textContent=`SÉRIE A ${state.standings.season}`;
+  show("standingsPending",pending);
+  if(pending){
+    $("standingsSubtitle").textContent=`Temporada ${state.standings.season}`;
+    $("standingsPending").textContent=`Classificação ainda não disponível para ${state.standings.season}. Você pode continuar usando o app e consultar novamente mais tarde.`;
+    show("standingsLoading",false);show("standingsError",false);
+    show("standingsTableWrap",false);show("standingsMobileList",false);
+    $("standingsBody").innerHTML="";$("standingsMobileList").innerHTML="";
+    renderHomeFavoriteTeam();
+    return;
+  }
   const table = state.standings?.table || [];
   const totalTeams = table.length;
   const mobileCards=[];
@@ -4320,6 +4350,8 @@ async function refreshStandingsIfVisible(){
 
 async function loadStandings(force=false){
   if(standingsLoadInFlight) return;
+  if(state.standings && !standingsMatchSeason(state.standings)) state.standings=null;
+  if(state.seasonContext?.ano) $("standingsSeasonLabel").textContent=`SÉRIE A ${state.seasonContext.ano}`;
   if(state.standings && !force && standingsLastAttemptAt!==null && Date.now()-standingsLastAttemptAt<STANDINGS_REFRESH_INTERVAL){
     renderStandings();
     return;
@@ -4330,9 +4362,14 @@ async function loadStandings(force=false){
   const hasPrevious=Boolean(state.standings);
   const button = $("refreshStandingsBtn");
   if(button){ button.disabled = true; button.textContent = "Buscando…"; }
-  show("standingsLoading", !hasPrevious);
+  show("standingsLoading", !hasPrevious || state.standings?.availability==="pending");
+  show("standingsPending",false);
   show("standingsError", false);
-  if(!hasPrevious){ show("standingsTableWrap", false); show("standingsMobileList", false); }
+  if(!hasPrevious){
+    show("standingsTableWrap", false); show("standingsMobileList", false);
+    $("standingsBody").innerHTML="";$("standingsMobileList").innerHTML="";
+    $("standingsSubtitle").textContent=state.seasonContext?.ano?`Temporada ${state.seasonContext.ano}`:"Classificação oficial";
+  }
 
   try{
     const response = await fetch("/.netlify/functions/classificacao-brasileirao", {
@@ -4340,12 +4377,14 @@ async function loadStandings(force=false){
       cache: force ? "reload" : "default"
     });
     const result = await response.json();
-    if(!response.ok || !result.ok) throw new Error(result.error || "Não foi possível carregar a classificação.");
+    if(!response.ok || !standingsMatchSeason(result)) throw new Error("Não foi possível carregar a classificação desta temporada. Tente novamente.");
     state.standings = result;
     renderStandings();
     if(!$("homeV2Tab")?.classList.contains("hidden")) renderHomeV2();
   }catch(err){
-    $("standingsError").textContent = `${err.message || "Não foi possível carregar a classificação."}${hasPrevious?" A última tabela carregada foi mantida.":""}`;
+    const keptPrevious=standingsMatchSeason(state.standings) && state.standings.availability!=="pending";
+    if(!keptPrevious){state.standings=null;show("standingsTableWrap",false);show("standingsMobileList",false);}
+    $("standingsError").textContent = `${err.message || "Não foi possível carregar a classificação."}${keptPrevious?" A última tabela carregada foi mantida.":""}`;
     show("standingsLoading", false);
     show("standingsError", true);
   }finally{

@@ -4,9 +4,10 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.64.0` (candidata em revisão; produção v6.63.0, PR #298).
+- Versão funcional: `v6.65.0` (candidata em revisão; produção v6.64.0, PR #300).
 - ✅ Temporada e cadastro de 2027: preparação publicada, migração aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
-- 🟡 Integração esportiva anual: isolamento de temporada em implementação aprovada na v6.64.0. Tratamento completo da classificação indisponível e cobertura/carga oficial permanecem entregas próprias. [Escopo e evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
+- ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
+- 🟡 Abertura sem calendário/classificação completos: implementação aprovada na v6.65.0. Cobertura e carga oficial de 2027 continuam pendentes. [Escopo e evidências](docs/releases/v6.65.0-abertura-sem-calendario.md).
 - ✅ Pontuação por temporada publicada na v6.62.0 (PR #297), preservando 2026 e com migração remota conciliada. [Nota v6.62.0](docs/releases/v6.62.0-pontuacao-por-temporada.md).
 - ✅ Entregue na v6.61.6 (PR #295): progresso ADM com leitura paginada e conferência de completude acima de 1.000 registros. [Nota v6.61.6](docs/releases/v6.61.6-progresso-adm-paginado.md).
 - Logo permanente RIGAZZO, ícones e abertura atualizados. [Nota v6.61.4](docs/releases/v6.61.4-logo-rigazzo.md).

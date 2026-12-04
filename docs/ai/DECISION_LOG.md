@@ -2175,8 +2175,17 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 ## DEC-2026-074 — Contexto anual dos serviços esportivos
 
 - Data: 2026-12-04.
-- Status: implementação aprovada, candidata v6.64.0 em revisão.
+- Status: entregue na v6.64.0, PR #300 integrado e encerrado.
 - Decisão: servidor resolve temporada ativa e Standard por leitura com o cliente interno existente, sem ano do relógio, nova migração ou exceção na autorização pública. Aceitar somente o Brasileirão 2026/2027; outros contextos exigem decisão específica.
 - Consequência: sincronização, classificação, diagnóstico, agendamento e consumidores anuais de notificações usam o mesmo ano validado. Respostas de outro ano/competição são recusadas antes de persistir; cache e logs não atravessam temporadas.
 - Limites: logs antigos sem ano explícito ficam fora da saúde/cadência atuais; o diagnóstico pode ficar sem sincronização conhecida até o primeiro sucesso identificado por ano. O corte continua exigindo suspensão dos produtores, pois validações entre requisições não constituem bloqueio transacional global.
 - Fonte: [escopo, critérios e reversão v6.64.0](../releases/v6.64.0-isolamento-anual-servidor.md).
+
+## DEC-2026-075 — Abertura com dados esportivos pendentes
+
+- Data: 2026-12-04.
+- Status: implementação aprovada, candidata v6.65.0 em revisão.
+- Decisão: distinguir espera legítima de classificação de falha de transporte, cota ou resposta inválida; não apresentar dados de outro ano nem construir catálogo a partir de nomes não homologados. Cadastro continua possível sem time favorito.
+- Consequência: calendário vazio/catálogo parcial de 2027 não consultam classificação nem gravam tabela vazia; interface recebe espera explícita com o ano. Cache só é usado quando fornecedor, ano e identidade canônica são verificáveis.
+- Limites: não confirma cobertura real da API, não inicializa 2027 e não substitui o tratamento de estados persistidos/caches no corte.
+- Fonte: [escopo e critérios v6.65.0](../releases/v6.65.0-abertura-sem-calendario.md).

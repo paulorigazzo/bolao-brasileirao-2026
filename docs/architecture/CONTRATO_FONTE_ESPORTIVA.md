@@ -132,6 +132,8 @@ Na extensão v6.64.0, o adaptador reconhece esse formato para liga 71 em 2026 e 
 
 Cache oficial e logs operacionais devem pertencer ao mesmo fornecedor/ano do contexto. Cache com payload de outro ano não serve como fallback, e o diagnóstico não busca o registro mais recente de outro namespace. A migração operacional de temporada continua exigindo suspensão dos produtores: verificações de contexto antes da escrita não substituem uma transação de corte entre múltiplas requisições.
 
+Na extensão compatível v6.65.0 (em revisão), o serviço pode responder `ok: true`, `availability: pending`, `season` e `table: []` para calendário/catálogo de 2027 ainda incompleto ou resposta legitimamente vazia da classificação. Esse estado não deve ser persistido como tabela oficial nem confundido com falha da fonte. Disponível e cache válido mantêm os dados canônicos e recebem `availability: available`; consumidores antigos com payload válido sem esse campo continuam compatíveis.
+
 ### Times
 
 Cada lado usa a mesma estrutura:

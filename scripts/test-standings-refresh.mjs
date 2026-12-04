@@ -11,16 +11,16 @@ const element=id=>{
   return elements.get(id);
 };
 let hiddenTab=false;
-const state={user:{id:"test"},standings:null};
+const state={user:{id:"test"},seasonContext:{ano:2026},standings:null};
 const document={hidden:false};
 const context={state,document,$:element,Date:{now:()=>now},show:(id,value)=>{element(id).hidden=!value;},renderStandings:()=>{element("standingsTableWrap").hidden=false;},renderHomeV2:()=>{},fetch:async(_url,options)=>{
   calls++;mode=options.cache;
   if(release) await release.promise;
   if(fail) throw new Error("Sem conexão");
-  return {ok:true,json:async()=>({ok:true,table:[{points:calls}]})};
+  return {ok:true,json:async()=>({ok:true,provider:"api-football",season:"2026",table:[{points:calls}]})};
 }};
 vm.createContext(context);
-vm.runInContext(source,context);
+vm.runInContext(app.match(/function standingsMatchSeason\([^]*?\n\}/)[0]+"\n"+source,context);
 const load=force=>vm.runInContext(`loadStandings(${Boolean(force)})`,context);
 const tick=()=>vm.runInContext("refreshStandingsIfVisible()",context);
 await load();assert.equal(calls,1);

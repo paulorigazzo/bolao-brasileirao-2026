@@ -12,13 +12,13 @@
   <meta property="og:description" content="Palpites, ranking e emoção rodada a rodada.">
   <meta property="og:image" content="./assets/brand/jarvis-social.png?v=rigazzo-1">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./css/design-system.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/styles.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/home-v2.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/components.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/identity-premium.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/fan-theme.css?v=6.64.0">
-  <link rel="stylesheet" href="./css/admin-center.css?v=6.64.0">
+  <link rel="stylesheet" href="./css/design-system.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/styles.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/home-v2.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/components.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/identity-premium.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/fan-theme.css?v=6.65.0">
+  <link rel="stylesheet" href="./css/admin-center.css?v=6.65.0">
   <script type="module" src="./js/startup-intro.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 </head>
@@ -34,7 +34,7 @@
       <span class="brand-mark"><img src="./assets/brand/jarvis-approved.png?v=rigazzo-1" alt=""></span>
       <div>
         <h1>Bolão Brasileirão 2026</h1>
-      <p class="brand-version"><span id="appVersion" class="version-pill">v6.64.0</span></p>
+      <p class="brand-version"><span id="appVersion" class="version-pill">v6.65.0</span></p>
         <p id="headerLeagueName" class="brand-league hidden" aria-live="polite"></p>
       </div>
     </div>
@@ -237,7 +237,7 @@
         <div class="card championship-card">
           <div class="section-title championship-title">
             <div>
-              <span class="eyebrow">SÉRIE A 2026</span>
+              <span id="standingsSeasonLabel" class="eyebrow">SÉRIE A 2026</span>
               <h2>Classificação do Brasileirão</h2>
               <p id="standingsSubtitle" class="muted-note">Carregando classificação oficial…</p>
             </div>
@@ -257,6 +257,7 @@
             </div>
           </div>
           <div id="standingsError" class="message error hidden"></div>
+          <div id="standingsPending" class="standings-state muted-note hidden" role="status" aria-live="polite"></div>
           <div id="standingsMobileList" class="standings-mobile-list hidden" aria-live="polite"></div>
           <div id="standingsTableWrap" class="table-wrap hidden">
             <table class="championship-table">
@@ -929,6 +930,6 @@
       if(heroButton) heroButton.textContent="Entrar com Google e enviar cadastro";
     }
   </script>
-<script type="module" src="./js/app.js?v=6.64.0"></script>
+<script type="module" src="./js/app.js?v=6.65.0"></script>
 </body>
 </html>
