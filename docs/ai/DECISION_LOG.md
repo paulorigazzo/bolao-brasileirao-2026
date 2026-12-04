@@ -2184,8 +2184,18 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 ## DEC-2026-075 — Abertura com dados esportivos pendentes
 
 - Data: 2026-12-04.
-- Status: implementação aprovada, candidata v6.65.0 em revisão.
+- Status: entregue na v6.65.0, PR #301 integrado e encerrado.
 - Decisão: distinguir espera legítima de classificação de falha de transporte, cota ou resposta inválida; não apresentar dados de outro ano nem construir catálogo a partir de nomes não homologados. Cadastro continua possível sem time favorito.
 - Consequência: calendário vazio/catálogo parcial de 2027 não consultam classificação nem gravam tabela vazia; interface recebe espera explícita com o ano. Cache só é usado quando fornecedor, ano e identidade canônica são verificáveis.
 - Limites: não confirma cobertura real da API, não inicializa 2027 e não substitui o tratamento de estados persistidos/caches no corte.
 - Fonte: [escopo e critérios v6.65.0](../releases/v6.65.0-abertura-sem-calendario.md).
+
+## DEC-2026-076 — Endereço permanente com os dois projetos existentes
+
+- Data: 2026-12-04.
+- Status: desenho aprovado; registro documental em revisão, sem execução operacional.
+- Decisão: reutilizar o projeto Netlify existente `bolaorigazzo` para o aplicativo em `https://bolaorigazzo.netlify.app/`; preservar `bolaorigazzo2026` e seu nome para redirecionar os links antigos. Não excluir nem renomear os projetos.
+- Preservação: conferir e arquivar a publicação antiga v6.1.2 do endereço permanente antes de substituí-la. Manter o projeto Supabase atual; não transportar dados de outro ambiente com base apenas no nome dos sites.
+- Consequência: preparar agora e realizar a troca pública na manutenção de 2027, após ensaio. Somente um projeto poderá executar sincronizações e notificações; o anterior deverá operar apenas como entrada de redirecionamento. Novo login, instalação e adesão push devem ser validados por origem.
+- Limites: esta decisão não autoriza publicação, cópia/exposição de segredos, alteração de Auth, substituição de deploy, suspensão/ativação de serviços, redirecionamento ou limpeza. Cada implementação/execução exige escopo e autorização específicos. A cópia antiga v6.1.2 é arquivo histórico, não rollback homologado de 2027.
+- Fonte: [transição, critérios e recuperação](../process/PREPARACAO_TEMPORADA_2027.md#fase-12--transição-para-o-endereço-permanente).
