@@ -1,6 +1,6 @@
-6.67.0
+6.67.1
 
-Candidata local: notificações individuais pela ADM, com texto livre, prévia e confirmação. Produção de entrada v6.66.0, temporada 2027 inicializada e cadastros abertos. Esta candidata ainda não foi publicada nem enviou notificações reais.
+Candidata local: substitui “Rodada 0” por “Aguardando calendário” na Tela de Jogos sem partidas. Produção de entrada v6.67.0 publicada. Sem alteração de navegação, regras ou dados; candidata ainda não publicada.
 
-- Escopo: [nota da candidata](docs/releases/v6.67.0-notificacao-individual-adm.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.1-aguardando-calendario.md)
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

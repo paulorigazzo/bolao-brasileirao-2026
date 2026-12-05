@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { buildGamesProgressModel } from "../js/games-progress.js";
 
@@ -30,6 +31,22 @@ assert.match(render,/class="games-progress-heading"/);
 assert.match(render,/class="games-progress-track"[^>]*role="progressbar"/);
 assert.match(render,/progress\.notes\.length/);
 assert.doesNotMatch(render,/class="games-progress-stat(?:\s|")/);
+// Execute the actual renderer: a round filtered empty is not an empty calendar.
+const elements=new Map();
+const element=id=>{if(!elements.has(id))elements.set(id,{value:"",textContent:"",innerHTML:"",style:{}});return elements.get(id);};
+const state={games:[]};
+const context=vm.createContext({state,$:element,ownPick:()=>null,isPostponed:()=>false,locked:()=>false,isFinished:()=>false,
+  roundLifecycleSummary:()=>({}),buildGamesProgressModel});
+vm.runInContext(render,context);
+context.renderRoundProgress([]);
+assert.equal(element("gamesRoundTitle").textContent,"Aguardando calendário");
+state.games=[{id_jogo:1,rodada:3}];element("roundSelect").value="3";
+context.renderRoundProgress(state.games);
+assert.equal(element("gamesRoundTitle").textContent,"Rodada 3");
+element("roundSelect").value="4";context.renderRoundProgress([]);
+assert.equal(element("gamesRoundTitle").textContent,"Rodada 4");
+state.games=[];element("roundSelect").value="";context.renderRoundProgress([]);
+assert.equal(element("gamesRoundTitle").textContent,"Aguardando calendário");
 assert.match(styles,/\.games-progress-track\{[^}]*height:9px/);
 assert.match(styles,/@media\(prefers-reduced-motion:reduce\)\{\.games-progress-track i\{transition:none\}\}/);
 

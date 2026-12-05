@@ -4,7 +4,7 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.67.0`, candidata local de notificações individuais pela ADM. Produção de entrada v6.66.0; 2027 inicializado e cadastro/login homologados, sem envio real desta candidata. [Escopo e validação](docs/releases/v6.67.0-notificacao-individual-adm.md).
+- Versão funcional: `v6.67.1` — candidata local: título “Aguardando calendário” na Tela de Jogos sem partidas. Produção de entrada v6.67.0 publicada, com envio individual de notificações homologado. [Escopo e validação](docs/releases/v6.67.1-aguardando-calendario.md).
 - ✅ Endereço permanente configurado em 04/12: descartável desativado/renomeado e produção atual renomeada para `bolaorigazzo`, com ID preservado; retornos Supabase e login Google conferidos antes da suspensão. Links publicados na v6.65.1 pelo PR #305. Sem corte de dados ou ativação de 2027. [Escopo, critérios e evidências](docs/releases/v6.65.1-endereco-permanente.md).
 - ✅ Temporada e cadastro de 2027: preparação publicada, migração aplicada e conciliada, sem inicializar 2027. [Escopo e evidências](docs/releases/v6.63.0-temporada-cadastro-2027.md).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
