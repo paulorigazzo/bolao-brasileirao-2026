@@ -1,4 +1,4 @@
-export const APP_VERSION = "6.66.0";
+export const APP_VERSION = "6.67.0";
 export const COMPETITION_CODE = "BSA";
 export const API_FOOTBALL_LEAGUE_ID = 71;
 export const MAX_API_CALLS_PER_SYNC = 8;

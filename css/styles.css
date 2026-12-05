@@ -4770,3 +4770,9 @@ button.whatsapp:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
   #statsTab .stats-personal-numbers>.stats-number-card>strong{font-size:1.6rem}
   #statsTab .stats-personal-numbers>.stats-number-card>small{font-size:.63rem;line-height:1.4}
 }
+
+/* Notificação individual: componentes e cores da gestão de participantes. */
+#individualPushMessage{box-sizing:border-box;width:100%;resize:vertical;min-height:130px;padding:13px;border:1px solid var(--divider);background:rgba(0,0,0,.22);color:var(--text);font:inherit;line-height:1.5}
+#individualPushModal .individual-push-preview{white-space:pre-wrap;overflow-wrap:anywhere}
+#individualPushModal .admin-form-actions{grid-template-columns:1fr 1.4fr}
+#individualPushModal .admin-form-actions button{white-space:normal;min-height:44px}

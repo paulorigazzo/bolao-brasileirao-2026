@@ -1,3 +1,9 @@
+# v6.67.0 — Notificação individual pela ADM
+
+- Candidata local: envio com texto livre em Dados e gestão do participante, com prévia e confirmação. Servidor confere administrador, destinatário aprovado e aparelhos ativos antes de enviar.
+- Usa as chaves VAPID existentes na hospedagem, sem extração, jogos fictícios, migração ou mudança dos envios automáticos. Resultados distinguem aceitação pelo serviço, inscrições expiradas e falhas; recebimento exige confirmação no aparelho.
+- Sem publicação ou envio real nesta entrega. [Escopo, critérios e validações](docs/releases/v6.67.0-notificacao-individual-adm.md).
+
 # v6.66.0 — Identificação e estados locais de 2027
 
 - Candidata local: identificação pública, manifesto, mensagens e Central preparados para 2027. Textos autenticados seguem a temporada confirmada pelo banco.
