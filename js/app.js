@@ -3,6 +3,7 @@ import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue,
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
 import { createAdminNotificationsController } from "./admin-notifications.js";
+import { createIndividualPushController } from "./individual-push.js";
 import { buildHomeV2Model, buildHomeV2PersonalContext, buildHomeV2LeagueHighlights, buildHomeV2RoundLeader, buildHomeV2RoundRecord } from "./home-v2.js";
 import { finishStartupIntro } from "./startup-intro.js";
 import { buildTeamCampaign, campaignPositionTrend } from "./team-campaign.js";
@@ -41,7 +42,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.66.0";
+const APP_VERSION = "6.67.0";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -4791,12 +4792,13 @@ function renderAdminParticipants(){
     const notificationClass=activeDevices?"is-available":communication?.hasAccount===false?"is-waiting":"is-missing";
     const phoneClass=item.celular?"is-available":"is-missing";
     const addLeagueButton=status==="approved"&&item.ativo!==false&&!item.administrador?`<button type="button" class="secondary" data-participant-add-leagues="${escapeHtml(item.id)}">Adicionar a ligas</button>`:"";
+    const notificationButton=status==="approved"&&item.ativo!==false?`<button type="button" class="secondary" data-participant-notification="${escapeHtml(item.id)}">Enviar notificação</button>`:"";
     const pendingActions=status==="pending"?`<div class="admin-member-actions">${whatsappButton}<button type="button" class="primary" data-participant-league-approval="${escapeHtml(item.id)}" ${atLimit?'disabled title="Aumente o limite ou desative um participante ativo para aprovar"':''}>${atLimit?"Limite atingido":"Aprovar"}</button><button type="button" class="secondary" data-membership-decision="reject" data-participant-id="${escapeHtml(item.id)}">Recusar</button><button type="button" class="danger admin-member-delete" data-participant-delete="${escapeHtml(item.id)}" data-participant-name="${escapeHtml(item.nome)}" ${canDelete?"":"disabled"}>Deletar</button></div>`:
       `<div class="admin-member-actions">${whatsappButton}${assignments.length?`<button type="button" class="secondary" data-participant-league-approval="${escapeHtml(item.id)}">${escapeHtml(assignmentLabel)}</button>`:addLeagueButton}<button type="button" class="secondary admin-member-toggle" data-participant-id="${escapeHtml(item.id)}" data-participant-active="${item.ativo!==false}">${item.ativo===false?"Reativar":"Desativar"}</button><button type="button" class="danger admin-member-delete" data-participant-delete="${escapeHtml(item.id)}" data-participant-name="${escapeHtml(item.nome)}" ${canDelete?"":"disabled"}>Deletar</button></div>`;
     return `<div class="admin-member-row status-${escapeHtml(status)}">
       ${participantAvatar(item.nome,team,"admin-member-avatar")}
       <div class="admin-member-copy"><strong>${escapeHtml(item.nome)}</strong><small>${escapeHtml(journeyLabel||membershipStatusLabel(item))}</small><div class="admin-communication-badges"><span class="${notificationClass}">${activeDevices?'🔔':'🔕'} ${escapeHtml(notificationLabel)}</span><span class="${phoneClass}">${item.celular?'📱 Celular informado':'📵 Celular não informado'}</span></div>
-      <details class="admin-member-details" data-admin-detail="participant-${escapeHtml(item.id)}"><summary>Dados e gestão do participante</summary><span class="admin-member-team${team?"":" is-unset"}">${escapeHtml(teamLabel)}</span><span>${escapeHtml(item.email)}</span><span>${escapeHtml(phone)}</span>${requested&&status==="pending"?`<small>Solicitado em ${escapeHtml(requested)}</small>`:""}${status==="pending"?"":pendingActions}</details></div>
+      <details class="admin-member-details" data-admin-detail="participant-${escapeHtml(item.id)}"><summary>Dados e gestão do participante</summary><span class="admin-member-team${team?"":" is-unset"}">${escapeHtml(teamLabel)}</span><span>${escapeHtml(item.email)}</span><span>${escapeHtml(phone)}</span>${requested&&status==="pending"?`<small>Solicitado em ${escapeHtml(requested)}</small>`:""}${status==="pending"?"":pendingActions}${notificationButton}</details></div>
       ${status==="pending"?pendingActions:""}
     </div>`;
   }).join(""):`<p class="muted-note">Nenhum participante cadastrado.</p>`);
@@ -6639,7 +6641,15 @@ $("adminParticipantManagerClose")?.addEventListener("click",closeParticipantMana
 $("cancelParticipantBtn")?.addEventListener("click",closeParticipantManager);
 $("adminParticipantForm")?.addEventListener("submit",saveAuthorizedParticipant);
 $("adminParticipantLimitForm")?.addEventListener("submit",saveParticipantLimit);
+const individualPushController=createIndividualPushController({document,isAdmin:isAdminUser,request:async body=>{
+  const token=await sessionToken();
+  const response=await fetch("/.netlify/functions/enviar-notificacao-participante",{method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});
+  const payload=await response.json().catch(()=>({ok:false,error:"Resultado indisponível. Confira o recebimento antes de reenviar."}));
+  return response.ok?payload:{ok:false,error:payload.error||"Não foi possível concluir o envio."};
+}});
 $("adminParticipantsList")?.addEventListener("click",event=>{
+  const notification=event.target.closest("[data-participant-notification]");
+  if(notification){const participant=(state.authorizedParticipants||[]).find(item=>String(item.id)===notification.dataset.participantNotification);if(participant)individualPushController.open(participant,notification);return;}
   const whatsapp=event.target.closest("[data-participant-whatsapp]");
   if(whatsapp){ openParticipantWhatsApp(whatsapp.dataset.participantWhatsapp); return; }
   const decision=event.target.closest("[data-membership-decision]");

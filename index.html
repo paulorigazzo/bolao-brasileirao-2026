@@ -11,14 +11,14 @@
   <meta data-season-label="appName" property="og:title" content="Bolão Brasileirão 2027">
   <meta property="og:description" content="Palpites, ranking e emoção rodada a rodada.">
   <meta property="og:image" content="./assets/brand/jarvis-social.png?v=rigazzo-1">
-  <link rel="manifest" href="./manifest.webmanifest?v=6.66.0">
-  <link rel="stylesheet" href="./css/design-system.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/styles.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/home-v2.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/components.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/identity-premium.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/fan-theme.css?v=6.66.0">
-  <link rel="stylesheet" href="./css/admin-center.css?v=6.66.0">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.67.0">
+  <link rel="stylesheet" href="./css/design-system.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/styles.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/home-v2.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/components.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/identity-premium.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/fan-theme.css?v=6.67.0">
+  <link rel="stylesheet" href="./css/admin-center.css?v=6.67.0">
   <script type="module" src="./js/startup-intro.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 </head>
@@ -34,7 +34,7 @@
       <span class="brand-mark"><img src="./assets/brand/jarvis-approved.png?v=rigazzo-1" alt=""></span>
       <div>
         <h1 data-season-label="appName">Bolão Brasileirão 2027</h1>
-      <p class="brand-version"><span id="appVersion" class="version-pill">v6.66.0</span></p>
+      <p class="brand-version"><span id="appVersion" class="version-pill">v6.67.0</span></p>
         <p id="headerLeagueName" class="brand-league hidden" aria-live="polite"></p>
       </div>
     </div>
@@ -876,6 +876,22 @@
     </section>
   </div>
 
+  <div id="individualPushModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="individualPushTitle" aria-describedby="individualPushRecipient">
+    <section class="card admin-participant-manager-modal">
+      <h2 id="individualPushTitle">Enviar notificação</h2>
+      <p id="individualPushRecipient"></p>
+      <form id="individualPushForm" class="admin-participant-form">
+        <label for="individualPushMessage">Mensagem (até 500 caracteres)
+          <textarea id="individualPushMessage" maxlength="500" rows="5" required aria-describedby="individualPushHint"></textarea>
+        </label>
+        <small id="individualPushHint">Será enviada somente a este participante, em todos os aparelhos com notificações ativas. Confira a prévia antes de confirmar.</small>
+        <p id="individualPushPreview" class="individual-push-preview" aria-live="polite"></p>
+        <p id="individualPushStatus" role="status" aria-live="polite"></p>
+        <div class="admin-form-actions"><button id="individualPushCancel" type="button" class="secondary">Fechar</button><button id="individualPushSubmit" type="submit" class="primary">Conferir mensagem</button></div>
+      </form>
+    </section>
+  </div>
+
   <div id="adminParticipantManagerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminParticipantManagerTitle">
     <section class="admin-participant-manager-modal card">
       <div class="admin-detail-header"><div><span class="eyebrow">NOVO ACESSO</span><h2 id="adminParticipantManagerTitle">Adicionar participante</h2><p class="muted-note">A pessoa deverá entrar com exatamente esta conta Google.</p></div><button id="adminParticipantManagerClose" class="modal-close" type="button" aria-label="Fechar">✕</button></div>
@@ -930,6 +946,6 @@
       if(heroButton) heroButton.textContent="Entrar com Google e enviar cadastro";
     }
   </script>
-<script type="module" src="./js/app.js?v=6.66.0"></script>
+<script type="module" src="./js/app.js?v=6.67.0"></script>
 </body>
 </html>
