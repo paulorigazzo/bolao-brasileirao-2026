@@ -1,3 +1,8 @@
+# v6.67.1 — Título sem calendário
+
+- Candidata local: Tela de Jogos mostra “Aguardando calendário” quando não há partidas carregadas, em vez de “Rodada 0”. Com calendário, mantém o número da rodada selecionada, mesmo quando aquela rodada não possui partidas.
+- Sem mudança de navegação, dados, pontuação, fechamento ou integração esportiva. [Escopo e validação](docs/releases/v6.67.1-aguardando-calendario.md).
+
 # v6.67.0 — Notificação individual pela ADM
 
 - Candidata local: envio com texto livre em Dados e gestão do participante, com prévia e confirmação. Servidor confere administrador, destinatário aprovado e aparelhos ativos antes de enviar.

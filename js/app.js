@@ -42,7 +42,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.0";
+const APP_VERSION = "6.67.1";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -1628,7 +1628,7 @@ function renderRoundProgress(games){
   const round=Number($("roundSelect")?.value||0);
   const lifecycle=roundLifecycleSummary(games);
   const progress=buildGamesProgressModel({total:games.length,completed,pending,closed,postponed,lifecycle});
-  if($("gamesRoundTitle")) $("gamesRoundTitle").textContent=`Rodada ${round}`;
+  if($("gamesRoundTitle")) $("gamesRoundTitle").textContent=state.games.length?`Rodada ${round}`:"Aguardando calendário";
   $("roundProgress").innerHTML=`
     <div class="games-progress-heading"><div><strong>${progress.title}</strong><small>${progress.detail}</small></div><span class="games-progress-status ${progress.statusTone}">${progress.status}</span></div>
     <div class="games-progress-track" role="progressbar" aria-label="${progress.ariaLabel}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percentage}"><i style="width:${progress.percentage}%"></i></div>
