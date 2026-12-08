@@ -4,9 +4,9 @@
 
 Documento preparado em 04/12/2026 na branch `docs/roteiro-corte-2027`. Complementa as Fases 5–8 e 12 do [plano aprovado](PREPARACAO_TEMPORADA_2027.md), sem substituir suas decisões ou seus critérios CA01–CA14. Fontes: [inventário e matriz de tratamento](INVENTARIO_PREPARACAO_2027.md), [preparação de temporada e cadastro](../releases/v6.63.0-temporada-cadastro-2027.md), [isolamento anual](../releases/v6.64.0-isolamento-anual-servidor.md), [abertura sem calendário completo](../releases/v6.65.0-abertura-sem-calendario.md) e [workflow](../ai/CODEX_WORKFLOW.md).
 
-**Estado atualizado em 04/12: endereço permanente concluído, operação de 2026 suspensa e backup final restaurado/validado; corte de produção não executado.** A autorização documental original não autorizava operações remotas. Suspensão e backup foram posteriormente aprovados e executados em etapas próprias. A preparação e o ensaio isolado dos procedimentos têm aprovação específica na branch `feature/ensaio-transicao-2027`; resultados e limites em [procedimentos do laboratório](../../supabase/operations/README.md). Isso não autoriza limpeza de produção, publicação ou liberação.
+**Estado consolidado em 08/12: corte de produção concluído mediante autorização específica em 04/12, 2027 inicializado e cadastros abertos após homologação.** A autorização documental original não autorizava operações; cada etapa posterior recebeu aprovação própria. O roteiro continua como referência histórica de sequência e recuperação, sem autorização para repetir limpeza ou restauração. [Detalhes da consolidação](#consolidação-operacional--08122026).
 
-Risco da entrega documental original: **baixo**, sem mudança funcional. Preparação dos procedimentos, manipulação de dados reais na cópia e ensaio da branch atual: **alto**, com aprovação própria. Execução em produção continua dependendo de plano e autorização específicos. Não há contratação nem custo adicional autorizado.
+Risco da entrega documental original e desta consolidação: **baixo**, sem mudança funcional. Ensaio e operação de produção foram de risco **alto**, com aprovações próprias já executadas. Novas operações continuam dependendo de plano e autorização específicos. Não há contratação nem custo adicional autorizado.
 
 | Responsabilidade | Designação e limite |
 | --- | --- |
@@ -42,7 +42,23 @@ Registro posterior à aprovação operacional em 04/12: alvos da tabela já reno
 - Integridade e sincronização: hashes conferidos e 21 arquivos observados como sincronizados pela API Cloud Files do Windows. Restauração do banco levou aproximadamente 7,8 segundos no laboratório; não é estimativa de toda a janela de corte. Sem ensaio de download da nuvem ou auditoria de compartilhamento/retenção; destino único mantido por decisão do responsável.
 - Nenhum dado de produção limpo e 2027 não inicializado. O próximo portão é a revisão dos procedimentos e evidências do ensaio, seguida de autorização operacional própria.
 
-## Fase 2 — Pré-requisitos e procedimentos ainda necessários
+### Consolidação operacional — 08/12/2026
+
+| Etapa | Resultado e evidência agregada |
+| --- | --- |
+| C01–C03 | Alvos e bloqueios conferidos, pacote final de 2026 restaurado e sincronização verificada na ocasião. Antes da exclusão, 71 tabelas coincidiam com o backup final e 20 arquivos do manifesto passaram na integridade. Registros privados do corte preservados no destino único aprovado. Não foi feita nova auditoria de nuvem nesta consolidação. |
+| C04 | Endereço permanente e retornos de login concluídos antes do corte, com ID do projeto principal preservado e descartável desativado. Não repetir as renomeações. |
+| C05 | Limpeza transacional das 33 tabelas operacionais; sete exceções nominais de proteção restabelecidas, estruturas/RLS preservadas. Exclusão das 23 contas antigas pela API oficial, com diário privado; zero sessões e tokens de renovação antigos na conferência. Sem SQL ad hoc de tabelas internas Auth. |
+| C06 | Inicializador privado executado com identidade confirmada: temporada 2027 ativa, Standard única, administrador único, limite 30. Repetição conferida sem duplicar. Jogos/palpites e controles push zerados no checkpoint inicial; não é contagem atual. |
+| C07 | v6.66.0 publicada sob bloqueios pelo [PR #307](https://github.com/paulorigazzo/bolao-brasileirao-2026/pull/307). Publicações posteriores: [v6.67.0](../releases/v6.67.0-notificacao-individual-adm.md) e [v6.67.1](../releases/v6.67.1-aguardando-calendario.md), integradas e conferidas. |
+| C08 | TTL remoto de 3.600 s conferido; após excluir contas antigas, barreira com margem de cinco minutos encerrada às 21h02min14s de 04/12, Brasília. Google e Data API reativados mediante autorização específica; login do ADM e cadastro pendente/aprovação/acesso de convidada comum confirmados. Recebimento individual de push em ambos confirmado pelo responsável. iPhone, instalação antiga e rodada real não homologados por isso. |
+| C09 | Cadastros abertos e mantidos abertos por decisão explícita. Login por e-mail segue sem reativação neste recorte. Responsável dispensou alteração do cron e aceitou consultas automáticas ao liberar a Data API; não houve reativação do push automático. Sem autorização genérica de importação, convites ou novos disparos. |
+
+Fonte operacional: metadados privados de preflight, limpeza, remoção Auth e verificação final em `Backup_2026/corte-2026-12-04T22-54-09-835Z`, mais registro privado de homologação e confirmações do responsável. Somente agregados entram no Git; identidades, dumps e credenciais permanecem fora dele. Chaves VAPID não foram extraídas: a Function usa o segredo já protegido na hospedagem.
+
+P01/P02/P03/P04/P05/P06 foram executados nos respectivos recortes aprovados, com os limites de homologação acima. P07 continua parcial quanto a recuperação independente de segredos e compartilhamento/retenção/download na nuvem; P08 e CA01–CA14 não se encerram integralmente pelo ensaio ou corte. Restam a [validação integral de volume](PREPARACAO_TEMPORADA_2027.md#validação-de-volume--cobertura-e-lacunas), aparelhos não testados, rotina operacional de backup 2027, dados oficiais e primeira rodada. Não repetir o corte nem restaurar 2026 sobre dados novos.
+
+## Fase 2 — Procedimentos e lacunas remanescentes
 
 Cada pendência recebe um identificador. Para encerrá-la, registrar versão/arquivo do procedimento, revisão, teste isolado e resultado; uma descrição de intenção não comprova execução.
 
@@ -57,7 +73,7 @@ Cada pendência recebe um identificador. Para encerrá-la, registrar versão/arq
 | P07 | Completar recuperabilidade do pacote e acesso ao destino privado. | Configurações/segredos externos necessários recuperáveis por canal privado, acesso/retenção/compartilhamento na nuvem conferidos e recuperação da nuvem ensaiada. Não copiar valores para Git, chat ou logs; não retomar leitura ampla de variáveis já bloqueada em análise anterior. |
 | P08 | Consolidar plano de ensaio e evidências CA01–CA14. | Ambiente isolado identificado, sem saída para serviços reais; testes, referência independente, métricas e registros privados definidos. |
 
-Situação posterior ao ensaio autorizado: **P01/P04 exercitados no laboratório**, com manifesto das 33 tabelas, sete exceções nominais e rollback; executor remoto ainda não preparado/aprovado. **P02/P03 parcialmente comprovados**: bloqueios de produção já aplicados e API oficial de contas/sessões testada na cópia, mas identidade real, prazo máximo dos tokens e homologação remota permanecem pendentes. **P06 concluído** antes da suspensão. **P07 parcial**: backup final restaurado e sincronização local conferida, sem ensaio de recuperação da nuvem ou exportação de segredos. **P05 em preparação na [candidata v6.66.0](../releases/v6.66.0-identidade-temporada-2027.md), ainda não publicada; homologação completa de P08 pendente**; os [resultados EC01–EC07](../../supabase/operations/README.md#fase-6--execução-e-evidências) não fecham automaticamente CA01–CA14 nem a autorização de produção.
+Registro histórico do portão posterior ao ensaio: nessa ocasião o executor remoto, identidade, TTL e versão anual ainda estavam pendentes. As operações posteriores foram especificamente autorizadas e concluídas conforme a [consolidação operacional](#consolidação-operacional--08122026). A matriz acima preserva os contratos dos procedimentos; P07 e a homologação integral de P08 continuam parciais, sem apagar as limitações do ensaio.
 
 A rotina existente `private.inicializar_temporada_2027(uuid,text,text,boolean)` já foi implementada e testada na v6.63.0, mas não resolve P02–P04. Exige dados/contexto antigos tratados e somente a conta Auth do administrador; não apaga registros. A execução exige identidade e e-mail confirmado conferidos por canal privado, operação administrativa do banco e permissões restritas. Não conceder acesso dessa rotina ao navegador ou ao serviço para facilitar o corte.
 
@@ -165,4 +181,4 @@ Esta entrega cria este roteiro e atualiza referências no plano e no roadmap, se
 - D03 — Decisão de endereço, backup único, novo cadastro, Standard, administrador e limite 30 preservados; nenhuma operação remota ou de laboratório executada nesta entrega.
 - D04 — Diff restrito aos três arquivos aprovados, links/estrutura revisados e `npm run check` executado; evidências e limitações informadas na revisão.
 
-O portão documental original foi concluído. O trabalho atual prepara os [procedimentos e o ensaio isolado](../../supabase/operations/README.md), com aprovação própria e risco alto. Commit, push, PR, merge e encerramento desta entrega dependem das respectivas autorizações. Não iniciar o corte apenas por aprovar ou publicar o roteiro ou os testes.
+Registro histórico após o portão documental original, superado pela consolidação operacional acima: a entrega então preparava os [procedimentos e o ensaio isolado](../../supabase/operations/README.md), com aprovação própria e risco alto. Commit, push, PR, merge e encerramento desta entrega dependem das respectivas autorizações. Não iniciar o corte apenas por aprovar ou publicar o roteiro ou os testes.

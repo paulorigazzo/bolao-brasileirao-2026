@@ -1,5 +1,7 @@
 # Ensaio da transição de 2026 para 2027
 
+**Estado consolidado em 08/12:** ensaio integrado pelo PR #306 e corte posteriormente executado por autorização própria; detalhes na Fase 8. Estes scripts continuam exclusivos do laboratório e não devem ser usados em produção.
+
 ## Fase 1 — Contrato e limites
 
 Escopo aprovado em 04/12/2026, branch `feature/ensaio-transicao-2027`: preparar procedimentos e ensaiar limpeza, contas/sessões, inicialização e recuperação **somente no laboratório**. Risco alto. Não é migração, nova versão do app, autorização de produção, publicação ou liberação de cadastros.
@@ -101,3 +103,13 @@ Os critérios **desta entrega** estão validados com os limites acima e aguardam
 | [Roadmap](../../ROADMAP.md) | Atualiza somente o status da preparação. |
 
 Versão, changelog, releases, app, Central/Histórico, autenticação de produção, Supabase remoto e Netlify permanecem inalterados nesta entrega. Commit/push/PR, merge e encerramento aguardam suas respectivas autorizações. O corte real exigirá revisão do executor remoto e do prazo de tokens, identidade administrativa, versão anual compatível e homologação antes de qualquer reabertura.
+
+## Fase 8 — Operações posteriores e pendências consolidadas
+
+O PR #306 foi integrado e encerrado; o responsável aprovou o ensaio e depois autorizou especificamente o corte real, incluindo remoção dos dados operacionais e contas antigas. O corte de 04/12 foi executado com wrapper privado, alvo canônico/TLS, manifesto conferido e checkpoints. Nenhuma trava destes scripts de laboratório foi removida, e eles continuam recusando produção. A documentação não constitui autorização para repetir a operação.
+
+Resultado agregado: 71 tabelas idênticas ao backup antes da limpeza, 33 tabelas operacionais vazias no checkpoint, sete proteções nominais restabelecidas, estruturas preservadas e 23 contas antigas excluídas pela API oficial. Inicialização de 2027 e repetição conferidas; prazo dos tokens cumprido antes da liberação de acesso. [Consolidação e limites](../../docs/process/ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026).
+
+Login administrativo, cadastro/aprovação/acesso comum e recebimento individual de notificações tiveram confirmação posterior. O recebimento real não substitui os casos de filas automáticas, volume, múltiplos aparelhos ou primeira rodada. P07 permanece parcial; a restauração pelo download da nuvem e a recuperação independente de todos os segredos externos não foram comprovadas. Rotina de backup de 2027 e CA13 integral continuam pendentes.
+
+Esta atualização de 08/12 é exclusivamente documental: sem executar SQL, Docker, limpeza, restauração, envio ou mudança de configuração; sem dados pessoais e sem nova versão do app. As seções anteriores preservam o contrato e as medições do ensaio, incluindo o estado de aprovação anterior às operações.
