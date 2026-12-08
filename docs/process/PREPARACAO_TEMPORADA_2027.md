@@ -191,7 +191,7 @@ Portão: ensaio aprovado pelo responsável, restauração comprovada e nenhuma p
 
 ### Validação de volume — cobertura e lacunas
 
-CA13 continua **parcial**. A existência de testes e evidências de um componente não fecha a jornada completa. Esta consolidação apenas localizou a cobertura abaixo: não executou testes funcionais/SQL nem mediu produção.
+CA13 continua **parcial**. A existência de testes e evidências de um componente não fecha a jornada completa. A consolidação documental inicial apenas localizou a cobertura abaixo. Posteriormente, mediante aprovação específica em 08/12, foi executado o [teste completo isolado](VALIDACAO_VOLUME_2027.md): oito critérios JavaScript aprovados e um reprovado; SQL misto, ranking oficial e checkpoints aprovados em 2026/2027. A01 confirmou truncamento silencioso das listagens administrativas com mais de 1.000 linhas. Nenhum dado, configuração ou código funcional de produção foi alterado; a correção exige entrega própria.
 
 | Frente | Cobertura localizada | Evidência ainda necessária para o próximo plano |
 | --- | --- | --- |
@@ -202,7 +202,7 @@ CA13 continua **parcial**. A existência de testes e evidências de um component
 | Controles de notificações | Paginação de 500 e testes de acompanhamento/consolidados existentes; envio individual real homologado para ADM/comum. | Validar histórico volumoso, filtros, múltiplos aparelhos, lotes e tempos com transporte simulado; envio individual real não prova completude de todo o histórico. |
 | Ensaio integrado | [Procedimentos isolados](../../supabase/operations/README.md) e referência restaurada de 2026 preservados. | Definir conjunto fictício único, resultados esperados independentes, métricas, falhas, limites e evidências em ambiente isolado. Não inserir jogos de teste nem 30 contas fictícias em produção. |
 
-Próxima entrega: analisar esses testes e apresentar plano específico para a validação integrada, incluindo eventual necessidade de correção. Banco/API de produção, notificações reais e novo teste com dados privados ficam fora desta entrega documental.
+Atualização da matriz acima: os cenários integrados de históricos/estatísticas/rankings, fronteiras, negativas, notificações e lotes já foram executados no teste isolado de 08/12; a coluna de evidência necessária preserva o planejamento anterior, com resultados discriminados no relatório vinculado. A lacuna confirmada agora é a completude de designações e cadastro administrativo acima de 1.000. Tempos são locais, sem medição de produção. Próxima entrega: propor correção específica de A01 e repetir os critérios afetados, sem repetir o corte ou inserir dados fictícios em produção.
 
 ## Fase 7 — Encerrar 2026 e preparar a abertura
 
