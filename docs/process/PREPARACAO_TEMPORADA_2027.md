@@ -8,6 +8,22 @@ Decisões confirmadas pelo responsável em 17/10/2026. A aprovação desta entre
 
 Base: [DEC-2026-066](../ai/DECISION_LOG.md#dec-2026-066--preparação-de-2027-no-supabase-atual), [ligas com palpites compartilhados](../architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md), [recuperação competitiva](../architecture/RECUPERACAO_COMPETITIVA.md) e [roadmap](../../ROADMAP.md).
 
+### Consolidação — 08/12/2026
+
+Estado documental reconciliado com as publicações, os registros privados do corte e as confirmações do responsável. Não é uma nova consulta de disponibilidade da API nem uma nova auditoria dos dados atuais. Os acompanhamentos datados abaixo preservam o que era conhecido em cada momento; não representam pendências atuais quando superados por esta consolidação.
+
+| Frente | Situação comprovada e limite |
+| --- | --- |
+| Preservação de 2026 | Backup final separado, restaurado em laboratório; 71 tabelas equivalentes, estruturas e rankings conferidos. Antes da limpeza, 71 tabelas ainda idênticas e 20 arquivos do manifesto verificados. Destino único OneDrive aprovado. Compartilhamento/retenção na nuvem, recuperação por download e recuperação independente de todos os segredos externos não foram comprovados integralmente. |
+| Ensaio e corte | Ensaio isolado aprovado; corte real autorizado e concluído em 04/12. Limpeza das 33 tabelas operacionais, sete proteções nominais restabelecidas e estrutura preservada. As 23 contas antigas foram removidas pela API oficial; sessões/renovações antigas zeradas e prazo dos tokens cumprido antes da liberação. [Registro operacional consolidado](ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026). |
+| Temporada e acesso | 2027 inicializado com Standard única, único administrador e limite 30 incluindo administrador. Login Google administrativo e jornada real de solicitação pendente, aprovação e acesso de participante comum confirmados. Dois participantes na homologação; não é contagem atual de produção. Cadastros mantidos abertos por autorização explícita. |
+| Publicações | Identidade anual v6.66.0, PR #307; envio individual ADM v6.67.0, PR #308; título sem calendário v6.67.1, PR #309. Todos integrados, publicados e encerrados; não há candidata funcional pendente nesses três recortes. |
+| Notificações e instalação | Nova inscrição no Android do administrador conferida; responsável confirmou recebimento do envio individual tanto para o administrador quanto para a convidada comum. Não comprova iPhone, atualização de instalação antiga ou lembretes/consolidados automáticos em rodada real. Push automático não foi reativado no recorte; nenhuma chave VAPID foi extraída ou substituída. |
+| API e primeira rodada | Responsável informa ausência dos dados de 2027. Cobertura/cota, carga oficial, horários, eventos e acompanhamento da primeira rodada continuam pendentes. Esta entrega não consulta o fornecedor nem importa dados. |
+| Volume e recuperação de 2027 | Componentes possuem testes acima de 1.000 registros, incluindo 11.400 palpites; CA13 integral ainda não encerrado. [Matriz das evidências e lacunas](#validação-de-volume--cobertura-e-lacunas). Rotina operacional de backup de 2027 e primeiras capturas/checkpoints reais também permanecem pendentes. |
+
+As autorizações de operação e publicação já executadas não autorizam novas limpezas, restaurações sobre cadastros atuais, importações, envios ou reativação de produtores. Os próximos recortes exigem seus próprios planos e autorizações. Esta consolidação é exclusivamente documental, de risco baixo, sem nova versão do aplicativo.
+
 ### Acompanhamento — 03/12/2026
 
 Atualização posterior ao inventário inicial: **backup do banco exportado e restaurado no laboratório isolado**, com 71 tabelas equivalentes, estrutura conferida e relatórios das cinco ligas gerados. [Evidências e pendências](INVENTARIO_PREPARACAO_2027.md#backup-inicial-restaurado--03122026): resultados e rankings finais confirmados pelo responsável; deploy ativo e metadados externos conferidos; preservação independente de segredos externos e backup final do corte permanecem pendentes. Nenhuma limpeza autorizada.
@@ -49,27 +65,27 @@ Preservar identidade visual, mobile-first, acessibilidade, desempenho, palpites 
 
 ## Fase 1 — Consolidar a especificação e organizar as entregas
 
-- [ ] Transformar as decisões acima em especificação verificável do regulamento, cadastro, ligas e abertura.
-- [ ] Conferir as regras vigentes no código e no banco; documentar divergências antes de implementar.
-- [x] Resolver D01 sobre pontuação dos empates diferentes: responsável confirmou manter 5 em 03/12/2026; descrição do plano alinhada. Homologação dos cálculos/testes permanece para a entrega funcional, sem recalcular 2026.
-- [ ] Designar responsável por execução, conferência, recuperação e aprovação; o responsável humano decide os portões.
-- [ ] Separar entregas documentais, adaptação anual, regulamento, integração e roteiro de corte, com branches e aprovações próprias.
-- [ ] Definir marcos de execução, sem presumir datas, clubes ou disponibilidade da tabela de 2027.
+- [x] Transformar as decisões acima em especificação verificável do regulamento, cadastro, ligas e abertura.
+- [x] Conferir as regras vigentes no código e no banco; documentar divergências antes de implementar.
+- [x] Resolver D01 sobre pontuação dos empates diferentes: responsável confirmou manter 5 em 03/12/2026; descrição do plano alinhada. Cálculos e testes registrados na v6.62.0, sem recalcular 2026; rodada oficial de 2027 ainda pendente.
+- [x] Designar responsável por execução, conferência, recuperação e aprovação; o responsável humano decide os portões.
+- [x] Separar entregas documentais, adaptação anual, regulamento, integração e roteiro de corte, com branches e aprovações próprias.
+- [x] Definir marcos de execução, sem presumir datas, clubes ou disponibilidade da tabela de 2027.
 
 Saída: especificações por entrega, dependências, critérios e responsáveis definidos. As fases preparatórias podem avançar durante 2026 somente sem afetar sua operação.
 
 ## Fase 2 — Atualizar o inventário e a matriz de tratamento
 
-- [ ] Usar o [inventário histórico](../architecture/R03_INVENTARIO_ORIGEM_2026.md) apenas como ponto de partida; atualizar catálogo e volumes agregados com evidência atual, sem expor dados pessoais.
+- [x] Usar o [inventário histórico](../architecture/R03_INVENTARIO_ORIGEM_2026.md) apenas como ponto de partida; atualizar catálogo e volumes agregados com evidência atual, sem expor dados pessoais.
 - [x] Produzir a primeira fotografia de metadados e volumes atuais: [inventário de 03/12/2026](INVENTARIO_PREPARACAO_2027.md). Revalidar antes do backup/corte; revisão desta entrega e fechamento das pendências não equivalem à conclusão integral da fase.
-- [ ] Confrontar repositório e ambiente real: schemas, tabelas, views, RPCs, políticas, grants, triggers, chaves e dependências.
-- [ ] Classificar cada objeto como preservar, arquivar, limpar ou recriar, com justificativa e conferência prevista.
-- [ ] Incluir jogos, palpites, participantes, autorizações, Auth, sessões, temporadas, ligas, membros e designações.
-- [ ] Incluir inscrições push, caches de classificação/eventos/detalhes, observações de agenda, logs e estruturas históricas de transição esportiva.
-- [ ] Incluir todos os objetos privados: snapshots, resultados históricos, checkpoints, conferências, auditorias e contextos de operações protegidas.
-- [ ] Identificar dependências e proteções contra exclusão; definir tratamento específico sem apagar a estrutura ou desabilitar proteções indiscriminadamente.
-- [ ] Inventariar Storage se utilizado, configurações de autenticação Google, Netlify, agendamentos, integração, custos e limites. Registrar nomes e finalidades das configurações, nunca seus segredos.
-- [ ] Localizar referências anuais e estados persistidos no cliente, inclusive rascunhos, liga ativa e preferências.
+- [x] Confrontar repositório e ambiente real: schemas, tabelas, views, RPCs, políticas, grants, triggers, chaves e dependências.
+- [x] Classificar cada objeto como preservar, arquivar, limpar ou recriar, com justificativa e conferência prevista.
+- [x] Incluir jogos, palpites, participantes, autorizações, Auth, sessões, temporadas, ligas, membros e designações.
+- [x] Incluir inscrições push, caches de classificação/eventos/detalhes, observações de agenda, logs e estruturas históricas de transição esportiva.
+- [x] Incluir todos os objetos privados: snapshots, resultados históricos, checkpoints, conferências, auditorias e contextos de operações protegidas.
+- [x] Identificar dependências e proteções contra exclusão; definir tratamento específico sem apagar a estrutura ou desabilitar proteções indiscriminadamente.
+- [x] Inventariar Storage se utilizado, configurações de autenticação Google, Netlify, agendamentos, integração, custos e limites. Registrar nomes e finalidades das configurações, nunca seus segredos.
+- [x] Localizar referências anuais e estados persistidos no cliente, inclusive rascunhos, liga ativa e preferências.
 
 Saída: matriz revisável com objeto, ação, ordem, precondições, contagens esperadas e evidência. Não executar a limpeza nesta fase.
 
@@ -120,7 +136,7 @@ Fontes do código: [palpites paginados](../../js/league-public-picks.js), [consu
 - [x] Restaurar uma cópia em ambiente isolado, sem sincronizações, notificações ou escritas no ambiente real. Banco inicial restaurado em 03/12; serviços externos não conectados.
 - [x] Verificar contagens, relacionamentos, permissões, resultados, palpites e equivalência dos rankings. 71 tabelas idênticas, estruturas conferidas e Standard reconciliada com checkpoint 38; [evidências e limitações](INVENTARIO_PREPARACAO_2027.md#backup-inicial-restaurado--03122026). Exportação em aproximadamente 113 segundos; medir separadamente a restauração no ensaio do corte.
 - [x] Conferir extração integral de `push_subscriptions`, `push_automaticos` e `push_consolidados_adm`, incluindo marcadores, reservas e autorreferências; restaurar sem executar filas nem enviar notificações. Contagem e checksum conferem na cópia inicial.
-- [ ] Preparar o procedimento do backup final após suspender escritas na janela de corte; definir sua verificação antes da limpeza.
+- [x] Preparar e executar o backup final com escritas suspensas; restauração, integridade e fotografia anterior à limpeza conferidas no corte de 04/12. Ver consolidação e roteiro.
 
 Portão: restauração comprovada. Snapshots competitivos, exportador sintético e existência de um arquivo de backup não substituem a restauração testada do pacote completo. Confirmar capacidades e limitações atuais do serviço antes de escolher ferramentas e comandos.
 
@@ -133,67 +149,83 @@ Portão: restauração comprovada. Snapshots competitivos, exportador sintético
 - [x] Publicar e validar a regra de placar invertido para 2027: [v6.62.0](../releases/v6.62.0-pontuacao-por-temporada.md), PR #297 integrado, migração remota conciliada e preservação de 2026 conferida. Homologação integrada da abertura permanece nas fases seguintes.
 - [ ] Confirmar cobertura e cota da API-Football para 2027; revisar temporada, competição, formato de rodadas, clubes, IDs, escudos e mapeamento de jogos.
 - [ ] Validar classificação, eventos, estatísticas e escalações desde o início de 2027, conforme disponibilidade da fonte, removendo dependências funcionais dos pilotos de 2026 quando necessário ao novo ano.
-- [ ] Tratar calendário incompleto, horários provisórios e recursos ainda indisponíveis sem inventar dados nem liberar jogos sem informações necessárias ao fechamento seguro.
-- [ ] Atualizar nome, título, metadados, manifesto PWA, mensagens, regulamento, Central e ativos anuais aplicáveis; revisar vídeos e imagens com ano incorporado. Candidata local v6.66.0 em implementação/revisão: [escopo e evidências](../releases/v6.66.0-identidade-temporada-2027.md). Publicação e validação em aparelhos permanecem pendentes.
-- [ ] Preparar as duas renomeações e atualizar links novos, OAuth, URLs de retorno e instalação; validar efeitos da mudança de origem sobre notificações e armazenamento. Sem redirecionamento ou continuidade do endereço de 2026, conforme Fase 12.
-- [ ] Planejar invalidação ou separação dos caches e estados antigos: liga, rascunhos, cadastro, preferências e service worker. Reativar push apenas com nova adesão por aparelho.
-- [ ] Preparar versão e documentação funcional próprias, com mitigação e ordem de aplicação para banco e código.
+- [x] Preparar os estados sem calendário/classificação (v6.65.0) e título “Aguardando calendário” (v6.67.1), sem inventar jogos. A homologação com calendário oficial parcial e horários provisórios depende da fonte.
+- [x] Atualizar identidade anual, manifesto, textos, regulamento e Central: v6.66.0 publicada pelo PR #307. Preserva exemplos históricos de 2026. Android e acesso no endereço novo conferidos; iPhone e atualização de instalação antiga continuam no item de aparelhos da Fase 6.
+- [x] Executar as duas renomeações, links e retornos OAuth; produção no endereço sem ano, mesmo ID, descartável desativado. Sem continuidade obrigatória do endereço antigo. Nova origem e login Google conferidos.
+- [x] Separar estados por participante/temporada e ignorar o legado sem apagá-lo (v6.66.0). Inscrições antigas removidas no corte; nova adesão e push individual confirmados em aparelhos reais. Isso não comprova migração de uma instalação antiga.
+- [x] Publicar versões compatíveis, com ordem, testes e mitigação: v6.66.0, v6.67.0 e v6.67.1 integradas e encerradas.
 
 Saída: versão candidata homologável. Validar ferramentas e documentação oficial vigente nas tarefas técnicas; este plano não prescreve comandos operacionais não verificados.
 
 ## Fase 5 — Elaborar o roteiro de corte e recuperação
 
-Roteiro documental preparado em 04/12/2026, em revisão: [roteiro de corte e ensaio](ROTEIRO_CORTE_2027.md). Define sequência, responsáveis, conferências, recuperação e evidências CA01–CA14. Mecanismos pendentes P01–P08, ensaio integral e operação continuam sem execução; os itens abaixo não são considerados concluídos apenas pela criação do documento.
+Roteiro preparado, revisado e executado mediante autorizações específicas em 04/12. A [consolidação do roteiro](ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026) distingue procedimentos concluídos das limitações de recuperabilidade, volume e rodada real; não autoriza repetir o corte.
 
-- [ ] Detalhar responsável, alvo, precondição, ação, resultado esperado, conferência e recuperação de cada etapa.
-- [ ] Preparar manutenção e bloqueio de escritas: cadastros, palpites, sincronizações manuais/agendadas, lembretes e demais produtores identificados.
-- [ ] Suspender também os processadores automáticos e de consolidados ADM; resolver ou invalidar reservas de trabalhos em andamento conforme roteiro ensaiado. Antes de remover inscrições, conferir os controles que seriam apagados pelas FKs em cascata e preservar suas evidências no backup.
-- [ ] Impedir que abas antigas, sessões existentes ou tarefas em andamento gravem durante o corte ou recuperem autorizações de 2026.
-- [ ] Definir reinicialização de Auth, sessões, autorizações, membros e inscrições push por procedimento suportado, testado e revisado especificamente.
-- [ ] Preparar procedimentos de limpeza e inicialização com alvos e precondições explícitos, conferência prévia de contagens, controle de repetição e comportamento em falhas parciais.
-- [ ] Definir tratamento dos registros protegidos, sequências e relacionamentos a partir do inventário; não autorizar exclusão genérica em cascata.
-- [ ] Ordenar alterações de banco, configurações e deploy para evitar código antigo operando sobre dados incompatíveis.
-- [ ] Definir critérios de interrupção, ponto de retorno, restauração e comunicação. Reverter apenas o deploy não recupera dados apagados.
-- [ ] Prever tratamento dos cadastros e palpites novos se uma restauração for necessária após a abertura; não sobrescrevê-los silenciosamente.
-- [ ] Para migrações, seguir o workflow: mecanismo de aplicação definido, reconciliação de arquivo/registro/histórico remoto e check aprovado antes dos portões correspondentes.
+- [x] Detalhar responsável, alvo, precondição, ação, resultado esperado, conferência e recuperação de cada etapa.
+- [x] Preparar manutenção e bloqueio de escritas: cadastros, palpites, sincronizações manuais/agendadas, lembretes e demais produtores identificados.
+- [x] Bloquear processamento automático e consolidado no corte; zero reservas/trabalhos em curso e controles preservados no backup. O cron Netlify permaneceu cadastrado, impedido pela Data API desativada; não houve pausa física do agendamento.
+- [x] Impedir que abas antigas, sessões existentes ou tarefas em andamento gravem durante o corte ou recuperem autorizações de 2026.
+- [x] Definir reinicialização de Auth, sessões, autorizações, membros e inscrições push por procedimento suportado, testado e revisado especificamente.
+- [x] Preparar procedimentos de limpeza e inicialização com alvos e precondições explícitos, conferência prévia de contagens, controle de repetição e comportamento em falhas parciais.
+- [x] Definir tratamento dos registros protegidos, sequências e relacionamentos a partir do inventário; não autorizar exclusão genérica em cascata.
+- [x] Ordenar alterações de banco, configurações e deploy para evitar código antigo operando sobre dados incompatíveis.
+- [x] Definir critérios de interrupção, ponto de retorno, restauração e comunicação. Reverter apenas o deploy não recupera dados apagados.
+- [x] Prever tratamento dos cadastros e palpites novos se uma restauração for necessária após a abertura; não sobrescrevê-los silenciosamente.
+- [x] Para migrações, seguir o workflow: mecanismo de aplicação definido, reconciliação de arquivo/registro/histórico remoto e check aprovado antes dos portões correspondentes.
 
-Saída: roteiro operacional revisado, ainda sem execução em produção. Autorização específica deve identificar ambiente, alvos, janela e procedimento aprovado.
+Saída alcançada: roteiro e ensaio revisados, operação específica autorizada e corte concluído. Recuperação futura requer decisão própria e preservação dos registros novos de 2027.
 
 ## Fase 6 — Ensaiar a transição e registrar evidências
 
-- [ ] Executar o roteiro completo em ambiente isolado com estrutura representativa, sem enviar comunicações reais.
-- [ ] Testar falhas parciais, repetição, sessões antigas, acesso indevido, recuperação administrativa e restauração.
-- [ ] Executar `npm run check`, testes específicos de código e SQL e conferência de histórico de migrações quando aplicável.
-- [ ] Validar com `netlify dev`, celular e desktop, toque, teclado, foco e atualização de instalação existente; selecionar outros cenários conforme o impacto.
-- [ ] Validar estados vazios, ausência de liga, nenhuma partida, calendário incompleto, estatísticas insuficientes e indisponibilidade da fonte.
+- [x] Executar o roteiro completo em ambiente isolado com estrutura representativa, sem enviar comunicações reais. Ensaio de 04/12, EC01–EC07; não fecha CA01–CA14 integralmente.
+- [x] Testar falhas parciais, repetição, sessões antigas, acesso indevido, recuperação administrativa e restauração. Ensaio isolado com retorno e preservação de dados novos.
+- [x] Executar `npm run check`, testes específicos de código e SQL e conferência de histórico de migrações quando aplicável. Evidências nas releases e nos procedimentos do ensaio; esta consolidação não repete esses testes funcionais/SQL.
+- [ ] Concluir a matriz de aparelhos: Netlify Dev, desktop/celular e foco conferidos nas entregas; instalação/adesão do administrador no Android e recebimento individual confirmados. iPhone e atualização de instalação antiga permanecem sem evidência.
+- [ ] Completar homologação dos estados com dados oficiais parciais e falhas reais da fonte. Calendário vazio, estatísticas sem dados e título sem calendário já conferidos; cenários isolados constam das releases, sem equivalência automática a todas as jornadas remotas.
 - [ ] Homologar cenário sintético com 30 participantes, 380 jogos e 11.400 palpites, comparando históricos e agregados com referência independente. Incluir fronteiras 999/1.000/1.001, falha de página intermediária, alterações entre páginas e troca de liga; resultados incompletos devem ser rejeitados.
-- [ ] Simular pelo menos 34 jogos no conjunto de progresso ADM, histórico de designações acima de 1.000 e múltiplos aparelhos nos dois controles de notificações; conferir contagens, desempenho e processamento de todos os lotes sem disparos reais.
-- [ ] Testar reinicialização de notificações para 2027: nenhuma retomada de trabalhos de 2026, nova adesão, ativação/baseline corretas, ausência de resumo retroativo, duplicidade ou aviso ao ADM sobre seu próprio consolidado e pontuação do resumo coerente com o novo regulamento.
-- [ ] Registrar os critérios CA01–CA14 abaixo, resultados e pendências; corrigir impedimentos antes do corte.
+- [ ] Integrar ao ensaio a evidência já existente de 34 jogos no progresso ADM; completar histórico de designações acima de 1.000 e múltiplos aparelhos nos controles de notificações. Conferir contagens, desempenho e todos os lotes sem disparos reais.
+- [ ] Concluir validação operacional dos lembretes e consolidados automáticos na primeira rodada. Reinicialização dos controles e negativas foram ensaiadas; corte sem filas antigas e nova adesão/recebimento individual foram confirmados. Isso não valida lembrete/resumo automático com partidas reais.
+- [ ] Registrar os critérios CA01–CA14 abaixo, resultados e pendências; acompanhar pendências posteriores ao corte já executado.
 
 Portão: ensaio aprovado pelo responsável, restauração comprovada e nenhuma pendência impeditiva.
+
+### Validação de volume — cobertura e lacunas
+
+CA13 continua **parcial**. A existência de testes e evidências de um componente não fecha a jornada completa. Esta consolidação apenas localizou a cobertura abaixo: não executou testes funcionais/SQL nem mediu produção.
+
+| Frente | Cobertura localizada | Evidência ainda necessária para o próximo plano |
+| --- | --- | --- |
+| Progresso ADM | [v6.61.6](../releases/v6.61.6-progresso-adm-paginado.md) e [teste](../../scripts/test-admin-pick-progress.mjs): 34 × 30 = 1.020, 11.400 registros, páginas de 500, fronteiras, falhas e recuperação; prévia local documentada. | Reutilizar esses resultados e integrá-los à referência única do campeonato sintético, sem repetir a correção já entregue. Não equivalem a latência de produção. |
+| Histórico, estatísticas e rankings | Leitura paginada em [league-public-picks](../../js/league-public-picks.js) e testes de completude existentes. | Exercitar 30 × 380 na jornada integrada com referência independente, troca de liga, página intermediária falha/alterada e totais completos; identificar o que já está comprovado antes de escrever testes novos. |
+| Pontuação e checkpoints | [v6.62.0, P04](../releases/v6.62.0-pontuacao-por-temporada.md#fase-3--critérios-e-evidências) registra execução SQL de 30 participantes, 380 jogos e 11.400 palpites, com invertidos distintos em 2026/2027; [script](../../scripts/test-season-scoring-checkpoints.mjs). | Reutilizar a evidência já registrada e ampliar a comparação integrada além desse cenário homogêneo; não repetir essa validação como se estivesse inédita nem dar CA13 integral como encerrado. |
+| Designações e cadastros | Plano identifica RPCs/listagens com risco de truncamento histórico; 30 ativos não limita o histórico. | Medir acima de 1.000 designações/solicitações e comprovar completude ou falha explícita. Uma correção de código eventualmente necessária terá escopo próprio. |
+| Controles de notificações | Paginação de 500 e testes de acompanhamento/consolidados existentes; envio individual real homologado para ADM/comum. | Validar histórico volumoso, filtros, múltiplos aparelhos, lotes e tempos com transporte simulado; envio individual real não prova completude de todo o histórico. |
+| Ensaio integrado | [Procedimentos isolados](../../supabase/operations/README.md) e referência restaurada de 2026 preservados. | Definir conjunto fictício único, resultados esperados independentes, métricas, falhas, limites e evidências em ambiente isolado. Não inserir jogos de teste nem 30 contas fictícias em produção. |
+
+Próxima entrega: analisar esses testes e apresentar plano específico para a validação integrada, incluindo eventual necessidade de correção. Banco/API de produção, notificações reais e novo teste com dados privados ficam fora desta entrega documental.
 
 ## Fase 7 — Encerrar 2026 e preparar a abertura
 
 - [x] Responsável confirmou em 04/12 que o campeonato e o bolão de 2026 terminaram, o vencedor está definido e todos foram comunicados. A conferência técnica final de integridade/ocorrências integra o roteiro de corte; esta confirmação não substitui essa conferência.
 - [x] Resultados e rankings finais das cinco ligas conferidos em cópia restaurada, relatórios emitidos e confirmados pelo responsável em 03/12. Atualizar/verificar o pacote no backup final do corte.
 - [ ] Confirmar cobertura esportiva e dados disponíveis para 2027, sem exigir tabela completa para abrir cadastros homologados.
-- [ ] Combinar data, duração prevista e comunicação da manutenção; informar novo cadastro, regulamento, endereço e ativação de notificações.
-- [ ] Aprovar checklist de prontidão, custos eventuais e roteiro de corte antes de qualquer operação de limpeza.
+- [x] Janela e ações do corte autorizadas, comunicação de despedida enviada pelo responsável e operações de 04/12 concluídas. Convites posteriores usam o endereço novo e cadastro próprio.
+- [x] Revisar ensaio e autorizar especificamente a execução do corte antes da limpeza. Limitações remanescentes não podem ser encerradas por esta marcação histórica.
 
 ## Fase 8 — Executar o corte especificamente autorizado
 
-- [ ] Confirmar autorização, ambiente e versão dos procedimentos; iniciar manutenção e interromper escritas, inclusive tarefas em andamento.
-- [ ] Gerar backup final e relatórios; verificar integridade e recuperação prevista antes de prosseguir.
-- [ ] Conferir alvos e contagens; executar somente o tratamento aprovado para cada conjunto, preservando estrutura e histórico de migrações.
-- [ ] Inicializar 2027, configurações, único administrador e Standard; conferir ausência de autorizações e vínculos antigos.
-- [ ] Aplicar a versão compatível e configurações na ordem ensaiada; carregar jogos oficiais disponíveis sem resíduos de 2026.
-- [ ] Conferir login, cadastro, permissões, calendário, caches, sincronização, diagnóstico e prontidão da recuperação.
-- [ ] Reativar serviços gradualmente; liberar após conferência e aprovação operacional, aplicando recuperação se houver falha impeditiva.
+- [x] Confirmar autorização, ambiente e versão dos procedimentos; iniciar manutenção e interromper escritas, inclusive tarefas em andamento.
+- [x] Gerar backup final e relatórios; verificar integridade e recuperação prevista antes de prosseguir.
+- [x] Conferir alvos e contagens; executar somente o tratamento aprovado para cada conjunto, preservando estrutura e histórico de migrações.
+- [x] Inicializar 2027, configurações, único administrador e Standard; conferir ausência de autorizações e vínculos antigos.
+- [x] Publicar versão compatível sob bloqueios e liberar acesso após o prazo de tokens e autorização de homologação. Publicações posteriores até v6.67.1 conferidas.
+- [ ] Carregar e conferir os jogos oficiais de 2027 quando disponíveis, com temporada, clubes, rodadas e horários validados.
+- [ ] Completar a matriz operacional: login Google, cadastro pendente, aprovação, perfil, ADM/comum e Standard já homologados. Calendário/diagnóstico com dados reais, iPhone e rotina de backup de 2027 permanecem pendentes nos respectivos recortes.
+- [x] Liberar Data API e Google para homologação e manter cadastros abertos por autorização explícita. O responsável dispensou mudança do cron e aceitou consultas automáticas; push automático permanece sem reativação neste recorte. Não representa autorização para importar ou enviar avisos novos.
 
 ## Fase 9 — Acompanhar a abertura e a primeira rodada
 
-- [ ] Abrir cadastros com antecedência para aprovação e suporte; informar eventual calendário incompleto.
+- [x] Abrir cadastros; responsável determinou mantê-los abertos. Jornada de uma convidada comum concluída, sem privilégios administrativos. Calendário oficial permanece pendente.
 - [ ] Acompanhar limite de 30, associação à Standard, novo consentimento push e ausência de acesso administrativo indevido.
 - [ ] Monitorar integração, cota, horários, erros e ausência de comunicações para inscrições antigas.
 - [ ] Conferir primeiro fechamento real, resultados, aplicação da nova regra, rankings e estatísticas.
@@ -238,10 +270,10 @@ As futuras entregas podem envolver `js/config.js`, `js/app.js`, contexto de liga
 ## Pendências obrigatórias antes do corte
 
 - [ ] Conferir acesso, retenção, integridade e sincronização do backup no destino único aprovado do OneDrive.
-- [x] Confirmar controle do endereço permanente e definir abordagem: dois projetos na mesma conta; nome desejado ocupado pelo projeto descartável. Liberar esse nome e renomear a produção atual, sem preservar o endereço de 2026. Preparação e operação seguem pendentes na Fase 12.
-- [ ] Definir data e duração da manutenção após o encerramento de 2026.
-- [ ] Concluir inventário, planos técnicos, restauração, ensaio e evidências de prontidão.
-- [ ] Obter autorizações específicas de execução e publicação. A aprovação do regulamento de 2027 não autoriza alterar 2026 ou apagar dados atuais.
+- [x] Confirmar controle do endereço permanente e definir abordagem: dois projetos na mesma conta; nome desejado ocupado pelo projeto descartável. Liberar esse nome e renomear a produção atual, sem preservar o endereço de 2026. Operação concluída; contrato histórico preservado na Fase 12.
+- [x] Janela de manutenção e corte executados em 04/12, conforme consolidação e roteiro.
+- [x] Inventário, planos técnicos, restauração e ensaio concluídos nos recortes registrados; limitações de recuperação externa e homologação futura permanecem abertas.
+- [x] Autorizações específicas obtidas para as operações já executadas. A aprovação do regulamento de 2027 não autoriza alterar 2026 ou apagar dados atuais.
 
 ## Fase 11 — Análise da integração esportiva para 2027
 
@@ -297,7 +329,7 @@ Análise publicada pelo PR #299, merge `5749847626745de8e2dc374f547c324e890bdc3c
 
 Alterados somente este plano, `ROADMAP.md`, `VERSION.md` e a nota v6.63.0, para registrar análise e publicação confirmada do PR #298. Número de versão mantido; nenhuma alteração em código, banco, configuração, segredos, Auth, escudos ou ambiente publicado. Anexos pessoais preservados. O título inicial do changelog e o status da DEC-2026-073 ainda refletem revisão; sua conciliação fica para a próxima entrega documental autorizada que inclua esses arquivos, sem alterar a evidência de publicação registrada aqui.
 
-Disponibilidade atual e cota da API não foram reconsultadas; não há compromisso de data do fornecedor nem confirmação de clubes de 2027 nesta etapa. Identidade visual, endereço, OAuth/PWA, caches do navegador, nova adesão push, corte e recuperação completos continuam com escopos próprios. Nenhum commit, push ou PR autorizado por esta aprovação documental. O próximo portão é revisar e aprovar o recorte da primeira implementação funcional, com os arquivos e critérios finais.
+**Registro histórico da proposta, anterior às entregas consolidadas em 08/12:** disponibilidade e cota da API não foram reconsultadas; não há compromisso de data do fornecedor nem confirmação de clubes de 2027 nesta etapa. Identidade visual, endereço, OAuth/PWA, caches do navegador, nova adesão push, corte e recuperação completos continuam com escopos próprios. Nenhum commit, push ou PR autorizado por esta aprovação documental. O próximo portão é revisar e aprovar o recorte da primeira implementação funcional, com os arquivos e critérios finais.
 
 ## Fase 12 — Transição simplificada para o endereço permanente
 
@@ -358,7 +390,7 @@ Não há prazo para manter links com 2026: eles podem deixar de funcionar na ren
 | U06 — Recuperação e dados | Ensaio aprovado, backup final verificado e recuperação compatível. Falha em obter o nome ou em login interrompe a liberação; não presumir que renomear de volta será possível. Dados novos nunca sobrescritos por restauração automática de 2026. |
 | U07 — Publicação e liberação | Escopo funcional revisado, check/testes/Netlify Dev e configurações conferidos; autorização específica para a janela, operações remotas, limpeza, publicação e liberação. Sem custo adicional não aprovado. |
 
-### Interrupção e próximos portões
+### Interrupção e próximos portões — contrato histórico
 
 Falta de controle das escritas, backup final verificável, ensaio, identidade administrativa, nome pretendido, login ou versão compatível impede prosseguir para limpeza/liberação. Encerramento do campeonato remove a necessidade de preservar acesso à campanha antiga; não remove os critérios de integridade e recuperação. Após novos cadastros/palpites, qualquer recuperação deve preservá-los e ter procedimento próprio. Não usar a tentativa antiga como rollback do app atual.
 

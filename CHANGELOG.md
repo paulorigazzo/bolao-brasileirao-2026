@@ -1,6 +1,7 @@
 # v6.67.1 — Título sem calendário
 
-- Candidata local: Tela de Jogos mostra “Aguardando calendário” quando não há partidas carregadas, em vez de “Rodada 0”. Com calendário, mantém o número da rodada selecionada, mesmo quando aquela rodada não possui partidas.
+- Publicação confirmada pelo PR #309, merge `e26337a455743f1ba19eee37d4f352d83be7661d`; HTML e JavaScript de produção conferidos. Em 08/12, plano, roteiro e registros de publicação foram consolidados sem mudança de versão ou código; [situação atual e pendências](docs/process/PREPARACAO_TEMPORADA_2027.md#consolidação--08122026).
+- Tela de Jogos mostra “Aguardando calendário” quando não há partidas carregadas, em vez de “Rodada 0”. Com calendário, mantém o número da rodada selecionada, mesmo quando aquela rodada não possui partidas.
 - Sem mudança de navegação, dados, pontuação, fechamento ou integração esportiva. [Escopo e validação](docs/releases/v6.67.1-aguardando-calendario.md).
 
 # v6.67.0 — Notificação individual pela ADM

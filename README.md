@@ -4,7 +4,7 @@ Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login G
 
 ## Estado atual
 
-- Versão funcional: `v6.67.1` — candidata local: título “Aguardando calendário” na Tela de Jogos sem partidas. Produção de entrada v6.67.0 publicada, com envio individual de notificações homologado. [Escopo e validação](docs/releases/v6.67.1-aguardando-calendario.md).
+- Versão funcional: `v6.67.1` publicada pelo PR #309. Temporada 2027 inicializada, cadastros abertos, acessos administrativo/comum e envio individual de notificações homologados. Calendário oficial e validação integral de volume pendentes. [Estado consolidado em 08/12](docs/process/PREPARACAO_TEMPORADA_2027.md#consolidação--08122026).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.
