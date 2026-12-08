@@ -142,6 +142,7 @@ for(const fail of [false,true]){
  const notices=[];
  const context={state:{user:{id:"admin"},adminPickProgress:[{old:true}]},COMPETITIVE_READ_MODE:"leagues",GAME_GOAL_EVENTS_PREVIEW:false,
   adminRoundGameIds,loadAdminPickProgress,loadSeasonContext,leaguesForSeason,Date,console:{warn(){}},gameStatusDisplay:()=>({key:"scheduled"}),
+  loadAuthorizedParticipants:async()=>({data:[],error:null}),loadLeagueAssignments:async()=>({data:[],error:null}),
   currentRoundNumber:()=>38,legacyPendingRounds:()=>Array.from({length:37},(_,i)=>i+1),
   isAdminUser:()=>true,loadAdminCommunicationStatus:async()=>[],showMatchDetailsStatus(){},chooseActiveLeague:()=>null,
   applySeasonPresentation(){},document:{},loadPickDrafts(){},browserStorage:()=>null,localStorage:{},locked:()=>false,message:(text,error)=>notices.push({text,error})};

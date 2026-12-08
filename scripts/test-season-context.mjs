@@ -30,6 +30,7 @@ const runtime={state:{user:{id:'member'}},loadSeasonContext,leaguesForSeason,cho
   COMPETITIVE_READ_MODE:'leagues',GAME_GOAL_EVENTS_PREVIEW:false,
   currentRoundNumber:()=>1,legacyPendingRounds:()=>[],adminRoundGameIds:()=>[],Date,
   isAdminUser:()=>false,loadAdminPickProgress:async()=>({data:[],error:null}),
+  loadAuthorizedParticipants:async()=>({data:[],error:null}),loadLeagueAssignments:async()=>({data:[],error:null}),
   loadAdminCommunicationStatus:async()=>null,showMatchDetailsStatus(){},renderSyncStatus(){},
   loadLeagueContext:async league=>{runtime.state.activeLeague=league;},
   localStorage:{getItem:()=>previousLeague.liga_id},browserStorage:()=>({getItem:()=>previousLeague.liga_id}),

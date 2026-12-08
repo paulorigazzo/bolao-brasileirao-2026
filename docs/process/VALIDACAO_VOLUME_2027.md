@@ -1,5 +1,7 @@
 # Validação integrada de volume — preparação de 2027
 
+**Atualização de 08/12, posterior ao PR #311:** A01 foi corrigida e validada localmente na [candidata v6.67.2](../releases/v6.67.2-listagens-administrativas-paginadas.md). O teste completo JavaScript foi repetido e os nove critérios passaram; V06 lê 1.001/1.140 integralmente nas duas fontes. Publicação ainda pendente. As fases abaixo preservam a reprodução, tempos e limites da execução original, cuja saída era 1; na candidata corrigida a suíte retorna 0. O teste direcionado das listagens agora integra `npm run check`, enquanto o teste completo de volume e os scripts SQL continuam opt-in.
+
 ## Fase 1 — Contrato e isolamento
 
 Execução autorizada em 08/12/2026, branch `feature/validacao-volume-2027`, base `e98b5c15af834f6c4fd8426724c4572472b2eb44`. Escopo: validar o teste completo proposto, com dados fictícios, e registrar falhas sem corrigir comportamentos do app. Risco alto pelo alcance de pontuação, dados e processadores verificados; execução exclusivamente local. Sem autorização de publicação nesta etapa.

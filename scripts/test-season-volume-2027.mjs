@@ -6,6 +6,8 @@ import { createClient } from '@supabase/supabase-js';
 import { seasonVolumeFixture, pagedFixture } from './fixtures/season-volume-2027.mjs';
 import { loadLeaguePublicPicks } from '../js/league-public-picks.js';
 import { loadAdminPickProgress } from '../js/admin-pick-progress.js';
+import { loadAuthorizedParticipants, loadLeagueAssignments } from '../js/admin-participant-data.js';
+import { administrativeRows, administrativeClient } from './fixtures/admin-participant-data.mjs';
 import { createLeagueRequestGate } from '../js/league-context.js';
 import { analyzeRankingHistory, classifyStatisticsGames, analyzeRoundPerformance, analyzeAdvancedStatistics } from '../js/statistics-engine.js';
 import { buildFriendlyRankingsModel } from '../js/friendly-rankings-engine.js';
@@ -125,18 +127,20 @@ await check('V06 designation/registration completeness at 999/1000/1001/1140 (re
   assert.ok(start>0&&end>start);
   const incomplete=[];
   for(const count of [999,1000,1001,1140]){
-    const rows=Array.from({length:count},(_,i)=>({participante_autorizado_id:`synthetic-${i}`,estado:'aplicada'}));
-    const warnings=[], calls=[];
-    const sb={from(name){return {select(){return this;},eq(){return this;},order(){return this;},then(resolve){
-      return Promise.resolve({data:name==='participantes_autorizados'?rows.slice(0,1000):[],error:null}).then(resolve);}};},
-      rpc(name){calls.push(name);return Promise.resolve({data:name==='listar_designacoes_participantes'?rows.slice(0,1000):name==='obter_limite_participantes_ativos'?30:[],error:null});}};
+    const fixture=administrativeClient(administrativeRows(count)),warnings=[];
+    const sb={from(name){if(name==='participantes_autorizados')return fixture.client.from(name);
+      return {select(){return this;},eq(){return this;},order(){return this;},then(resolve){return Promise.resolve({data:[],error:null}).then(resolve);}};},
+      rpc(name,...args){if(name==='listar_designacoes_participantes')return fixture.client.rpc(name,...args);
+        return Promise.resolve({data:name==='obter_limite_participantes_ativos'?30:[],error:null});}};
     const ctx=vm.createContext({sb,state:{user:{id:'synthetic-admin'}},document:{},loadSeasonContext:async()=>({ano:2027,temporada_id:'synthetic'}),
       applySeasonPresentation(){},loadPickDrafts(){},currentRoundNumber:()=>1,legacyPendingRounds:()=>[],adminRoundGameIds:()=>[],isAdminUser:()=>true,
-      loadAdminPickProgress:async()=>({data:[],error:null}),loadAdminCommunicationStatus:async()=>({}),showMatchDetailsStatus(){},leaguesForSeason:x=>x,
+      loadAdminPickProgress:async()=>({data:[],error:null}),loadAuthorizedParticipants,loadLeagueAssignments,
+      loadAdminCommunicationStatus:async()=>({}),showMatchDetailsStatus(){},leaguesForSeason:x=>x,
       GAME_GOAL_EVENTS_PREVIEW:false,chooseActiveLeague:()=>({liga_id:'synthetic-standard'}),COMPETITIVE_READ_MODE:'league',
       loadLeagueContext:async()=>true,renderSyncStatus(){},browserStorage:()=>({}),console:{warn:(...x)=>warnings.push(x)},startupMatchDetails:null});
     assert.equal(await vm.runInContext(source.slice(start,end)+';loadData({deferMatchDetails:true})',ctx),true);
-    assert.equal(calls.filter(x=>x==='listar_designacoes_participantes').length,1);
+    assert.equal(fixture.calls.filter(x=>x.source==='assignments').length,Math.ceil(count/500));
+    assert.equal(ctx.state.adminParticipantDataAvailable,true);
     if(ctx.state.leagueAssignments.length!==count||ctx.state.authorizedParticipants.length!==count)
       incomplete.push({expected:count,designations:ctx.state.leagueAssignments.length,registrations:ctx.state.authorizedParticipants.length,warnings:warnings.length});
   }

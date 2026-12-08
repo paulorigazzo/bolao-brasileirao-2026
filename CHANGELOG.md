@@ -1,3 +1,9 @@
+# v6.67.2 — Listagens administrativas paginadas
+
+- Candidata local: cadastros e designações lidos integralmente em páginas de 500, com total conferido, ordem estável e rejeição de respostas incompletas ou duplicadas.
+- Gestão de participantes mostra indisponibilidade quando a consulta não pode ser concluída, sem apresentar amostra ou contagem parcial como completa.
+- Corrige A01 do ensaio de volume; sem banco, políticas, dependências ou alteração do limite da API. [Escopo e evidências](docs/releases/v6.67.2-listagens-administrativas-paginadas.md).
+
 # v6.67.1 — Título sem calendário
 
 - Publicação confirmada pelo PR #309, merge `e26337a455743f1ba19eee37d4f352d83be7661d`; HTML e JavaScript de produção conferidos. Em 08/12, plano, roteiro e registros de publicação foram consolidados sem mudança de versão ou código; [situação atual e pendências](docs/process/PREPARACAO_TEMPORADA_2027.md#consolidação--08122026).
