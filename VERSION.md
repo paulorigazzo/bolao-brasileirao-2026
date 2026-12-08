@@ -1,6 +1,6 @@
-6.67.1
+6.67.2
 
-Publicada: v6.67.1, PR #309 integrado e produção conferida. Sem jogos carregados, a Tela de Jogos mostra “Aguardando calendário”. Consolidação documental de 08/12/2026: corte, cadastros, acesso administrativo/comum e envio individual de notificações homologados. Calendário oficial e validação integral de volume continuam pendentes; esta atualização não altera a versão do app.
+Candidata local: cadastros e designações administrativas com paginação e conferência de completude acima de 1.000 registros. Produção de entrada v6.67.1. Sem mudança de banco, permissões ou limite da API.
 
-- Escopo: [nota da versão](docs/releases/v6.67.1-aguardando-calendario.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.2-listagens-administrativas-paginadas.md)
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

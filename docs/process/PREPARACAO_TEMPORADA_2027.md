@@ -204,6 +204,8 @@ CA13 continua **parcial**. A existência de testes e evidências de um component
 
 Atualização da matriz acima: os cenários integrados de históricos/estatísticas/rankings, fronteiras, negativas, notificações e lotes já foram executados no teste isolado de 08/12; a coluna de evidência necessária preserva o planejamento anterior, com resultados discriminados no relatório vinculado. A lacuna confirmada agora é a completude de designações e cadastro administrativo acima de 1.000. Tempos são locais, sem medição de produção. Próxima entrega: propor correção específica de A01 e repetir os critérios afetados, sem repetir o corte ou inserir dados fictícios em produção.
 
+Atualização posterior de 08/12: correção específica de A01 implementada e validada na [candidata v6.67.2](../releases/v6.67.2-listagens-administrativas-paginadas.md), ainda não publicada. Duas listagens paginadas completas, negativas e recuperação aprovadas; teste completo de volume repetido, nove critérios JavaScript aprovados. O componente do CA13 que falhava está validado localmente, sem antecipar publicação, capacidade remota ou homologação da primeira rodada. Não há nova pendência de implementação para o mesmo defeito enquanto a candidata aguarda revisão.
+
 ## Fase 7 — Encerrar 2026 e preparar a abertura
 
 - [x] Responsável confirmou em 04/12 que o campeonato e o bolão de 2026 terminaram, o vencedor está definido e todos foram comunicados. A conferência técnica final de integridade/ocorrências integra o roteiro de corte; esta confirmação não substitui essa conferência.

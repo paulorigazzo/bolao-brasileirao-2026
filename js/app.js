@@ -2,6 +2,7 @@ import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./sea
 import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue, writeStoredValue } from "./season-storage.js";
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
+import { loadAuthorizedParticipants, loadLeagueAssignments } from "./admin-participant-data.js";
 import { createAdminNotificationsController } from "./admin-notifications.js";
 import { createIndividualPushController } from "./individual-push.js";
 import { buildHomeV2Model, buildHomeV2PersonalContext, buildHomeV2LeagueHighlights, buildHomeV2RoundLeader, buildHomeV2RoundRecord } from "./home-v2.js";
@@ -42,7 +43,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.1";
+const APP_VERSION = "6.67.2";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -1148,10 +1149,10 @@ async function loadData({deferMatchDetails=false}={}){
     gameIds.length ? sb.from("palpites").select("*").eq("user_id",state.user.id).in("id_jogo",gameIds) : Promise.resolve({data:[],error:null}),
     sb.rpc("listar_minhas_ligas"),
     loadAdminPickProgress({supabase:sb,isAdmin:isAdminUser(),gameIds:adminGameIds}),
-    sb.from("participantes_autorizados").select("id,nome,email,celular,time_favorito,ativo,administrador,status,solicitado_em,aprovado_em,criado_em,atualizado_em").order("nome"),
+    loadAuthorizedParticipants({supabase:sb}),
     isAdminUser() ? sb.rpc("obter_limite_participantes_ativos") : Promise.resolve({data:10,error:null}),
     isAdminUser() ? sb.rpc("sou_gestor_central_ligas") : Promise.resolve({data:false,error:null}),
-    isAdminUser() ? sb.rpc("listar_designacoes_participantes") : Promise.resolve({data:[],error:null}),
+    loadLeagueAssignments({supabase:sb,isAdmin:isAdminUser()}),
     isAdminUser() ? sb.rpc("listar_situacao_participantes_ligas") : Promise.resolve({data:[],error:null}),
     loadAdminCommunicationStatus().then(data=>({data,error:null})).catch(error=>({data:null,error}))
   ]);
@@ -1163,6 +1164,7 @@ async function loadData({deferMatchDetails=false}={}){
   if(participantLimitErr) console.warn("O limite configurável de participantes não pôde ser carregado.",participantLimitErr);
   if(leagueManagerErr) console.warn("A gestão central de ligas não pôde ser confirmada.",leagueManagerErr);
   if(leagueAssignmentsErr) console.warn("As designações pendentes não puderam ser carregadas.",leagueAssignmentsErr);
+  state.adminParticipantDataAvailable=!authorizedErr&&!leagueAssignmentsErr;
   if(participantSituationsErr) console.warn("As situações de ligas dos participantes não puderam ser carregadas.",participantSituationsErr);
   if(communicationResult.error) console.warn("O status de comunicação dos participantes não pôde ser carregado.",communicationResult.error);
   startupMatchDetails=deferMatchDetails?{userId:state.user.id,request:null}:null;
@@ -4751,6 +4753,14 @@ async function saveParticipantLimit(event){
 
 function renderAdminParticipants(){
   if(!isAdminUser() || !$("adminParticipantsList")) return;
+  if(state.adminParticipantDataAvailable===false){
+    $("adminParticipantsCount").textContent="Participantes indisponíveis";
+    show("adminPendingRequestsBadge",false);
+    if($("adminParticipantLimitStatus")) $("adminParticipantLimitStatus").textContent="Contagem de participantes indisponível";
+    if($("adminCommunicationSummary")) $("adminCommunicationSummary").textContent="Dados dos participantes indisponíveis";
+    setAdminContent($("adminParticipantsList"),'<p class="muted-note" role="status">Não foi possível carregar a lista completa de participantes e designações. Atualize os dados na ADM e tente novamente.</p>');
+    return;
+  }
   const items=[...(state.authorizedParticipants||[])];
   const approved=items.filter(item=>(!item.status || item.status==="approved") && item.ativo!==false).length;
   const pending=items.filter(item=>item.status==="pending").length;
