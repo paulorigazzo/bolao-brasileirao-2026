@@ -394,3 +394,41 @@ As sete novas versões abaixo foram aprovadas e publicadas na Central no commit 
 - Publicação confirmada na [Central do Participante](https://bolaorigazzo2026.netlify.app/central/) em 28/10/2026, às 14h20 (Brasília): deploy `6ae22ec3216c7a7350dc1944`, contexto production e estado ready, associado ao commit `42b176a68a217f06972500bc4de44f16c3095c10`.
 - Os sete MP4 em produção retornaram HTTP 200 e SHA-256 idêntico ao dos arquivos aprovados. HTML, JavaScript, catálogo e guias coincidem com o commit publicado. Reprodução parcial conferida com HTTP 206.
 - Divulgação via WhatsApp permanece não programada; a publicação não representa envio aos grupos. O app, banco e disparos não foram alterados.
+
+## Fase 4 — Revisão para a pré-temporada de 2027
+
+Revisão de 11/12/2026, na branch `feature/preparacao-pre-api-2027`. Este registro não altera as evidências de publicação de 2026 e não autoriza divulgação.
+
+A Central recebeu orientações escritas sobre novo cadastro com Google, aprovação manual, Liga Standard inicial, calendário ainda pendente e nova adesão às notificações por aparelho. As ações de cadastro usam `https://bolaorigazzo.netlify.app/?cadastro=1`. Os avisos automáticos dependem de liberação da administração; mensagens individuais já podem ser usadas conforme a funcionalidade homologada anteriormente.
+
+### Inventário e decisão sobre os vídeos existentes
+
+| Material | Decisão para 2027 |
+| --- | --- |
+| Palpites | Preservar demonstração do prazo e salvamento; resultados e telas são exemplos de 2026. |
+| Ligas | Preservar como demonstração histórica; a orientação escrita esclarece que começaremos apenas com a Standard. |
+| Ranking | Preservar caminhos e distinção entre classificação oficial e provisória; pontos antigos não migram para 2027. |
+| Destaques | Preservar demonstração; conteúdo esportivo depende de rodadas disponíveis. |
+| Disputas Paralelas | Preservar demonstração histórica e requisitos de elegibilidade escritos. |
+| Estatísticas | Preservar como exemplo de leitura, sem sugerir resultados atuais. |
+| Meu Time | Preservar caminhos; clubes e desempenho exibidos são históricos. |
+| Campanha | Preservar navegação; dados de 2027 dependem da disponibilidade oficial. |
+| Escalações | Preservar demonstração; disponibilidade depende da cobertura da partida. |
+| Instalar no Android | Preservar menus ilustrados, com aviso explícito de endereço antigo. O guia escrito aponta para o endereço permanente. |
+| Instalar no iPhone | Mesma decisão do Android; revisão do material não equivale a teste físico em iPhone. |
+| Notificações | Preservar demonstração com ressalva escrita: ativação por aparelho e liberação operacional dos automáticos em 2027. |
+| Apresentação do app | Preservar como apresentação histórica, incluindo as ligas exibidas como exemplos. |
+| Apresentação da Central | Preservar navegação como exemplo; layout e conteúdo escritos atuais prevalecem. |
+
+Foram conferidos metadados e amostras visuais dos 14 vídeos, com duração inferior a um minuto. A revisão visual não constitui auditoria integral da narração. Não houve edição dos MP4, imagens, capas ou dados históricos. Os avisos sobre capturas de 2026 se aplicam aos materiais existentes.
+
+Uma atualização futura das gravações poderá substituir telas com ano/endereço antigo e demonstrações de várias ligas, além de incluir o novo cadastro e a aprovação manual. Não é condição para o cadastro na pré-temporada: os guias atuais e o aviso histórico tratam essas diferenças. Produção de vídeos novos não integra esta entrega.
+
+[Rascunhos de convite](CONVITES_2027.md) preparados para revisão do responsável, sem envio. O [checklist de abertura](../process/ABERTURA_PRIMEIRA_RODADA_2027.md) trata das verificações operacionais futuras, sem antecipar a importação técnica.
+
+### Evidências desta revisão
+
+- Decodificação integral dos 14 MP4 aprovada com a ferramenta FFmpeg já disponível, sem recodificar ou sobrescrever mídia.
+- Central conferida em prévia local com `netlify dev`: apresentação em computador e viewport de celular, busca e expansão da dúvida de cadastro, link `?cadastro=1`, Histórico e guia escrito/visual de notificações.
+- Recursos de mídia existentes preservados; nenhuma nova homologação física de instalação ou recebimento em aparelhos foi executada.
+- Sintaxe JavaScript, contratos documentais e `npm run check` aprovados. O modo offline do Netlify CLI usou o servidor estático após indisponibilidade da consulta de extensões; Functions e integrações de produção não fizeram parte desse teste.

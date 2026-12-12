@@ -397,3 +397,32 @@ Não há prazo para manter links com 2026: eles podem deixar de funcionar na ren
 Falta de controle das escritas, backup final verificável, ensaio, identidade administrativa, nome pretendido, login ou versão compatível impede prosseguir para limpeza/liberação. Encerramento do campeonato remove a necessidade de preservar acesso à campanha antiga; não remove os critérios de integridade e recuperação. Após novos cadastros/palpites, qualquer recuperação deve preservá-los e ter procedimento próprio. Não usar a tentativa antiga como rollback do app atual.
 
 Esta entrega altera somente este plano, `ROADMAP.md` e `docs/ai/DECISION_LOG.md`. Sem mudança de código, versão, banco, Auth, configuração de hospedagem, nome de projeto ou acesso em produção. Anexos pessoais preservados fora da entrega. Validação documental: diff, consistência, links e verificações aplicáveis; sem teste visual por ausência de mudança de interface. A próxima entrega deve preparar o roteiro executável e seus pré-requisitos/ensaios com escopo e branch próprios, reutilizando as rotinas de inicialização já testadas. Commit, push, PR, merge, encerramento e execução operacional não estão incluídos nesta aprovação documental.
+
+## Fase 13 — Preparação independente dos dados oficiais de 2027
+
+Implementação autorizada em 11/12/2026, na branch `feature/preparacao-pre-api-2027`, a partir de `060fe855171001252fa0200cf03fbecac113ac49`. Escopo: backup inicial, Central, revisão de tutoriais, rascunhos de convite e checklist de abertura. Publicação depende de autorização própria. Sem nova versão do app, alteração de regras, estrutura do banco, autenticação ou configuração de hospedagem.
+
+### Backup inicial e política aprovada
+
+Foi exportado o banco canônico por snapshot consistente e somente de leitura, incluindo os schemas `public`, `private`, `auth`, `storage` e `supabase_migrations`. As 71 tabelas foram restauradas em banco novo, num container local exclusivo sem rede e sem portas publicadas. Contagens e resumos de conteúdo das 71 tabelas coincidiram; a comparação de estrutura, funções/privilégios, políticas, gatilhos, restrições e RLS passou. Não houve escrita em produção. O laboratório criado para este teste foi parado após a validação.
+
+O destino único aprovado é a pasta privada `Backup_2027`, no OneDrive do projeto, preservando `Backup_2026`. O pacote inclui dump, catálogo, resultados da restauração, papéis sem senhas, instruções e código rastreado do commit-base da v6.67.2. Alterações ainda não publicadas desta revisão da Central não integram o arquivo do código em produção. Os arquivos privados e dados pessoais permanecem fora do Git.
+
+A política é **somente um backup inicial neste momento** e, posteriormente, cópias pontuais antes de alterações grandes, em tarefas específicas. Não criar agendamento, retenção/exclusão automática ou segundo destino.
+
+Limites: a restauração validou o banco exportado em ambiente isolado; não é recuperação completa e independente da plataforma. Credenciais OAuth, senhas de papéis, variáveis de ambiente, arquivos externos do Storage e configuração integral de Supabase/Netlify não são exportados por esse dump. Conferência de sincronização no Windows não equivale a teste de download do OneDrive nem auditoria de compartilhamento.
+
+### Central e comunicação
+
+- Revisão dos textos e ações da Central para novo cadastro, aprovação manual, Standard inicial, calendário pendente e notificações por aparelho. Lembretes e resumos automáticos continuam condicionados à liberação administrativa.
+- Revisão dos tutoriais existentes com sinalização de exemplos de 2026, preservando mídias e Histórico. Ver [inventário e decisões](../product/PLANO_DIVULGACAO_PARTICIPANTES.md#fase-4--revisão-para-a-pré-temporada-de-2027).
+- [Convites preparados](../product/CONVITES_2027.md), sem envio nem promessa de calendário já disponível.
+- [Checklist de abertura e primeira rodada](ABERTURA_PRIMEIRA_RODADA_2027.md) para uso futuro, sem execução implícita.
+
+Fora deste escopo por decisão do responsável: teste físico em iPhone, teste de instalação antiga, checklist técnico da primeira importação e plano de incidentes/recuperação. A falta de dados oficiais continua impedindo a importação e a homologação esportiva real de 2027; esta entrega não cria dados artificiais no app.
+
+### Evidências de integridade e revisão
+
+Pacote inicial `banco-2027-2026-12-12T00-08-45-386Z` (nome em UTC; execução em 11/12/2026 no horário de Brasília): 14 arquivos, todos com estado `IN_SYNC` observado pela API Cloud Files do Windows após a conclusão. O manifesto SHA-256 foi recalculado sem divergências. A estrutura restaurada conferiu 778 colunas, 89 funções, 216 restrições, 19 políticas e 27 gatilhos. Evidências privadas permanecem junto ao pacote; o manifesto não inclui a si próprio.
+
+Validações da entrega: `npm run check`, sintaxe da Central, contratos documentais, decodificação dos 14 vídeos e revisão de navegação/layout em prévia local. Convites continuam como rascunhos, os itens futuros do checklist permanecem pendentes e nenhuma publicação foi executada nesta fase.
