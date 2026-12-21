@@ -1,12 +1,13 @@
 import {
   API_FOOTBALL_BRASILEIRAO_TEAM_IDS,
   apiFootballLocalCrestUrl,
+  apiFootballSeasonTeamIds,
   assessApiFootballCrestCoverage,
   inspectApiFootballCrest,
 } from "../../src/sports-data/api-football-local-crests.mjs";
 
-export async function probeApiFootballLocalCrests(origin, fetchImpl = fetch, teamIds = API_FOOTBALL_BRASILEIRAO_TEAM_IDS) {
-  const coverage = assessApiFootballCrestCoverage(teamIds);
+export async function probeApiFootballLocalCrests(origin, fetchImpl = fetch, teamIds = API_FOOTBALL_BRASILEIRAO_TEAM_IDS, year = 2026) {
+  const coverage = assessApiFootballCrestCoverage(teamIds, apiFootballSeasonTeamIds(year));
   if (!coverage.ok) return { ...coverage, failures: [{ errors: ["crest_coverage_invalid"], ...coverage }], results: [] };
   const results = await Promise.all(teamIds.map(async (teamId) => {
     const url = new URL(apiFootballLocalCrestUrl(teamId), origin);

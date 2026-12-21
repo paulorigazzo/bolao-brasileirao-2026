@@ -4,7 +4,7 @@ Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login G
 
 ## Estado atual
 
-- Versão funcional: `v6.67.2` — candidata local: listagens administrativas paginadas e conferidas acima de 1.000 registros. Produção de entrada v6.67.1; sem mudança de banco ou permissões. [Escopo e validação](docs/releases/v6.67.2-listagens-administrativas-paginadas.md).
+- Versão funcional: `v6.67.3` — Candidata local: preparação da carga inicial de 2027 e escudos por temporada. Produção de entrada v6.67.2. Carga real ainda não executada. [Escopo e validação](docs/releases/v6.67.3-carga-inicial-2027.md).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.

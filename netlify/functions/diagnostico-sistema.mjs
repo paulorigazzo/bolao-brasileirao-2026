@@ -1,3 +1,4 @@
+import { apiFootballSeasonTeamIds } from '../../src/sports-data/api-football-local-crests.mjs';
 import { loadServerSeasonContext, validSeasonSnapshot } from "./_season-context.mjs";
 import { jsonResponse, requireAdmin, methodNotAllowed, errorResponse } from "./_api-helpers.mjs";
 import { APP_VERSION, CACHE_FRESH_MS, CACHE_STALE_MS, MAX_API_CALLS_PER_SYNC, SCHEDULE_CHECK_MINUTES, MAINTENANCE_INTERVAL_MS } from "./_constants.mjs";
@@ -60,7 +61,7 @@ return async (request) => {
       countTable(supabase, "palpites"),
       countTable(supabase, "participantes_autorizados"),
       supabase.from("jogos").select("id_jogo,inicio,time_casa,time_fora,status").eq("temporada", seasonContext.year).gte("inicio", recentGamesAfter).lte("inicio", new Date().toISOString()),
-      probe(new URL(request.url).origin),
+      probe(new URL(request.url).origin, undefined, apiFootballSeasonTeamIds(seasonContext.year), seasonContext.year),
     ]);
 
     if (logsResult.error) throw new Error(`Logs: ${logsResult.error.message}`);
