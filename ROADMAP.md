@@ -4,7 +4,7 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.67.2` — candidata local: listagens administrativas paginadas e conferidas acima de 1.000 registros. Produção de entrada v6.67.1; sem mudança de banco ou permissões. [Escopo e validação](docs/releases/v6.67.2-listagens-administrativas-paginadas.md).
+- Versão funcional: `v6.67.3` — Candidata local: preparação da carga inicial de 2027 e escudos por temporada. Produção de entrada v6.67.2. Carga real ainda não executada. [Escopo e validação](docs/releases/v6.67.3-carga-inicial-2027.md).
 - ✅ Endereço permanente concluído: produção em `bolaorigazzo`, mesmo ID e banco; descartável renomeado/desativado. Sem obrigação de manter o endereço de 2026. [Operação](docs/releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas).
 - ✅ Temporada 2027 inicializada com apenas Standard, único administrador e limite 30. Login, solicitação pendente, aprovação e acesso de participante comum conferidos; cadastros abertos por decisão do responsável. [Estado operacional](docs/process/ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).

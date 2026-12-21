@@ -1,3 +1,9 @@
+# v6.67.3 — Preparação da carga inicial de 2027
+
+- Gerador offline de SQL transacional, validando 380 jogos, clubes e rodadas; carga em produção depende de revisão específica.
+- Catálogo e quatro escudos de 2027, com diagnóstico por temporada e preservação do catálogo de 2026.
+- [Escopo, evidências e limites](docs/releases/v6.67.3-carga-inicial-2027.md).
+
 # v6.67.2 — Listagens administrativas paginadas
 
 - Candidata local: cadastros e designações lidos integralmente em páginas de 500, com total conferido, ordem estável e rejeição de respostas incompletas ou duplicadas.

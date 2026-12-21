@@ -33,3 +33,10 @@ export function inspectApiFootballCrest(bytes, contentType = "image/png") {
   if (png && (width < 64 || height < 64)) errors.push("resolution_too_low");
   return { ok: errors.length === 0, bytes: buffer.length, width, height, errors };
 }
+
+export const API_FOOTBALL_TEAM_IDS_2027 = Object.freeze([118,121,124,126,127,128,130,131,133,134,135,136,142,147,152,154,794,1062,7834,7848]);
+export function apiFootballSeasonTeamIds(year) {
+  if (Number(year) === 2027) return API_FOOTBALL_TEAM_IDS_2027;
+  if (Number(year) === 2026) return API_FOOTBALL_BRASILEIRAO_TEAM_IDS;
+  throw new Error('unsupported_crest_season');
+}

@@ -2221,3 +2221,11 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 - Consequências: storage indisponível não autoriza buscar estados antigos; rascunhos ficam apenas em memória. Não limpar tokens, credenciais, armazenamento geral ou dados de outros aplicativos. Inscrição push antiga sem linha ativa no banco exige nova ação de ativação.
 - Limites: mantém origem, ícones, scope/start_url e worker sem cache offline. Publicação coordenada ao corte e homologação em aparelhos continuam necessárias.
 - Fonte: [contrato e evidências v6.66.0](../releases/v6.66.0-identidade-temporada-2027.md).
+
+## DEC-2026-079 — Carga inicial de 2027 e catálogo anual de clubes
+
+- Status: candidata v6.67.3, branch `feature/carga-inicial-2027`, sem operação de produção.
+- Decisão: gerar pacote offline e revisável, com IDs canônicos iniciais iguais aos IDs de fixture da API-Football; validar colisões históricas e temporada ativa dentro da transação. A sincronização existente permanece responsável apenas por atualizar jogos mapeados.
+- Segurança operacional: primeira carga exige temporada vazia; repetição com as mesmas identidades é sem alteração, preservando resultados, horários e palpites posteriores. Divergência ou temporada parcial interrompe a carga. Agendamentos entram provisórios e não são confirmados pela mera presença de data na API.
+- Clubes: catálogo e diagnóstico separados por temporada, preservando 2026. Os escudos adicionais de 2027 são locais e validados; o JPEG de Novorizontino servido com extensão PNG foi convertido sem alteração visual.
+- Limites: ensaio sintético não homologa o calendário real nem autoriza execução, publicação ou remoção posterior de jogos. [Contrato e evidências](../releases/v6.67.3-carga-inicial-2027.md).
