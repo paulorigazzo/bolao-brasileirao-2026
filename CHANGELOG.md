@@ -1,3 +1,9 @@
+# v6.67.4 — Segurança e desempenho do Supabase para 2027
+
+- Candidata local: corrigir autorização de perfil e reativação, restringir funções anônimas, consolidar leitura dos jogos e otimizar RLS e índices dos módulos ativos.
+- Migração transacional aplicada em produção e conciliada em 21/12/2026 após backup restaurado e conferido; dados preservados e `npm run check` completo aprovado. Publicação Git pendente.
+- [Escopo, evidências e limites](docs/releases/v6.67.4-seguranca-supabase-2027.md).
+
 # v6.67.3 — Preparação da carga inicial de 2027
 
 - Gerador offline de SQL transacional, validando 380 jogos, clubes e rodadas; carga em produção depende de revisão específica.

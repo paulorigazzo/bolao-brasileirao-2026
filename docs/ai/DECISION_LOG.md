@@ -2229,3 +2229,10 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 - Segurança operacional: primeira carga exige temporada vazia; repetição com as mesmas identidades é sem alteração, preservando resultados, horários e palpites posteriores. Divergência ou temporada parcial interrompe a carga. Agendamentos entram provisórios e não são confirmados pela mera presença de data na API.
 - Clubes: catálogo e diagnóstico separados por temporada, preservando 2026. Os escudos adicionais de 2027 são locais e validados; o JPEG de Novorizontino servido com extensão PNG foi convertido sem alteração visual.
 - Limites: ensaio sintético não homologa o calendário real nem autoriza execução, publicação ou remoção posterior de jogos. [Contrato e evidências](../releases/v6.67.3-carga-inicial-2027.md).
+
+## DEC-2026-080 — Avisos Supabase avaliados por acesso efetivo
+
+- Status: implementada na candidata v6.67.4; migração aplicada e conciliada em 21/12/2026, publicação Git pendente.
+- Decisão: restringir funções conforme o chamador e os controles internos, usando a autorização canônica para perfil e calendário; cadastro não reativa acesso desativado administrativamente. Preservar RPCs autenticadas necessárias, tabelas internas com negação padrão, índices de recuperação e módulos antigos sem carga.
+- Consequência: avisos intencionais podem permanecer; zero avisos não substitui testes negativos, isolamento e preservação de regras/dados. Não enfraquecer o portão de histórico de migrações para publicar uma migração pendente.
+- Limites: aplicação operacional autorizada separadamente após backup validado; sem alteração de provedor Auth, plano contratado, pg_net ou cron. [Contrato e evidências](../releases/v6.67.4-seguranca-supabase-2027.md).
