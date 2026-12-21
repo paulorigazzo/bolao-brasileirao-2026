@@ -1,6 +1,6 @@
 {
   "name": "bolao-br-2026",
-  "version": "6.67.3",
+  "version": "6.67.4",
   "private": true,
   "type": "module",
   "scripts": {
@@ -95,6 +95,7 @@
     "test:season-storage": "node --check js/season-storage.js && node scripts/test-season-storage.mjs",
     "test:individual-push": "node --check netlify/functions/enviar-notificacao-participante.mjs && node --check js/individual-push.js && node scripts/test-individual-push.mjs",
     "test:admin-participant-data": "node --check js/admin-participant-data.js && node scripts/test-admin-participant-data.mjs",
+    "test:supabase-hardening:sql": "node scripts/test-supabase-hardening-sql.mjs",
     "test:initial-season-2027": "node scripts/test-initial-season-2027.mjs"
   },
   "dependencies": {

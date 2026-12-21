@@ -4,7 +4,7 @@ Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login G
 
 ## Estado atual
 
-- Versão funcional: `v6.67.3` — Candidata local: preparação da carga inicial de 2027 e escudos por temporada. Produção de entrada v6.67.2. Carga real ainda não executada. [Escopo e validação](docs/releases/v6.67.3-carga-inicial-2027.md).
+- Versão funcional: `v6.67.4` — Candidata local: segurança e desempenho do Supabase para 2027; migração aplicada e conciliada em 21/12/2026. App em produção v6.67.3, com 380 jogos preservados; publicação Git da candidata pendente. [Escopo e validação](docs/releases/v6.67.4-seguranca-supabase-2027.md).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.
