@@ -1,3 +1,9 @@
+# v6.67.5 — Link de cadastro e convite para participantes
+
+- Candidata local: reconhecer o convite mesmo com caracteres invisíveis de formatação, preservando a aprovação administrativa.
+- Instruções curtas no cadastro e na espera; botão na ADM para copiar mensagem padrão com link de cadastro e Central do Participante.
+- Sem migração, alteração de provedores ou dados; [escopo e evidências](docs/releases/v6.67.5-link-cadastro-2027.md).
+
 # v6.67.4 — Segurança e desempenho do Supabase para 2027
 
 - Candidata local: corrigir autorização de perfil e reativação, restringir funções anônimas, consolidar leitura dos jogos e otimizar RLS e índices dos módulos ativos.

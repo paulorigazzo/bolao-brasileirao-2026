@@ -11,14 +11,14 @@
   <meta data-season-label="appName" property="og:title" content="Bolão Brasileirão 2027">
   <meta property="og:description" content="Palpites, ranking e emoção rodada a rodada.">
   <meta property="og:image" content="./assets/brand/jarvis-social.png?v=rigazzo-1">
-  <link rel="manifest" href="./manifest.webmanifest?v=6.67.4">
-  <link rel="stylesheet" href="./css/design-system.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/styles.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/home-v2.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/components.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/identity-premium.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/fan-theme.css?v=6.67.4">
-  <link rel="stylesheet" href="./css/admin-center.css?v=6.67.4">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.67.5">
+  <link rel="stylesheet" href="./css/design-system.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/styles.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/home-v2.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/components.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/identity-premium.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/fan-theme.css?v=6.67.5">
+  <link rel="stylesheet" href="./css/admin-center.css?v=6.67.5">
   <script type="module" src="./js/startup-intro.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 </head>
@@ -34,7 +34,7 @@
       <span class="brand-mark"><img src="./assets/brand/jarvis-approved.png?v=rigazzo-1" alt=""></span>
       <div>
         <h1 data-season-label="appName">Bolão Brasileirão 2027</h1>
-      <p class="brand-version"><span id="appVersion" class="version-pill">v6.67.4</span></p>
+      <p class="brand-version"><span id="appVersion" class="version-pill">v6.67.5</span></p>
         <p id="headerLeagueName" class="brand-league hidden" aria-live="polite"></p>
       </div>
     </div>
@@ -74,13 +74,13 @@
         <p>Registre seus placares, acompanhe os resultados e dispute a liderança rodada a rodada.</p>
         <div id="registrationInviteHint" class="registration-invite-hint hidden">
           <strong>Você recebeu um convite para participar.</strong>
-          <span>Preencha seus dados, confirme sua conta Google e aguarde a aprovação do administrador. As ligas serão definidas durante a aprovação.</span>
+          <span>Faça seu cadastro em três passos. Após a aprovação, volte ao app para registrar seus palpites.</span>
         </div>
         <form id="registrationForm" class="registration-form hidden" novalidate>
           <div class="registration-form-heading">
             <span class="eyebrow">SEU CADASTRO</span>
             <h3>Complete seu perfil</h3>
-            <ol class="registration-steps"><li>Informe seus dados.</li><li>Confirme sua conta Google.</li><li>Aguarde a aprovação e a inclusão nas ligas.</li></ol>
+            <ol class="registration-steps"><li>Preencha seu nome. Celular e time favorito são opcionais.</li><li>Toque em “Continuar com Google e enviar cadastro” e escolha sua conta.</li><li>Aguarde a aprovação do administrador.</li></ol>
           </div>
           <label>Nome de exibição
             <input id="registrationNameInput" type="text" maxlength="80" autocomplete="name" required aria-describedby="registrationNameError" placeholder="Como você quer aparecer no bolão">
@@ -479,6 +479,7 @@
               <span class="admin-quick-action-icon">🔗</span><span><strong>Copiar link do bolão</strong><small>Copiar endereço para compartilhar</small></span><i>›</i>
             </button>
             <button id="copyRegistrationLinkBtn" class="primary admin-add-participant" type="button">🔗 Copiar link de cadastro</button>
+            <button id="copyRegistrationInviteBtn" class="secondary admin-add-participant" type="button">📋 Copiar convite de cadastro</button>
             <button id="openParticipantManagerBtn" class="secondary admin-add-participant" type="button">➕ Adicionar manualmente</button>
           </div>
           <div id="adminParticipantsList" class="admin-participants-list"><p class="muted-note">Carregando participantes…</p></div>
@@ -939,13 +940,14 @@
   </div>
 
   <footer data-season-label="appName">Bolão Brasileirão 2027</footer>
-  <script>
-    if(new URLSearchParams(location.search).get("cadastro")==="1"){
+  <script type="module">
+    import { isRegistrationInvite } from "./js/registration-link.js";
+    if(isRegistrationInvite(location.search)){
       document.getElementById("registrationInviteHint")?.classList.remove("hidden");
       const heroButton=document.getElementById("heroLoginBtn");
       if(heroButton) heroButton.textContent="Entrar com Google e enviar cadastro";
     }
   </script>
-<script type="module" src="./js/app.js?v=6.67.4"></script>
+<script type="module" src="./js/app.js?v=6.67.5"></script>
 </body>
 </html>

@@ -2236,3 +2236,10 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 - Decisão: restringir funções conforme o chamador e os controles internos, usando a autorização canônica para perfil e calendário; cadastro não reativa acesso desativado administrativamente. Preservar RPCs autenticadas necessárias, tabelas internas com negação padrão, índices de recuperação e módulos antigos sem carga.
 - Consequência: avisos intencionais podem permanecer; zero avisos não substitui testes negativos, isolamento e preservação de regras/dados. Não enfraquecer o portão de histórico de migrações para publicar uma migração pendente.
 - Limites: aplicação operacional autorizada separadamente após backup validado; sem alteração de provedor Auth, plano contratado, pg_net ou cron. [Contrato e evidências](../releases/v6.67.4-seguranca-supabase-2027.md).
+
+## DEC-2026-081 — Convite de cadastro tolerante a formatação de compartilhamento
+
+- Status: implementação aprovada na candidata v6.67.5; publicação pendente.
+- Decisão: normalizar somente caracteres invisíveis de formatação e espaços externos do valor de cadastro; aceitar exclusivamente o valor 1 resultante, com interpretador único no HTML e no cliente. Não alterar autorização administrativa, provedores ou sessões.
+- Consequência: convite compartilhado em texto simples pela ADM, com links gerados e ano do contexto; operador escolhe o destinatário e envia pelo WhatsApp. A normalização não amplia os valores válidos de cadastro além de artefatos de formatação.
+- Limites: não elimina outras causas de falha de ativação nem cria inscrição silenciosa na entrada comum. [Contrato e evidências](../releases/v6.67.5-link-cadastro-2027.md).

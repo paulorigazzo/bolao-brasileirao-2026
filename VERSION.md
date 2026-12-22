@@ -1,5 +1,5 @@
-6.67.4
+6.67.5
 
-Candidata local: segurança e desempenho do Supabase para 2027; migração aplicada e conciliada em 21/12/2026. App em produção v6.67.3, com 380 jogos preservados; publicação Git da candidata pendente.
+Candidata local: link de cadastro tolerante a caracteres invisíveis, instruções simplificadas e convite copiável na ADM. Produção de entrada v6.67.4; sem nova operação de banco.
 
-- Escopo: [nota da candidata](docs/releases/v6.67.4-seguranca-supabase-2027.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.5-link-cadastro-2027.md)

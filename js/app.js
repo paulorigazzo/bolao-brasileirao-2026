@@ -1,4 +1,5 @@
 import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./season-presentation.js";
+import { isRegistrationInvite, buildRegistrationLink, buildRegistrationInvitation } from "./registration-link.js";
 import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue, writeStoredValue } from "./season-storage.js";
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
@@ -43,7 +44,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.4";
+const APP_VERSION = "6.67.5";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -517,8 +518,7 @@ function deadlineText(game){
 }
 
 function isRegistrationLink(){
-  const params=new URLSearchParams(location.search);
-  return params.get("cadastro")==="1" || readStoredValue("sessionStorage",REGISTRATION_INTENT_KEY)==="1";
+  return isRegistrationInvite(location.search) || readStoredValue("sessionStorage",REGISTRATION_INTENT_KEY)==="1";
 }
 
 function readRegistrationDraft(){
@@ -942,7 +942,7 @@ saveOwnProfile.busy=false;
 function renderMembershipStatus(){
   const status=state.membership?.status || "pending";
   const map={
-    pending:{icon:"⏳",title:"Cadastro aguardando aprovação",text:"Sua solicitação foi enviada ao administrador. Assim que for aprovada, você poderá acessar o bolão e registrar palpites."},
+    pending:{icon:"⏳",title:"Cadastro aguardando aprovação",text:"Cadastro enviado! Aguarde a aprovação do administrador. Para conferir se seu acesso foi liberado, toque em “Verificar aprovação agora”."},
     rejected:{icon:"🚫",title:"Solicitação não aprovada",text:"Seu pedido de participação foi analisado e não foi aprovado. Fale com o administrador caso precise de mais informações."},
     inactive:{icon:"🔒",title:"Acesso desativado",text:"Seu acesso ao bolão está temporariamente desativado. Seu histórico permanece preservado."}
   };
@@ -4966,14 +4966,30 @@ async function decideMembership(id,decision){
 }
 
 function registrationLink(){
-  const url=new URL(location.origin+location.pathname);
-  url.searchParams.set("cadastro","1");
-  return url.toString();
+  return buildRegistrationLink(location.origin+location.pathname);
 }
 async function copyRegistrationLink(){
   const link=registrationLink();
   await navigator.clipboard.writeText(link);
   message("Link de cadastro copiado.");
+}
+
+async function copyRegistrationInvite(){
+  if(!isAdminUser()) return;
+  const button=$("copyRegistrationInviteBtn");
+  if(button.disabled) return;
+  const restoreFocus=document.activeElement===button;
+  button.disabled=true;
+  try{
+    const text=buildRegistrationInvitation(location.origin+location.pathname,seasonLabels(state.seasonContext).appName);
+    await navigator.clipboard.writeText(text);
+    setAdminParticipantsFeedback("Convite copiado. Cole no WhatsApp e escolha para quem enviar.","success");
+  }catch(_error){
+    setAdminParticipantsFeedback("Não foi possível copiar o convite. Tente novamente.","error");
+  }finally{
+    button.disabled=false;
+    if(restoreFocus && document.activeElement===document.body) button.focus();
+  }
 }
 
 function configureSeasonApproval(checkboxId){
@@ -6625,6 +6641,7 @@ $("clearRegistrationTeamBtn")?.addEventListener("click",()=>{
   if($("registrationFormStatus")) $("registrationFormStatus").textContent="Você poderá escolher um time depois em Meu Perfil.";
 });
 $("copyRegistrationLinkBtn")?.addEventListener("click",copyRegistrationLink);
+$("copyRegistrationInviteBtn")?.addEventListener("click",copyRegistrationInvite);
 $("adminRefreshBtn").onclick=refreshAllAdminData;
 $("adminAttentionAction").onclick=handleAdminAction;
 $("adminPushReminderAction")?.addEventListener("click",sendAdminPushReminder);
