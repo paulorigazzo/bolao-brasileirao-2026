@@ -1,3 +1,4 @@
+import { isPreseasonStandings, PRESEASON_STANDINGS_LABEL } from "../js/preseason-presentation.js";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
@@ -48,7 +49,7 @@ const body=element();body.classList.owner=body;
 const state={games,participant:{time_favorito:"Clube Á"},standings:{table:[{team:"Clube Á",points:10,position:2,playedGames:4,won:2,draw:1,lost:1},{team:"B",points:4,position:3,playedGames:4,won:1,draw:1,lost:2}]}};
 const clubs=[{name:"Clube Á",key:normalizeTeamKey("Clube Á"),logo:""},{name:"B",key:"b",logo:""}];
 const uiNames=["championshipTableThroughRound","favoriteTeamPositionHistory","setCampaignPickerOpen","campaignClubs","renderTeamCampaign","openTeamCampaign","closeTeamCampaign"];
-const ui=runInNewContext(uiNames.map(source).join("\n")+";({"+uiNames.join(",")+"})",{state,buildTeamCampaign,campaignPositionTrend,normalizeTeamKey,...helpers,availableTeams:()=>clubs,teamDisplayName:s=>s,teamLogo:()=>"<img src=\"crest.png\">",findTeam:()=>null,escapeHtml:s=>String(s??""),formatDate:s=>s,currentRoundNumber:()=>29,requestAnimationFrame:fn=>fn(),$:id=>nodes[id],document:{activeElement:null,body},teamCampaignReturnFocus:null});
+const ui=runInNewContext(uiNames.map(source).join("\n")+";({"+uiNames.join(",")+"})",{isPreseasonStandings,PRESEASON_STANDINGS_LABEL,state,buildTeamCampaign,campaignPositionTrend,normalizeTeamKey,...helpers,availableTeams:()=>clubs,teamDisplayName:s=>s,teamLogo:()=>"<img src=\"crest.png\">",findTeam:()=>null,escapeHtml:s=>String(s??""),formatDate:s=>s,currentRoundNumber:()=>29,requestAnimationFrame:fn=>fn(),$:id=>nodes[id],document:{activeElement:null,body},teamCampaignReturnFocus:null});
 const trigger={focus(){this.focused=true;}};
 ui.openTeamCampaign("Clube Á",trigger);
 assert.equal(nodes.teamCampaignTitle.textContent,"Campanha do Clube Á");

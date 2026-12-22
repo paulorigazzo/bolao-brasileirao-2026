@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {hasProvisionalSchedule,isPreseasonStandings,venueDisplayName,PRESEASON_STANDINGS_LABEL,PROVISIONAL_SCHEDULE_NOTICE} from '../js/preseason-presentation.js';
+import {renderMyTeamStandings,renderMyTeamCampaignSummary} from '../js/my-team-view.js';
+import {installFirstVisitTips} from '../js/motion.js';
+
+const game={id_jogo:1,status:'agendado',situacao_agendamento:'provisorio',inicio:'2027-01-27T21:00:00Z',local_partida:'Barradao'};
+const original=JSON.stringify(game);
+assert.equal(hasProvisionalSchedule(game),true);
+assert.equal(hasProvisionalSchedule({...game,situacao_agendamento:'confirmado'}),false);
+for(const status of ['encerrado','cancelado','ao vivo','em andamento','intervalo','suspenso','adiado'])assert.equal(hasProvisionalSchedule({...game,status}),false,status);
+assert.equal(venueDisplayName(game.local_partida),'Barradão');
+assert.equal(venueDisplayName('Neo Quimica Arena'),'Neo Química Arena');
+assert.equal(venueDisplayName(null),'Local a definir');
+assert.equal(venueDisplayName('Estádio independente'),'Estádio independente');
+assert.equal(JSON.stringify(game),original,'Apresentação não altera dados de origem');
+const rows=Array.from({length:20},(_,i)=>({team:`Clube ${i}`,position:i+1,playedGames:0,points:0}));
+const standings={season:2027,table:rows};
+assert.equal(isPreseasonStandings(standings),true);
+assert.equal(isPreseasonStandings({table:[]}),false);
+assert.equal(isPreseasonStandings({table:[{points:0}]}),false);
+assert.equal(isPreseasonStandings({table:[{playedGames:''}]}),false);
+assert.equal(isPreseasonStandings({...standings,table:rows.map((r,i)=>i===0?{...r,playedGames:1}:r)}),false);
+assert.match(renderMyTeamStandings(rows[0],{preseason:true}),/Pré-temporada — ordem provisória/);
+assert.doesNotMatch(renderMyTeamCampaignSummary(rows[0],{preseason:true}),/CAMPANHA OFICIAL/);
+assert.match(renderMyTeamCampaignSummary({...rows[0],playedGames:1}),/CAMPANHA OFICIAL/);
+
+const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8').replaceAll('\r\n','\n');
+const fn=name=>{const match=app.match(new RegExp('(?:async )?function '+name+'\\([^]*?\\n\\}'));assert.ok(match,name);return match[0];};
+const elements=new Map();const $=id=>{if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',classList:{contains:()=>true}});return elements.get(id);};
+const scope={state:{standings,games:[game],user:{id:'test'}},$,show:(id,value)=>{$(id).visible=value;},standingsMatchSeason:()=>true,standingsZone:()=>'',standingsZoneLabel:()=>'',teamDisplayName:x=>x,escapeHtml:x=>String(x||''),initials:()=>'',standingsFavoriteData:()=>({isFavorite:false,rowKey:''}),standingsTeamExpandedContent:()=>'',renderHomeFavoriteTeam(){},isPreseasonStandings,PRESEASON_STANDINGS_LABEL,hasProvisionalSchedule,venueDisplayName,PROVISIONAL_SCHEDULE_NOTICE};
+vm.createContext(scope);vm.runInContext([fn('renderStandings'),fn('calendarMonthLabel'),fn('scheduleBadge'),fn('showMatchDetailsStatus'),fn('loadStartupMatchDetails')].join('\n'),scope);
+scope.renderStandings();assert.equal($('standingsSubtitle').textContent,PRESEASON_STANDINGS_LABEL);
+scope.state.standings={...standings,table:[{...rows[0],playedGames:1}]};scope.renderStandings();assert.equal($('standingsSubtitle').textContent,'Tabela oficial');
+assert.equal(scope.calendarMonthLabel(2027,1),'Janeiro de 2027');
+assert.match(scope.scheduleBadge(game),/Horário e local provisórios/);
+assert.equal(scope.scheduleBadge({...game,situacao_agendamento:'confirmado'}),'');
+let resolveDetails;
+scope.startupMatchDetails={userId:'test'};
+scope.fetchMatchProjections=()=>new Promise(resolve=>{resolveDetails=resolve;});
+scope.loadStartupMatchDetails();
+assert.equal($('gamesMatchDetailsStatus').textContent,'Estatísticas e escalações em atualização.');
+scope.state.gameEventProjections=[];scope.state.gameDetailProjections=[];
+resolveDetails({events:[],details:[],failed:false});await scope.startupMatchDetails.request;
+assert.equal($('gamesMatchDetailsStatus').visible,false);
+scope.startupMatchDetails={userId:'test'};
+scope.fetchMatchProjections=async()=>({events:[],details:[],failed:true});
+scope.loadStartupMatchDetails();await scope.startupMatchDetails.request;
+assert.match($('gamesMatchDetailsStatus').textContent,/Detalhes indisponíveis/);
+assert.equal(scope.startupMatchDetails.request,null,'Falha libera nova tentativa');
+scope.fetchMatchProjections=async()=>({events:[],details:[],failed:false});
+scope.loadStartupMatchDetails();await scope.startupMatchDetails.request;
+assert.equal($('gamesMatchDetailsStatus').visible,false,'Sucesso na tentativa seguinte remove o aviso');
+scope.gameStatusDisplay=()=>({key:'future'});scope.locked=()=>false;scope.isFinished=()=>false;scope.isScheduledLiveEstimate=()=>false;
+vm.runInContext(fn('gameStructuralSignature'),scope);
+assert.notEqual(scope.gameStructuralSignature(game),scope.gameStructuralSignature({...game,situacao_agendamento:'confirmado'}),'Confirmação dispara atualização visual sem depender de novo placar');
+
+// A dica só existe na tela que oferece a ação e nunca é anexada ao body.
+const storage=new Map();let tabListener,tip=null,close,active='home',hasTeam=true;
+const host={classList:{contains:()=>active!=='myTeam'},querySelector:()=>hasTeam?{}:null,prepend(node){tip=node;}};
+const document={getElementById:id=>id==='firstVisitTip'?tip:id==='myTeamTab'?host:null,createElement:()=>({setAttribute(){},querySelector:selector=>selector==='button'?{addEventListener(_event,handler){close=handler;}}:{textContent:''},remove(){tip=null;}})};
+const saved={document:globalThis.document,window:globalThis.window,localStorage:globalThis.localStorage};
+try{
+  globalThis.document=document;globalThis.window={addEventListener(_event,handler){tabListener=handler;}};globalThis.localStorage={getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)};
+  installFirstVisitTips();assert.equal(tip,null);
+  tabListener({detail:{tabName:'home'}});assert.equal(tip,null);
+  active='myTeam';hasTeam=false;tabListener({detail:{tabName:'myTeam'}});assert.equal(tip,null);
+  hasTeam=true;tabListener({detail:{tabName:'myTeam'}});assert.ok(tip);close();assert.equal(tip,null);
+  tabListener({detail:{tabName:'myTeam'}});assert.equal(tip,null);
+  installFirstVisitTips();tabListener({detail:{tabName:'myTeam'}});assert.equal(tip,null,'Dispensa sobrevive à reinicialização');
+}finally{for(const [key,value] of Object.entries(saved)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}}
+console.log('Pré-temporada: agenda qualificada, transição da tabela, grafia sem escrita, carregamento complementar e dispensa contextual aprovados.');

@@ -10,11 +10,11 @@ assert.ok(renderStart>=0 && renderEnd>renderStart,"renderMyTeam deve permanecer 
 const render=app.slice(renderStart,renderEnd);
 
 assert.match(render,/class="my-team-hero card"/);
-assert.match(render,/renderMyTeamStandings\(row\)/);
+assert.match(render,/renderMyTeamStandings\(row,\{preseason:/);
 assert.match(render,/class="my-team-hero-next"/);
 assert.match(render,/data-my-team-action="games"/);
 assert.match(render,/renderMyTeamParticipant\(context,teamName,favoriteSynergyLabel\(synergy\)\)/);
-assert.match(render,/renderMyTeamCampaignSummary\(row\)/);
+assert.match(render,/renderMyTeamCampaignSummary\(row,\{preseason:/);
 assert.match(render,/renderMyTeamAchievements\(achievements,achievementsOpen\)/);
 const view=readFileSync(new URL("../js/my-team-view.js",import.meta.url),"utf8");
 assert.equal((view.match(/data-my-team-action="standings"/g)||[]).length,1);

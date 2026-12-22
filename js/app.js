@@ -1,3 +1,4 @@
+import { hasProvisionalSchedule, isPreseasonStandings, venueDisplayName, PROVISIONAL_SCHEDULE_NOTICE, PRESEASON_STANDINGS_LABEL } from "./preseason-presentation.js";
 import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./season-presentation.js";
 import { isRegistrationInvite, buildRegistrationLink, buildRegistrationInvitation } from "./registration-link.js";
 import { buildInstallationMessage, buildNotificationsMessage } from "./participant-messages.js";
@@ -45,7 +46,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.6";
+const APP_VERSION = "6.67.7";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -1106,7 +1107,7 @@ function showMatchDetailsStatus(text){
 function loadStartupMatchDetails(){
   const pending=startupMatchDetails;
   if(!pending||pending.request) return;
-  showMatchDetailsStatus("Carregando detalhes das partidas…");
+  showMatchDetailsStatus(state.games.length?"Estatísticas e escalações em atualização.":"Carregando detalhes das partidas…");
   pending.request=fetchMatchProjections(state.games).then(({events,details,failed})=>{
     if(startupMatchDetails!==pending||state.user?.id!==pending.userId) return;
     // Keep projections that arrived through live updates while this request ran.
@@ -1879,6 +1880,10 @@ function gameHeaderDeadline(game){
   return deadlineText(game);
 }
 
+function scheduleBadge(game){
+  return hasProvisionalSchedule(game)?'<span class="schedule-provisional-badge">Horário e local provisórios</span>':"";
+}
+
 function premiumMatchCard(g){
   const favorite=favoriteTeamMatchData(g);
   const favoriteTeamName=favorite.homeFavorite?g.time_casa:favorite.awayFavorite?g.time_fora:"";
@@ -1914,7 +1919,7 @@ function premiumMatchCard(g){
     : "";
   return `<article class="premium-match-card game-card-v2 ${stateClass} ${pick?"has-pick":"needs-pick"} ${draft?"has-unsaved":""} ${favorite.isFavoriteMatch?"is-favorite-team-match":""}" data-id="${g.id_jogo}"${favoriteStyle}>
     <button class="game-toggle premium-game-toggle" type="button" aria-expanded="false">
-      <span class="premium-toggle-time"><strong>${isUndatedPostponement(g)?"A definir":premiumTime(g.inicio)}</strong><small title="${escapeHtml(g.local_partida||"Local a definir")}">${escapeHtml(g.local_partida||"Local a definir")}</small></span>
+      <span class="premium-toggle-time"><strong>${isUndatedPostponement(g)?"A definir":premiumTime(g.inicio)}</strong>${scheduleBadge(g)}<small title="${escapeHtml(venueDisplayName(g.local_partida))}">${escapeHtml(venueDisplayName(g.local_partida))}</small></span>
       <span class="premium-toggle-match">${compactTeam(g.time_casa_logo,g.time_casa).replace("game-summary-team",`game-summary-team${favorite.homeFavorite?" is-favorite-team":""}`)}<span class="premium-toggle-score">${escapeHtml(summaryScore)}</span>${compactTeam(g.time_fora_logo,g.time_fora).replace("game-summary-team",`game-summary-team${favorite.awayFavorite?" is-favorite-team":""}`)}</span>
       <span class="premium-toggle-side">${favorite.isFavoriteMatch?favoriteHeartBadge(favoriteTeamName):""}<span class="premium-toggle-status${headerDeadline?" is-pick-deadline":""}" data-game-header-status${liveMinuteTitle}>${headerStatusLabel||headerDeadline}</span>${headerPointsLabel!==""?`<span class="premium-toggle-points" aria-label="${headerPointsLabel} pontos no jogo"><span aria-hidden="true">★</span>${headerPointsLabel}</span>`:""}<span class="game-chevron" aria-hidden="true">⌄</span></span>
     </button>
@@ -1923,7 +1928,7 @@ function premiumMatchCard(g){
         ${status.key==="postponed"?`<div class="postponed-match-notice" role="status"><span aria-hidden="true">🟠</span><div><strong>Partida adiada</strong><p>Nova data ainda não definida. ${pick?"Seu palpite foi preservado e permanece bloqueado.":"O período original de palpites foi encerrado."} A pontuação será calculada quando a partida for realizada.</p></div></div>`:""}
         ${earlierProvisional?`<div class="postponed-match-notice" role="status"><span aria-hidden="true">🟠</span><div><strong>Nova data em verificação</strong><p>O prazo dos palpites acompanha o horário exibido. Os palpites já feitos permanecem salvos.</p></div></div>`:""}
         <div class="premium-expanded-meta">
-          <div class="premium-match-time"><strong>${status.key==="postponed"?"A definir":premiumTime(g.inicio)}</strong><span>${escapeHtml(g.local_partida||"Local a definir")}</span><small data-game-deadline>◷ ${deadlineText(g)}</small></div>
+          <div class="premium-match-time"><strong>${status.key==="postponed"?"A definir":premiumTime(g.inicio)}</strong>${scheduleBadge(g)}<span>${escapeHtml(venueDisplayName(g.local_partida))}</span><small data-game-deadline>◷ ${deadlineText(g)}</small></div>
           <div class="premium-match-state"><span data-game-expanded-status${liveMinuteTitle}>${expandedStatusLabel}</span>${!isLocked&&!finished?`<button class="premium-edit-pick" type="button" aria-label="Editar palpite">✎</button>`:""}</div>
         </div>
         <div class="premium-expanded-matchup">
@@ -1967,7 +1972,10 @@ function gameStructuralSignature(game){
     isFinished(game)?1:0,
     game.gols_casa??"",
     game.gols_fora??"",
-    isScheduledLiveEstimate(game)?1:0
+    isScheduledLiveEstimate(game)?1:0,
+    game.situacao_agendamento||"",
+    game.inicio||"",
+    game.local_partida||""
   ].join(":");
 }
 
@@ -2058,6 +2066,8 @@ function renderGames(){
   if(roundGames.length && roundGames.length<10){
     console.warn(`[Bolão v${APP_VERSION}] Rodada ${round} incompleta: ${roundGames.length}/10 jogos carregados. Execute “Sincronizar jogos agora” no painel ADM para recuperar partidas omitidas pela API.`);
   }
+  $("gamesScheduleNotice").textContent=PROVISIONAL_SCHEDULE_NOTICE;
+  show("gamesScheduleNotice",roundGames.some(hasProvisionalSchedule));
   renderRoundProgress(roundGames);
   const games=filterGames(roundGames);
   const groups=new Map(); games.forEach(g=>{const key=isUndatedPostponement(g)?"undated":premiumDayKey(g.inicio)||"unknown";if(!groups.has(key))groups.set(key,[]);groups.get(key).push(g);});
@@ -2638,6 +2648,8 @@ function renderMatchCalendar(){
   if(!model) return;
   const monthIndex=model.months.findIndex(month=>month.key===matchCalendarMonthKey);
   const month=model.months[monthIndex]||null;
+  $("calendarScheduleNotice").textContent=PROVISIONAL_SCHEDULE_NOTICE;
+  show("calendarScheduleNotice",Boolean(month?.days.some(day=>day.games.some(hasProvisionalSchedule))));
   const previous=$("matchCalendarPrevious"),next=$("matchCalendarNext");
   if(previous) previous.disabled=monthIndex<=0;
   if(next) next.disabled=monthIndex<0 || monthIndex>=model.months.length-1;
@@ -2920,13 +2932,13 @@ function renderMyTeam(){
     <article class="my-team-hero card">
       <div class="my-team-hero-overview">
         <div class="my-team-hero-main"><span class="my-team-crest">${crest}</span><div><span class="eyebrow">MEU TIME</span><h1 id="myTeamPageTitle">${escapeHtml(teamName)}</h1><p>${seasonLabels(state.seasonContext).competition}</p></div></div>
-        ${renderMyTeamStandings(row)}
+        ${renderMyTeamStandings(row,{preseason:isPreseasonStandings(state.standings)})}
       </div>
       <button class="secondary my-team-campaign-action" type="button" data-my-team-action="campaign">Ver campanha do ${escapeHtml(teamName)} <span aria-hidden="true">›</span></button>
       <div class="my-team-hero-context">
         <div class="my-team-hero-form"><span>Momento recente</span>${favoriteFormMarkup(context)}<small>${formPoints} ponto${formPoints===1?'':'s'} nos últimos ${context.recent.length} jogos</small></div>
         <div class="my-team-hero-next">
-          <div><span class="eyebrow">PRÓXIMO JOGO</span>${next?`<strong>${escapeHtml(teamName)} × ${escapeHtml(nextOpponentName)}</strong><small>${escapeHtml(nextDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}))} · ${escapeHtml(nextDate.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))} · ${escapeHtml(nextVenue)}</small>`:'<strong>Próxima partida a definir</strong><small>Aguardando atualização da tabela.</small>'}</div>
+          <div><span class="eyebrow">PRÓXIMO JOGO</span>${next?`<strong>${escapeHtml(teamName)} × ${escapeHtml(nextOpponentName)}</strong><small>${escapeHtml(nextDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}))} · ${escapeHtml(nextDate.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))} · ${escapeHtml(nextVenue)}</small>${scheduleBadge(next)}`:'<strong>Próxima partida a definir</strong><small>Aguardando atualização da tabela.</small>'}</div>
           <button class="secondary" type="button" data-my-team-action="games">${next?'Ver jogo':'Ver jogos'} <span aria-hidden="true">›</span></button>
         </div>
       </div>
@@ -2936,7 +2948,7 @@ function renderMyTeam(){
     ${renderMyTeamAchievements(achievements,achievementsOpen)}
     <section class="my-team-section" aria-labelledby="myTeamClubNumbersTitle">
       <div class="my-team-section-heading"><h2 id="myTeamClubNumbersTitle">Seu time em números</h2></div>
-      ${renderMyTeamCampaignSummary(row)}
+      ${renderMyTeamCampaignSummary(row,{preseason:isPreseasonStandings(state.standings)})}
       ${myTeamClubStatistics(team)}
     </section>`;
 
@@ -2985,12 +2997,12 @@ function renderHomeFavoriteTeam(){
     <details id="homeFavoriteDetails" class="favorite-home-details"${homeFavoriteExpanded?' open':''}>
       <summary class="favorite-home-summary">
         <span class="favorite-home-crest">${crest}</span>
-        <span class="favorite-home-summary-copy"><span class="premium-kicker">MEU TIME</span><strong>${escapeHtml(teamName)}</strong><small>${row?`${row.position}º no Brasileirão · ${row.points} pontos`:'Carregando classificação oficial…'}</small></span>
+        <span class="favorite-home-summary-copy"><span class="premium-kicker">MEU TIME</span><strong>${escapeHtml(teamName)}</strong><small>${row?`${row.position}º no Brasileirão · ${row.points} pontos${isPreseasonStandings(state.standings)?" · ordem provisória":""}`:'Carregando classificação oficial…'}</small></span>
         <span class="favorite-home-toggle" aria-hidden="true">⌄</span>
       </summary>
       <div class="favorite-home-details-content">
     <div class="favorite-home-overview">
-      <h3 class="favorite-club-label">No Brasileirão</h3>${row?`<div class="favorite-standing-main"><div class="favorite-position-link"><strong>${row.position}º</strong><span>posição</span></div><div><strong>${row.points}</strong><span>pontos do clube</span></div></div>
+      <h3 class="favorite-club-label">No Brasileirão</h3>${isPreseasonStandings(state.standings)?`<p class="preseason-note">${PRESEASON_STANDINGS_LABEL}</p>`:""}${row?`<div class="favorite-standing-main"><div class="favorite-position-link"><strong>${row.position}º</strong><span>posição</span></div><div><strong>${row.points}</strong><span>pontos do clube</span></div></div>
       <div class="favorite-standing-stats"><span><b>${row.playedGames}</b> J</span><span><b>${row.won}</b> V</span><span><b>${row.draw}</b> E</span><span><b>${row.lost}</b> D</span><span><b>${Number(row.goalDifference)>0?'+':''}${row.goalDifference}</b> SG</span></div>`:`<div class="favorite-standings-loading"><span class="favorite-loading-dot"></span><span>Carregando classificação oficial…</span><i class="favorite-standing-chevron" aria-hidden="true">›</i></div>`}
     </div>
     <button class="secondary favorite-campaign-action" type="button" data-home-action="campaign">Ver campanha do ${escapeHtml(teamName)} <span aria-hidden="true">›</span></button>
@@ -3164,7 +3176,7 @@ function renderHome(){
     <div class="premium-segment-progress" aria-label="Progresso esportivo da rodada"><span class="segment-finished" style="width:${roundGames.length?lifecycle.finished/roundGames.length*100:0}%"></span><span class="segment-live" style="width:${roundGames.length?lifecycle.live/roundGames.length*100:0}%"></span><span class="segment-postponed" style="width:${roundGames.length?lifecycle.postponed/roundGames.length*100:0}%"></span><span class="segment-cancelled" style="width:${roundGames.length?lifecycle.cancelled/roundGames.length*100:0}%"></span><span class="segment-future" style="width:${roundGames.length?lifecycle.future/roundGames.length*100:0}%"></span></div>
     <div class="premium-round-stats integrity-stats"><div class="is-finished"><i>✓</i><strong>${lifecycle.finished}</strong><span>finalizados</span></div><div class="is-live"><i>◉</i><strong>${lifecycle.live}</strong><span>ao vivo</span></div><div class="is-postponed"><i>!</i><strong>${lifecycle.postponed}</strong><span>adiados</span></div><div class="is-future"><i>◷</i><strong>${lifecycle.future}</strong><span>futuros</span></div></div>
     <p class="round-integrity-note">${lifecycleView.message}${lifecycle.cancelled?` · ${lifecycle.cancelled} cancelado${lifecycle.cancelled===1?"":"s"}.`:""}</p>
-    ${nextGame?`<div class="premium-next-game"><span class="premium-next-label">PRÓXIMO JOGO · RODADA ${Number(nextGame.rodada)}</span><div class="premium-matchup"><div><span class="team-badge home-match-crest">${teamLogo(nextGame.time_casa_logo,nextGame.time_casa)}</span><strong>${escapeHtml(teamDisplayName(nextGame.time_casa))}</strong></div><b>×</b><div><span class="team-badge home-match-crest">${teamLogo(nextGame.time_fora_logo,nextGame.time_fora)}</span><strong>${escapeHtml(teamDisplayName(nextGame.time_fora))}</strong></div></div><div class="premium-game-meta"><span>📅 ${escapeHtml(new Date(nextGame.inicio).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}))}</span><span>◷ ${escapeHtml(new Date(nextGame.inicio).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}</span>${nextGame.local_partida?`<span>⌖ ${escapeHtml(nextGame.local_partida)}</span>`:""}</div><button class="premium-next-games-action" type="button" data-home-action="calendar">Abrir calendário <b aria-hidden="true">›</b></button></div>`:`<div class="premium-next-game is-empty"><span class="premium-next-label">AGENDA DE JOGOS</span><p class="muted-note">Consulte as próximas datas e as partidas que aguardam reagendamento.</p><button class="premium-next-games-action" type="button" data-home-action="calendar">Abrir calendário <b aria-hidden="true">›</b></button></div>`}
+    ${nextGame?`<div class="premium-next-game"><span class="premium-next-label">PRÓXIMO JOGO · RODADA ${Number(nextGame.rodada)}</span><div class="premium-matchup"><div><span class="team-badge home-match-crest">${teamLogo(nextGame.time_casa_logo,nextGame.time_casa)}</span><strong>${escapeHtml(teamDisplayName(nextGame.time_casa))}</strong></div><b>×</b><div><span class="team-badge home-match-crest">${teamLogo(nextGame.time_fora_logo,nextGame.time_fora)}</span><strong>${escapeHtml(teamDisplayName(nextGame.time_fora))}</strong></div></div><div class="premium-game-meta"><span>📅 ${escapeHtml(new Date(nextGame.inicio).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}))}</span><span>◷ ${escapeHtml(new Date(nextGame.inicio).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}</span>${nextGame.local_partida?`<span>⌖ ${escapeHtml(venueDisplayName(nextGame.local_partida))}</span>`:""}${scheduleBadge(nextGame)}</div><button class="premium-next-games-action" type="button" data-home-action="calendar">Abrir calendário <b aria-hidden="true">›</b></button></div>`:`<div class="premium-next-game is-empty"><span class="premium-next-label">AGENDA DE JOGOS</span><p class="muted-note">Consulte as próximas datas e as partidas que aguardam reagendamento.</p><button class="premium-next-games-action" type="button" data-home-action="calendar">Abrir calendário <b aria-hidden="true">›</b></button></div>`}
   </article>`;
 
   const medals=["🥇","🥈","🥉"];
@@ -3354,7 +3366,7 @@ function renderHomeV2(){
     ${homeV2LeagueHighlights(leagueHighlights)}
     <article class="v2-card premium-feature-card v2-favorite">
       ${head('★',team?`Meu time · ${escapeHtml(teamDisplayName(team.name))}`:'Meu time')}
-      ${team?`<div class="v2-favorite-body"><span class="v2-favorite-crest">${teamLogo(team.logo,team.name)}</span><div><p>${teamRow?`${teamRow.position}º no Brasileirão · ${teamRow.points} pontos`:'Classificação do clube indisponível'}</p><small>${teamNext?`Próximo: ${escapeHtml(favoriteOpponent)} · ${favoriteHome?"em casa":"fora"}<br>${escapeHtml(formatDate(teamNext.inicio))}`:'Sem próximo jogo confirmado.'}</small>${homeV2Button('campaign','Ver campanha →')}</div></div>`:`<p>Escolha seu clube para acompanhar a campanha.</p>${homeV2Button('profile','Escolher time →')}`}
+      ${team?`<div class="v2-favorite-body"><span class="v2-favorite-crest">${teamLogo(team.logo,team.name)}</span><div><p>${teamRow?`${teamRow.position}º no Brasileirão · ${teamRow.points} pontos${isPreseasonStandings(state.standings)?" · ordem provisória":""}`:'Classificação do clube indisponível'}</p><small>${teamNext?`Próximo: ${escapeHtml(favoriteOpponent)} · ${favoriteHome?"em casa":"fora"}<br>${escapeHtml(formatDate(teamNext.inicio))}${scheduleBadge(teamNext)}`:'Sem próximo jogo confirmado.'}</small>${homeV2Button('campaign','Ver campanha →')}</div></div>`:`<p>Escolha seu clube para acompanhar a campanha.</p>${homeV2Button('profile','Escolher time →')}`}
     </article>
     <details class="v2-card premium-feature-card v2-round-details"><summary><span aria-hidden="true">📅</span> Rodada e calendário <span>${roundSummary}</span></summary><div>
       <progress max="${Math.max(1,m.current.length)}" value="${life.finished}" aria-label="Jogos encerrados"></progress><p>${life.live} ao vivo · ${life.postponed} adiados${life.cancelled?` · ${life.cancelled} cancelados`:''}</p>
@@ -4201,7 +4213,7 @@ function renderTeamCampaign(){
   const data=official||model.calculated;
   const name=teamDisplayName(team.name);
   $("teamCampaignTitle").textContent=`Campanha do ${name}`;
-  $("teamCampaignSummary").textContent=official?"Resumo da classificação oficial · acumulado calculado pelos resultados disponíveis":"Classificação oficial indisponível · resumo calculado pelos resultados disponíveis";
+  $("teamCampaignSummary").textContent=isPreseasonStandings(state.standings)?PRESEASON_STANDINGS_LABEL:official?"Resumo da classificação oficial · acumulado calculado pelos resultados disponíveis":"Classificação oficial indisponível · resumo calculado pelos resultados disponíveis";
   $("teamCampaignOverview").innerHTML=`<div class="team-campaign-club">${teamLogo(team.logo||official?.crest,name)}<strong>${escapeHtml(name)}</strong></div><div class="team-campaign-metrics">${[[official?.position==null?"—":official.position+"º","Posição"],[data.points,"Pontos"],[data.playedGames,"Jogos"],[data.won,"Vitórias"],[data.draw,"Empates"],[data.lost,"Derrotas"]].map(([value,label])=>`<div><strong>${escapeHtml(value??"—")}</strong><span>${label}</span></div>`).join("")}</div>${model.difference!=null&&model.difference!==0?`<p class="team-campaign-notice">Os resultados disponíveis somam ${model.calculated.points} pontos; a classificação oficial informa ${official.points}. Pode haver resultados ausentes ou ajustes oficiais.</p>`:""}`;
   const current=currentRoundNumber();
   $("teamCampaignSelect").innerHTML=teamLogo(team.logo||official?.crest,name)+"<span>"+escapeHtml(name)+'</span><span aria-hidden="true">⌄</span>';
@@ -4345,9 +4357,10 @@ function renderStandings(){
   }).join("");
   $("standingsMobileList").innerHTML=mobileCards.join("");
 
+  const preseason=isPreseasonStandings(state.standings);
   const matchday = state.standings?.currentMatchday;
   const updated = state.standings?.updatedAt ? new Date(state.standings.updatedAt).toLocaleString("pt-BR", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
-  $("standingsSubtitle").textContent = `${matchday ? `Após a ${matchday}ª rodada` : "Tabela oficial"}${updated ? ` • atualizada em ${updated}` : ""}`;
+  $("standingsSubtitle").textContent = `${preseason?PRESEASON_STANDINGS_LABEL:matchday ? `Após a ${matchday}ª rodada` : "Tabela oficial"}${updated ? ` • atualizada em ${updated}` : ""}`;
   show("standingsLoading", false); show("standingsError", false); show("standingsTableWrap", true); show("standingsMobileList",true);
   renderHomeFavoriteTeam();
 }

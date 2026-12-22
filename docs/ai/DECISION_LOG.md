@@ -2243,3 +2243,9 @@ Decisão aprovada: usar o escudo sem ano, com RIGAZZO em maiúsculas, mantendo a
 - Decisão: normalizar somente caracteres invisíveis de formatação e espaços externos do valor de cadastro; aceitar exclusivamente o valor 1 resultante, com interpretador único no HTML e no cliente. Não alterar autorização administrativa, provedores ou sessões.
 - Consequência: convite compartilhado em texto simples pela ADM, com links gerados e ano do contexto; operador escolhe o destinatário e envia pelo WhatsApp. A normalização não amplia os valores válidos de cadastro além de artefatos de formatação.
 - Limites: não elimina outras causas de falha de ativação nem cria inscrição silenciosa na entrada comum. [Contrato e evidências](../releases/v6.67.5-link-cadastro-2027.md).
+## DEC-2026-082 — Apresentação explícita da pré-temporada
+
+- Status: implementação aprovada na candidata v6.67.7; publicação pendente.
+- Decisão: identificar a agenda pelo estado canônico existente, sem tratar datas preenchidas na API como confirmação; qualificar a ordem dos clubes enquanto toda a tabela tem zero partidas disputadas. Dicas permanecem no fluxo da tela e a dispensa é persistida quando o armazenamento permite.
+- Consequência: confirmação canônica recebida pelo cliente remove a qualificação visual, sem mudar a sincronização, os horários armazenados, o fechamento ou os palpites. A primeira partida contabilizada na classificação encerra o rótulo de pré-temporada.
+- Limites: confirmar horários da tabela detalhada é operação separada. Esta entrega não grava dados esportivos nem substitui verificações oficiais. [Escopo e evidências](../releases/v6.67.7-ajustes-pretemporada-2027.md).

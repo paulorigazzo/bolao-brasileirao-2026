@@ -11,14 +11,14 @@
   <meta data-season-label="appName" property="og:title" content="Bolão Brasileirão 2027">
   <meta property="og:description" content="Palpites, ranking e emoção rodada a rodada.">
   <meta property="og:image" content="./assets/brand/jarvis-social.png?v=rigazzo-1">
-  <link rel="manifest" href="./manifest.webmanifest?v=6.67.6">
-  <link rel="stylesheet" href="./css/design-system.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/styles.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/home-v2.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/components.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/identity-premium.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/fan-theme.css?v=6.67.6">
-  <link rel="stylesheet" href="./css/admin-center.css?v=6.67.6">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.67.7">
+  <link rel="stylesheet" href="./css/design-system.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/styles.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/home-v2.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/components.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/identity-premium.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/fan-theme.css?v=6.67.7">
+  <link rel="stylesheet" href="./css/admin-center.css?v=6.67.7">
   <script type="module" src="./js/startup-intro.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 </head>
@@ -34,7 +34,7 @@
       <span class="brand-mark"><img src="./assets/brand/jarvis-approved.png?v=rigazzo-1" alt=""></span>
       <div>
         <h1 data-season-label="appName">Bolão Brasileirão 2027</h1>
-      <p class="brand-version"><span id="appVersion" class="version-pill">v6.67.6</span></p>
+      <p class="brand-version"><span id="appVersion" class="version-pill">v6.67.7</span></p>
         <p id="headerLeagueName" class="brand-league hidden" aria-live="polite"></p>
       </div>
     </div>
@@ -196,6 +196,7 @@
         <div id="roundProgress" class="round-progress card games-premium-progress"></div>
         <div class="games-list-heading"><div><span class="eyebrow">★ PRÓXIMOS JOGOS</span><h2>Partidas da rodada</h2></div><span>Ordenado por data</span></div>
         <p id="gamesMatchDetailsStatus" class="muted-note hidden" role="status"></p>
+        <p id="gamesScheduleNotice" class="schedule-provisional-notice hidden" role="status"></p>
         <div id="gamesList" class="games-premium-list"></div>
         <div id="gamesSaveDock" class="games-save-dock hidden">
           <div><strong id="gamesSaveProgress">0 de 0 palpites feitos</strong><div class="games-save-track"><span id="gamesSaveBar"></span></div></div>
@@ -824,6 +825,7 @@
         <button id="matchCalendarNext" class="icon-button" type="button" aria-label="Próximo mês">›</button>
       </div>
       <div class="match-calendar-weekdays" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+      <p id="calendarScheduleNotice" class="schedule-provisional-notice hidden" role="status"></p>
       <div id="matchCalendarGrid" class="match-calendar-grid" aria-live="polite"></div>
       <p class="match-calendar-legend"><span><i class="calendar-ball" aria-hidden="true">⚽</i> quantidade de jogos</span><span><i class="calendar-heart" aria-hidden="true">♥</i> seu time joga</span></p>
       <div id="matchCalendarPostponed" class="match-calendar-postponed"></div>
@@ -950,6 +952,6 @@
       if(heroButton) heroButton.textContent="Entrar com Google e enviar cadastro";
     }
   </script>
-<script type="module" src="./js/app.js?v=6.67.6"></script>
+<script type="module" src="./js/app.js?v=6.67.7"></script>
 </body>
 </html>

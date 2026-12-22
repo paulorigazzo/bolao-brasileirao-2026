@@ -1,3 +1,4 @@
+import { hasProvisionalSchedule, venueDisplayName } from "../js/preseason-presentation.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -18,7 +19,7 @@ const state={games:[past,current,future]};
 let pick=null;
 let cards=[];
 const context={
-  state,Date:Clock,CONFIG:{lockMinutesBefore:30},competitionRound,
+  hasProvisionalSchedule,venueDisplayName,state,Date:Clock,CONFIG:{lockMinutesBefore:30},competitionRound,
   normalizeTeamKey:value=>String(value).toLowerCase().replaceAll("_","-"),
   isFinished:g=>g.status==="encerrado",
   isScheduledLiveEstimate:g=>isScheduledLiveEstimate(g,now),
@@ -31,7 +32,7 @@ const context={
   teamDisplayName:value=>value,teamLogo:()=>"",premiumGoalEvents:()=>"",premiumGameDetails:()=>"",validPickDraft:()=>false,
   document:{querySelectorAll:()=>cards}
 };
-const names=["gameStatusDisplay","isPostponed","isUndatedPostponement","locked","deadlineText","currentRoundNumber","gameHeaderDeadline","premiumMatchCard","refreshVisibleGameClocks"];
+const names=["gameStatusDisplay","isPostponed","isUndatedPostponement","locked","deadlineText","currentRoundNumber","gameHeaderDeadline","scheduleBadge","premiumMatchCard","refreshVisibleGameClocks"];
 const functions=runInNewContext(names.map(source).join("\n")+`;({${names.join(",")}})`,context);
 const header=html=>html.match(/data-game-header-status[^>]*>([^<]*)<\/span>/)?.[1];
 const expanded=html=>html.match(/data-game-expanded-status[^>]*>([^<]*)<\/span>/)?.[1];

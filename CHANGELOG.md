@@ -1,3 +1,10 @@
+# v6.67.7 — Apresentação da pré-temporada 2027
+
+- Agenda provisória identificada nos cards/calendário e classificação zerada qualificada como ordem provisória.
+- Dicas no fluxo da tela, com dispensa persistente; cabeçalho, navegação e Central ajustados para celular.
+- Grafia dos estádios na apresentação, capitalização do calendário e estado complementar de estatísticas/escalações.
+- [Escopo e validação](docs/releases/v6.67.7-ajustes-pretemporada-2027.md).
+
 # v6.67.6 — Mensagens de instalação e notificações
 
 - Dois modelos na tela de WhatsApp do participante preenchem as instruções aprovadas para revisão e envio manual.

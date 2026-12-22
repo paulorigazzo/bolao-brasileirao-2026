@@ -100,38 +100,37 @@ export function installMotionInteractions(){
 }
 
 
-/** Dicas contextuais exibidas uma única vez por aba. */
+/** Dicas no fluxo da tela, dispensadas de forma persistente. */
 export function installFirstVisitTips(){
   const tips={
-    home:"Toque no seu time para abrir a classificação.",
+    myTeam:"Toque em Ver classificação para abrir a tabela do seu time.",
     standings:"Toque em um clube para ver estatísticas e desempenho recente.",
     games:"As partidas do seu time aparecem destacadas.",
     ranking:"Acompanhe sua posição e a evolução dos participantes.",
     stats:"Veja um resumo do seu desempenho no bolão."
   };
-  let hideTimer=null;
+  const dismissed=new Set();
   const showTip=tabName=>{
-    const message=tips[tabName];
-    if(!message) return;
-    const key=`bolao-tip-v604-${tabName}`;
-    if(localStorage.getItem(key)==="1") return;
-    localStorage.setItem(key,"1");
-    let tip=document.getElementById("firstVisitTip");
-    if(!tip){
-      tip=document.createElement("div");
-      tip.id="firstVisitTip";
-      tip.className="first-visit-tip";
-      tip.setAttribute("role","status");
-      tip.setAttribute("aria-live","polite");
-      tip.innerHTML='<span class="first-visit-tip-icon" aria-hidden="true">💡</span><span class="first-visit-tip-text"></span><button class="first-visit-tip-close" type="button" aria-label="Fechar dica">×</button>';
-      document.body.appendChild(tip);
-      tip.querySelector("button").addEventListener("click",()=>tip.classList.remove("is-visible"));
-    }
+    document.getElementById("firstVisitTip")?.remove();
+    const message=tips[tabName],host=document.getElementById(tabName+"Tab");
+    if(!message || !host || host.classList.contains("hidden")) return;
+    if(tabName==="myTeam" && !host.querySelector('[data-my-team-action="standings"]')) return;
+    const key=`bolao-tip-v6677-${tabName}`;
+    let stored=false;
+    try{stored=localStorage.getItem(key)==="1";}catch(_error){}
+    if(dismissed.has(key)||stored) return;
+    const tip=document.createElement("aside");
+    tip.id="firstVisitTip";
+    tip.className="first-visit-tip is-visible";
+    tip.setAttribute("role","status");
+    tip.innerHTML='<span class="first-visit-tip-icon" aria-hidden="true">💡</span><span class="first-visit-tip-text"></span><button class="first-visit-tip-close" type="button" aria-label="Fechar dica">×</button>';
     tip.querySelector(".first-visit-tip-text").textContent=message;
-    requestAnimationFrame(()=>tip.classList.add("is-visible"));
-    clearTimeout(hideTimer);
-    hideTimer=setTimeout(()=>tip.classList.remove("is-visible"),5200);
+    tip.querySelector("button").addEventListener("click",()=>{
+      dismissed.add(key);
+      try{localStorage.setItem(key,"1");}catch(_error){}
+      tip.remove();
+    });
+    host.prepend(tip);
   };
   window.addEventListener("bolao:tabchange",event=>showTip(event.detail?.tabName));
-  setTimeout(()=>showTip("home"),900);
 }
