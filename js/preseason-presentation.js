@@ -15,7 +15,7 @@ export function isPreseasonStandings(standings){
 
 export function venueDisplayName(value){
   const name=String(value||'').trim();
-  const aliases={'barradao':'Barradão','estadio manoel barradas':'Estádio Manoel Barradas','neo quimica arena':'Neo Química Arena'};
+  const aliases={'barradao':'Barradão','estadio manoel barradas':'Estádio Manoel Barradas','neo quimica arena':'Neo Química Arena','estadio alfredo jaconi':'Estádio Alfredo Jaconi','estadio dr. jorge ismael de biasi':'Estádio Dr. Jorge Ismael de Biasi'};
   const key=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   return aliases[key]||name||'Local a definir';
 }

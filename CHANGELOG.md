@@ -1,3 +1,9 @@
+# v6.67.8 — Refinamentos da pré-temporada 2027
+
+- Dica do time restrita a Meu Time, status recolhido como Pendente e selo separado do estádio no card expandido.
+- Datas sem capitalização indevida e estádios das rodadas 1/2 acentuados somente na apresentação.
+- [Escopo e validação](docs/releases/v6.67.8-refinamentos-pretemporada-2027.md).
+
 # v6.67.7 — Apresentação da pré-temporada 2027
 
 - Agenda provisória identificada nos cards/calendário e classificação zerada qualificada como ordem provisória.

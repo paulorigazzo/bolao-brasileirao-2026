@@ -63,6 +63,10 @@ assert.ok(host.innerHTML.indexOf("myTeamPerformanceTitle")<host.innerHTML.indexO
 assert.ok(host.innerHTML.indexOf("myTeamProfileTitle")<host.innerHTML.indexOf("my-team-achievements-details"));
 assert.ok(host.innerHTML.indexOf("my-team-achievements-details")<host.innerHTML.indexOf("myTeamClubNumbersTitle"));
 assert.match(host.innerHTML,/details" open/);
+context.next={id_jogo:1,time_casa:'Clube',time_fora:'Adversário',inicio:'2027-01-27T21:00:00Z'};
+vm.runInContext("renderMyTeam()",scope);
+assert.match(host.innerHTML,/Quarta-feira, 27 de janeiro/);
+assert.doesNotMatch(host.innerHTML,/27 De Janeiro/);
 scope.state.participant.time_favorito=null;scope.findTeam=()=>null;
 vm.runInContext("renderMyTeam()",scope);
 assert.match(host.innerHTML,/Escolha o seu time/);

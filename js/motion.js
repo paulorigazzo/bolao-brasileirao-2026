@@ -105,7 +105,6 @@ export function installFirstVisitTips(){
   const tips={
     myTeam:"Toque em Ver classificação para abrir a tabela do seu time.",
     standings:"Toque em um clube para ver estatísticas e desempenho recente.",
-    games:"As partidas do seu time aparecem destacadas.",
     ranking:"Acompanhe sua posição e a evolução dos participantes.",
     stats:"Veja um resumo do seu desempenho no bolão."
   };

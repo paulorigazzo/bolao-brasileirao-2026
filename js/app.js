@@ -46,7 +46,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.7";
+const APP_VERSION = "6.67.8";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -1900,7 +1900,7 @@ function premiumMatchCard(g){
   const headerStatusLabel=status.key==="cancelled"?"CANCELADO":suspended?"SUSPENSO":status.key==="postponed"?"ADIADO":finished?"ENCERRADO":interval?"INTERVALO":live?`AO VIVO${liveMinute?` • ${liveMinute}'`:""}`:estimatedLive?scheduledLiveLabel(g):earlierProvisional?"DATA EM VERIFICAÇÃO":"";
   const headerDeadline=headerStatusLabel?"":gameHeaderDeadline(g);
   const expandedStatusLabel=headerStatusLabel|| (isLocked?"FECHADO":pick?"SALVO":"ABERTO");
-  const summaryScore=finished&&hasScore?`${g.gols_casa} × ${g.gols_fora}`:live&&hasScore?`${g.gols_casa} × ${g.gols_fora}`:estimatedLive?"– × –":pick?`${pick.gols_casa} × ${pick.gols_fora}`:"Palpite pendente";
+  const summaryScore=finished&&hasScore?`${g.gols_casa} × ${g.gols_fora}`:live&&hasScore?`${g.gols_casa} × ${g.gols_fora}`:estimatedLive?"– × –":pick?`${pick.gols_casa} × ${pick.gols_fora}`:"Pendente";
   const center=finished&&hasScore
     ? `<div class="premium-score-display"><strong>${g.gols_casa}</strong><span>×</span><strong>${g.gols_fora}</strong><small>Resultado final</small></div>`
     : live&&hasScore
@@ -1928,7 +1928,8 @@ function premiumMatchCard(g){
         ${status.key==="postponed"?`<div class="postponed-match-notice" role="status"><span aria-hidden="true">🟠</span><div><strong>Partida adiada</strong><p>Nova data ainda não definida. ${pick?"Seu palpite foi preservado e permanece bloqueado.":"O período original de palpites foi encerrado."} A pontuação será calculada quando a partida for realizada.</p></div></div>`:""}
         ${earlierProvisional?`<div class="postponed-match-notice" role="status"><span aria-hidden="true">🟠</span><div><strong>Nova data em verificação</strong><p>O prazo dos palpites acompanha o horário exibido. Os palpites já feitos permanecem salvos.</p></div></div>`:""}
         <div class="premium-expanded-meta">
-          <div class="premium-match-time"><strong>${status.key==="postponed"?"A definir":premiumTime(g.inicio)}</strong>${scheduleBadge(g)}<span>${escapeHtml(venueDisplayName(g.local_partida))}</span><small data-game-deadline>◷ ${deadlineText(g)}</small></div>
+          <div class="premium-match-time"><strong>${status.key==="postponed"?"A definir":premiumTime(g.inicio)}</strong>${scheduleBadge(g)}
+            <span>${escapeHtml(venueDisplayName(g.local_partida))}</span><small data-game-deadline>◷ ${deadlineText(g)}</small></div>
           <div class="premium-match-state"><span data-game-expanded-status${liveMinuteTitle}>${expandedStatusLabel}</span>${!isLocked&&!finished?`<button class="premium-edit-pick" type="button" aria-label="Editar palpite">✎</button>`:""}</div>
         </div>
         <div class="premium-expanded-matchup">
@@ -2927,6 +2928,7 @@ function renderMyTeam(){
   const nextOpponentName=teamDisplayName(nextOpponent);
   const nextVenue=next?(normalizeTeamKey(next.time_casa)===team.key?'Casa':'Fora'):'';
   const nextDate=next?new Date(next.inicio):null;
+  const nextDateLabel=nextDate?.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})||"";
   const formPoints=context.recent.reduce((sum,game)=>sum+({V:3,E:1,D:0}[favoriteTeamResult(game,team)]||0),0);
   host.innerHTML=`
     <article class="my-team-hero card">
@@ -2938,7 +2940,7 @@ function renderMyTeam(){
       <div class="my-team-hero-context">
         <div class="my-team-hero-form"><span>Momento recente</span>${favoriteFormMarkup(context)}<small>${formPoints} ponto${formPoints===1?'':'s'} nos últimos ${context.recent.length} jogos</small></div>
         <div class="my-team-hero-next">
-          <div><span class="eyebrow">PRÓXIMO JOGO</span>${next?`<strong>${escapeHtml(teamName)} × ${escapeHtml(nextOpponentName)}</strong><small>${escapeHtml(nextDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}))} · ${escapeHtml(nextDate.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))} · ${escapeHtml(nextVenue)}</small>${scheduleBadge(next)}`:'<strong>Próxima partida a definir</strong><small>Aguardando atualização da tabela.</small>'}</div>
+          <div><span class="eyebrow">PRÓXIMO JOGO</span>${next?`<strong>${escapeHtml(teamName)} × ${escapeHtml(nextOpponentName)}</strong><small>${escapeHtml(nextDateLabel.charAt(0).toUpperCase()+nextDateLabel.slice(1))} · ${escapeHtml(nextDate.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))} · ${escapeHtml(nextVenue)}</small>${scheduleBadge(next)}`:'<strong>Próxima partida a definir</strong><small>Aguardando atualização da tabela.</small>'}</div>
           <button class="secondary" type="button" data-my-team-action="games">${next?'Ver jogo':'Ver jogos'} <span aria-hidden="true">›</span></button>
         </div>
       </div>
