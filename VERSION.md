@@ -1,5 +1,5 @@
-6.67.5
+6.67.6
 
-Candidata local: link de cadastro tolerante a caracteres invisíveis, instruções simplificadas e convite copiável na ADM. Produção de entrada v6.67.4; sem nova operação de banco.
+Candidata local: modelos de instalação e ativação de notificações na tela de WhatsApp do participante. Base publicada v6.67.5; sem alteração no envio de notificações ou banco.
 
-- Escopo: [nota da candidata](docs/releases/v6.67.5-link-cadastro-2027.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.6-mensagens-participantes.md)

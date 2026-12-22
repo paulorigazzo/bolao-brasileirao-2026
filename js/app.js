@@ -1,5 +1,6 @@
 import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./season-presentation.js";
 import { isRegistrationInvite, buildRegistrationLink, buildRegistrationInvitation } from "./registration-link.js";
+import { buildInstallationMessage, buildNotificationsMessage } from "./participant-messages.js";
 import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue, writeStoredValue } from "./season-storage.js";
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
@@ -44,7 +45,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.5";
+const APP_VERSION = "6.67.6";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -4877,6 +4878,8 @@ function adminWhatsAppButton(participant,extraClass=""){
 }
 
 function whatsappTemplateText(type,participant){
+  if(type==="installation") return buildInstallationMessage(configuredPoolUrl(),seasonLabels(state.seasonContext).appName);
+  if(type==="notifications") return buildNotificationsMessage(configuredPoolUrl(),seasonLabels(state.seasonContext).appName);
   const snapshot=state.adminSnapshot || buildAdminSnapshot();
   const round=snapshot.round || currentRoundNumber();
   const name=String(participant.nome||"Participante").trim().split(/\s+/)[0];

@@ -4,7 +4,7 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.67.5` — Candidata local: link de cadastro tolerante a caracteres invisíveis, instruções simplificadas e convite copiável na ADM. Produção de entrada v6.67.4; sem nova operação de banco. [Escopo e validação](docs/releases/v6.67.5-link-cadastro-2027.md).
+- Versão funcional: `v6.67.6` — Candidata local: modelos de instalação e ativação de notificações na tela de WhatsApp do participante. Base publicada v6.67.5; sem alteração no envio de notificações ou banco. [Escopo e validação](docs/releases/v6.67.6-mensagens-participantes.md).
 - ✅ Endereço permanente concluído: produção em `bolaorigazzo`, mesmo ID e banco; descartável renomeado/desativado. Sem obrigação de manter o endereço de 2026. [Operação](docs/releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas).
 - ✅ Temporada 2027 inicializada com apenas Standard, único administrador e limite 30. Login, solicitação pendente, aprovação e acesso de participante comum conferidos; cadastros abertos por decisão do responsável. [Estado operacional](docs/process/ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).

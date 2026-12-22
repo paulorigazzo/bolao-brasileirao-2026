@@ -4,7 +4,7 @@ Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login G
 
 ## Estado atual
 
-- Versão funcional: `v6.67.5` — Candidata local: link de cadastro tolerante a caracteres invisíveis, instruções simplificadas e convite copiável na ADM. Produção de entrada v6.67.4; sem nova operação de banco. [Escopo e validação](docs/releases/v6.67.5-link-cadastro-2027.md).
+- Versão funcional: `v6.67.6` — Candidata local: modelos de instalação e ativação de notificações na tela de WhatsApp do participante. Base publicada v6.67.5; sem alteração no envio de notificações ou banco. [Escopo e validação](docs/releases/v6.67.6-mensagens-participantes.md).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.
