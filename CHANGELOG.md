@@ -1,3 +1,9 @@
+# v6.67.6 — Mensagens de instalação e notificações
+
+- Dois botões em ADM → Participantes copiam as instruções aprovadas para envio manual pelo WhatsApp.
+- Instalação Android/iPhone, remoção do ícone de 2026 e ativação por aparelho, com links da Central.
+- [Escopo e validação](docs/releases/v6.67.6-mensagens-participantes.md).
+
 # v6.67.5 — Link de cadastro e convite para participantes
 
 - Candidata local: reconhecer o convite mesmo com caracteres invisíveis de formatação, preservando a aprovação administrativa.

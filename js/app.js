@@ -1,5 +1,6 @@
 import { PUBLIC_SEASON_YEAR, seasonLabels, applySeasonPresentation } from "./season-presentation.js";
 import { isRegistrationInvite, buildRegistrationLink, buildRegistrationInvitation } from "./registration-link.js";
+import { buildInstallationMessage, buildNotificationsMessage } from "./participant-messages.js";
 import { publicSeasonKey, participantSeasonKey, browserStorage, readStoredValue, writeStoredValue } from "./season-storage.js";
 import { loadSeasonContext, leaguesForSeason, standardRequired, approvalLeagueIds } from "./season-context.js";
 import { loadLeaguePublicPicks } from "./league-public-picks.js";
@@ -44,7 +45,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.5";
+const APP_VERSION = "6.67.6";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -4992,6 +4993,25 @@ async function copyRegistrationInvite(){
   }
 }
 
+async function copyParticipantInstructions(kind){
+  if(!isAdminUser()) return;
+  const installation=kind==="installation";
+  const button=$(installation?"copyInstallationInstructionsBtn":"copyNotificationsInstructionsBtn");
+  if(button.disabled) return;
+  const restoreFocus=document.activeElement===button;
+  button.disabled=true;
+  try{
+    const builder=installation?buildInstallationMessage:buildNotificationsMessage;
+    await navigator.clipboard.writeText(builder(location.origin+location.pathname,seasonLabels(state.seasonContext).appName));
+    setAdminParticipantsFeedback("Instruções copiadas. Cole no WhatsApp e escolha para quem enviar.","success");
+  }catch(_error){
+    setAdminParticipantsFeedback("Não foi possível copiar as instruções. Tente novamente.","error");
+  }finally{
+    button.disabled=false;
+    if(restoreFocus && document.activeElement===document.body) button.focus();
+  }
+}
+
 function configureSeasonApproval(checkboxId){
   const input=$(checkboxId),required=standardRequired(state.seasonContext);
   if(input){ input.checked=required?false:input.checked; input.disabled=required; input.closest("label")?.classList.toggle("hidden",required||(checkboxId==="participantApproveWithoutLeague"&&state.participantApprovalMode==="add")); }
@@ -6642,6 +6662,8 @@ $("clearRegistrationTeamBtn")?.addEventListener("click",()=>{
 });
 $("copyRegistrationLinkBtn")?.addEventListener("click",copyRegistrationLink);
 $("copyRegistrationInviteBtn")?.addEventListener("click",copyRegistrationInvite);
+$("copyInstallationInstructionsBtn")?.addEventListener("click",()=>copyParticipantInstructions("installation"));
+$("copyNotificationsInstructionsBtn")?.addEventListener("click",()=>copyParticipantInstructions("notifications"));
 $("adminRefreshBtn").onclick=refreshAllAdminData;
 $("adminAttentionAction").onclick=handleAdminAction;
 $("adminPushReminderAction")?.addEventListener("click",sendAdminPushReminder);
