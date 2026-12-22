@@ -1,12 +1,14 @@
+import { PRESEASON_STANDINGS_LABEL } from "./preseason-presentation.js";
 import { renderMyTeamNumberCard } from "./my-team-statistics.js";
 
 const escapeText = value => String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
 
-export function renderMyTeamStandings(row) {
+export function renderMyTeamStandings(row,{preseason=false}={}) {
   const difference = row?.goalDifference;
   const hasDifference = difference != null && String(difference).trim() !== "" && Number.isFinite(Number(difference));
   const balance = hasDifference ? `${Number(difference) > 0 ? "+" : ""}${difference}` : "—";
   return `<div class="my-team-standing-cards my-team-number-cards">
+    ${preseason?`<p class="preseason-note">${PRESEASON_STANDINGS_LABEL}</p>`:""}
     <div class="club-stat-values">
       ${renderMyTeamNumberCard({label:"Posição do clube no campeonato",title:"Posição",icon:"🏆",value:row?.position == null ? null : `${row.position}º`,unit:"no campeonato"})}
       ${renderMyTeamNumberCard({label:"Pontos do clube no campeonato",title:"Pontos",icon:"⭐",value:row?.points,unit:"no campeonato",gold:true})}
@@ -42,10 +44,10 @@ export function renderMyTeamParticipant(context, teamName, synergyLabel) {
   </section>`;
 }
 
-export function renderMyTeamCampaignSummary(row) {
+export function renderMyTeamCampaignSummary(row,{preseason=false}={}) {
   const fields = [["Jogos", "📅", "playedGames"], ["Vitórias", "🏆", "won"], ["Empates", "🤝", "draw"], ["Derrotas", "⚽", "lost"], ["Gols pró", "🥅", "goalsFor"], ["Gols contra", "🛡️", "goalsAgainst"]];
   return `<section class="my-team-section my-team-number-cards" aria-labelledby="myTeamCampaignTitle">
-    <div class="my-team-section-heading"><div><span class="eyebrow">CAMPANHA OFICIAL · TEMPORADA COMPLETA</span><h3 id="myTeamCampaignTitle">Desempenho do clube</h3></div></div>
+    <div class="my-team-section-heading"><div><span class="eyebrow">${preseason?PRESEASON_STANDINGS_LABEL:"CAMPANHA OFICIAL · TEMPORADA COMPLETA"}</span><h3 id="myTeamCampaignTitle">Desempenho do clube</h3></div></div>
     ${row ? `<div class="club-stat-values">${fields.map(([label, icon, key]) => renderMyTeamNumberCard({ label, icon, value: row[key], unit: "no campeonato", gold: key === "won" || key === "goalsAgainst" })).join("")}</div>` : '<p class="my-team-context-line">Classificação oficial em atualização.</p>'}
   </section>`;
 }

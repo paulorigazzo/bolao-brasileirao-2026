@@ -1,3 +1,4 @@
+import { isPreseasonStandings } from "../js/preseason-presentation.js";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 const source=fs.readFileSync('js/app.js','utf8').replaceAll('\r\n','\n');
 function extract(name){const start=source.indexOf('function '+name+'(');const end=source.indexOf('\nfunction ',start+1);return source.slice(start,end);}
@@ -5,7 +6,7 @@ const team={name:'Corinthians',key:'corinthians',logo:'/assets/clubs/api-footbal
 const games=Array.from({length:5},(_,i)=>({id_jogo:i+1,rodada:25+i,status:'finished',time_casa:'Corinthians',time_fora:'Santos',gols_casa:2,gols_fora:1,inicio:'2026-10-01T21:30:00Z'}));games.push({id_jogo:6,rodada:30,status:'open',time_casa:'Corinthians',time_fora:'Santos',inicio:'2099-10-11T21:30:00Z',local:'Arena'});
 const picks=[[2,1],[2,0],[3,2],[0,2],[2,1]].map(([gols_casa,gols_fora],i)=>({id_jogo:i+1,gols_casa,gols_fora}));
 const host={innerHTML:'',querySelector:()=>null};
-const context={homeFavoriteExpanded:false,state:{participant:{nome:'Paulo',time_favorito:'Corinthians'},standings:{},games,ownPicks:picks},$:()=>host,findTeam:()=>team,favoriteTeamGames:()=>games,isScorableGame:g=>g?.status==='finished',hasValidScore:g=>g&&g.gols_casa!=null&&g.gols_fora!=null,normalizeTeamKey:s=>String(s||'').toLowerCase(),teamDisplayName:s=>s,escapeHtml:s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),initials:s=>s.slice(0,2),favoriteTeamStandingsRow:()=>({position:8,points:42,playedGames:29,won:11,draw:9,lost:9,goalDifference:5}),favoriteTeamResult:()=> 'V',favoriteTeamPositionHistory:(_t,rounds)=>rounds.map((round,i)=>({round,position:12-i})),isFinished:g=>g.status==='finished',Date};
+const context={isPreseasonStandings,homeFavoriteExpanded:false,state:{participant:{nome:'Paulo',time_favorito:'Corinthians'},standings:{},games,ownPicks:picks},$:()=>host,findTeam:()=>team,favoriteTeamGames:()=>games,isScorableGame:g=>g?.status==='finished',hasValidScore:g=>g&&g.gols_casa!=null&&g.gols_fora!=null,normalizeTeamKey:s=>String(s||'').toLowerCase(),teamDisplayName:s=>s,escapeHtml:s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),initials:s=>s.slice(0,2),favoriteTeamStandingsRow:()=>({position:8,points:42,playedGames:29,won:11,draw:9,lost:9,goalDifference:5}),favoriteTeamResult:()=> 'V',favoriteTeamPositionHistory:(_t,rounds)=>rounds.map((round,i)=>({round,position:12-i})),isFinished:g=>g.status==='finished',Date};
 vm.createContext(context);
 for(const f of ['calculatePredictionPoints','points','favoriteTeamPredictionStats','renderFavoriteTeamPredictionCard','renderHomeFavoriteTeam'])vm.runInContext(extract(f),context);
 vm.runInContext('renderHomeFavoriteTeam()',context);
