@@ -4878,6 +4878,8 @@ function adminWhatsAppButton(participant,extraClass=""){
 }
 
 function whatsappTemplateText(type,participant){
+  if(type==="installation") return buildInstallationMessage(configuredPoolUrl(),seasonLabels(state.seasonContext).appName);
+  if(type==="notifications") return buildNotificationsMessage(configuredPoolUrl(),seasonLabels(state.seasonContext).appName);
   const snapshot=state.adminSnapshot || buildAdminSnapshot();
   const round=snapshot.round || currentRoundNumber();
   const name=String(participant.nome||"Participante").trim().split(/\s+/)[0];
@@ -4987,25 +4989,6 @@ async function copyRegistrationInvite(){
     setAdminParticipantsFeedback("Convite copiado. Cole no WhatsApp e escolha para quem enviar.","success");
   }catch(_error){
     setAdminParticipantsFeedback("Não foi possível copiar o convite. Tente novamente.","error");
-  }finally{
-    button.disabled=false;
-    if(restoreFocus && document.activeElement===document.body) button.focus();
-  }
-}
-
-async function copyParticipantInstructions(kind){
-  if(!isAdminUser()) return;
-  const installation=kind==="installation";
-  const button=$(installation?"copyInstallationInstructionsBtn":"copyNotificationsInstructionsBtn");
-  if(button.disabled) return;
-  const restoreFocus=document.activeElement===button;
-  button.disabled=true;
-  try{
-    const builder=installation?buildInstallationMessage:buildNotificationsMessage;
-    await navigator.clipboard.writeText(builder(location.origin+location.pathname,seasonLabels(state.seasonContext).appName));
-    setAdminParticipantsFeedback("Instruções copiadas. Cole no WhatsApp e escolha para quem enviar.","success");
-  }catch(_error){
-    setAdminParticipantsFeedback("Não foi possível copiar as instruções. Tente novamente.","error");
   }finally{
     button.disabled=false;
     if(restoreFocus && document.activeElement===document.body) button.focus();
@@ -6662,8 +6645,6 @@ $("clearRegistrationTeamBtn")?.addEventListener("click",()=>{
 });
 $("copyRegistrationLinkBtn")?.addEventListener("click",copyRegistrationLink);
 $("copyRegistrationInviteBtn")?.addEventListener("click",copyRegistrationInvite);
-$("copyInstallationInstructionsBtn")?.addEventListener("click",()=>copyParticipantInstructions("installation"));
-$("copyNotificationsInstructionsBtn")?.addEventListener("click",()=>copyParticipantInstructions("notifications"));
 $("adminRefreshBtn").onclick=refreshAllAdminData;
 $("adminAttentionAction").onclick=handleAdminAction;
 $("adminPushReminderAction")?.addEventListener("click",sendAdminPushReminder);

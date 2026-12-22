@@ -20,26 +20,23 @@ for(const [text,links] of [[installation,['https://bolaorigazzo.netlify.app/','h
   assert.doesNotMatch(text,/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF<>]/);
 }
 const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
-const handler=app.match(/async function copyParticipantInstructions\([^]*?\n\}/)[0];
-for(const kind of ['installation','notifications']){
-  const button={disabled:false,focus(){context.document.activeElement=button;}};
-  const copied=[],feedback=[];
-  let admin=true,release;
-  const context={isAdminUser:()=>admin,$:()=>button,document:{activeElement:button,body:{}},navigator:{clipboard:{writeText:async text=>copied.push(text)}},location:{origin:'https://bolaorigazzo.netlify.app',pathname:'/'},state:{seasonContext:{ano:2027}},seasonLabels,buildInstallationMessage,buildNotificationsMessage,setAdminParticipantsFeedback:(text,type)=>feedback.push({text,type})};
-  vm.createContext(context);vm.runInContext(handler,context);
-  await context.copyParticipantInstructions(kind);
-  assert.deepEqual(copied,[kind==='installation'?installation:notifications]);
-  assert.equal(feedback.at(-1).type,'success');assert.equal(button.disabled,false);
-  admin=false;await context.copyParticipantInstructions(kind);assert.equal(copied.length,1);
-  admin=true;
-  context.navigator.clipboard.writeText=()=>new Promise(resolve=>{release=resolve;});
-  const pending=context.copyParticipantInstructions(kind);
-  assert.equal(button.disabled,true);
-  await context.copyParticipantInstructions(kind); // Não duplica durante a cópia.
-  context.document.activeElement=context.document.body;release();await pending;
-  assert.equal(button.disabled,false);assert.equal(context.document.activeElement,button);
-  context.navigator.clipboard.writeText=async()=>{throw Error('denied');};
-  await context.copyParticipantInstructions(kind);
-  assert.equal(feedback.at(-1).type,'error');assert.equal(button.disabled,false);
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const field={value:''};
+const buttons=['picks','closes','approved','welcome','installation','notifications'].map(type=>({dataset:{whatsappTemplate:type},classList:{toggle(_class,active){this.active=active;}}}));
+const participant={nome:'Pessoa teste',email:'teste@example.test'};
+const context={state:{seasonContext:{ano:2027},whatsappParticipant:participant,adminSnapshot:{round:1,participants:[],openGames:[]}},configuredPoolUrl:()=>base,seasonLabels,buildInstallationMessage,buildNotificationsMessage,$:()=>field,document:{querySelectorAll:()=>buttons},currentRoundNumber:()=>1,appendPoolLinkToWhatsAppMessage:text=>text};
+const fn=name=>app.match(new RegExp('function '+name+'\\([^]*?\\n\\}'))[0];
+vm.createContext(context);vm.runInContext(['whatsappTemplateText','selectWhatsAppTemplate'].map(fn).join('\n'),context);
+for(const [kind,expected] of [['installation',installation],['notifications',notifications]]){
+  context.selectWhatsAppTemplate(kind);
+  assert.equal(field.value,expected);
+  assert.ok(field.value.length<=1200,'Modelo excede o limite de edição');
+  assert.deepEqual(buttons.filter(x=>x.classList.active).map(x=>x.dataset.whatsappTemplate),[kind]);
+  field.value+='\nAjuste manual'; // O campo permanece editável antes de abrir o WhatsApp.
+  assert.match(field.value,/Ajuste manual$/);
 }
-console.log('Mensagens: conteúdo aprovado, links limpos, cópia ADM, concorrência, erro e foco verificados.');
+for(const kind of ['picks','closes','approved','welcome'])assert.ok(context.whatsappTemplateText(kind,participant).startsWith('Olá, Pessoa!'));
+context.state.whatsappParticipant=null;field.value='preservado';context.selectWhatsAppTemplate('installation');assert.equal(field.value,'preservado');
+assert.doesNotMatch(html,/copyInstallationInstructionsBtn|copyNotificationsInstructionsBtn/);
+assert.match(html,/data-whatsapp-template="installation"/);assert.match(html,/data-whatsapp-template="notifications"/);
+console.log('Mensagens: textos, links, seleção no WhatsApp, limite de edição e modelos anteriores verificados.');
