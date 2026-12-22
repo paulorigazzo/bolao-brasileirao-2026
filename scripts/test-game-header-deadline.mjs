@@ -38,6 +38,7 @@ const header=html=>html.match(/data-game-header-status[^>]*>([^<]*)<\/span>/)?.[
 const expanded=html=>html.match(/data-game-expanded-status[^>]*>([^<]*)<\/span>/)?.[1];
 assert.equal(header(functions.premiumMatchCard(current)),"Fecha em 1h 7min");
 assert.equal(expanded(functions.premiumMatchCard(current)),"ABERTO","status expandido preservado");
+assert.ok(functions.premiumMatchCard(current).includes('class="premium-toggle-score">Pendente</span>'));
 pick={gols_casa:1,gols_fora:0};
 assert.equal(header(functions.premiumMatchCard(current)),"Fecha em 1h 7min","palpite salvo também mostra prazo");
 assert.equal(expanded(functions.premiumMatchCard(current)),"SALVO");

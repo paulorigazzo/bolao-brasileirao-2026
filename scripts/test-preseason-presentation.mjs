@@ -12,6 +12,7 @@ assert.equal(hasProvisionalSchedule({...game,situacao_agendamento:'confirmado'})
 for(const status of ['encerrado','cancelado','ao vivo','em andamento','intervalo','suspenso','adiado'])assert.equal(hasProvisionalSchedule({...game,status}),false,status);
 assert.equal(venueDisplayName(game.local_partida),'Barradão');
 assert.equal(venueDisplayName('Neo Quimica Arena'),'Neo Química Arena');
+assert.equal(venueDisplayName('Estadio Alfredo Jaconi'),'Estádio Alfredo Jaconi');
 assert.equal(venueDisplayName(null),'Local a definir');
 assert.equal(venueDisplayName('Estádio independente'),'Estádio independente');
 assert.equal(JSON.stringify(game),original,'Apresentação não altera dados de origem');
@@ -59,12 +60,14 @@ assert.notEqual(scope.gameStructuralSignature(game),scope.gameStructuralSignatur
 // A dica só existe na tela que oferece a ação e nunca é anexada ao body.
 const storage=new Map();let tabListener,tip=null,close,active='home',hasTeam=true;
 const host={classList:{contains:()=>active!=='myTeam'},querySelector:()=>hasTeam?{}:null,prepend(node){tip=node;}};
-const document={getElementById:id=>id==='firstVisitTip'?tip:id==='myTeamTab'?host:null,createElement:()=>({setAttribute(){},querySelector:selector=>selector==='button'?{addEventListener(_event,handler){close=handler;}}:{textContent:''},remove(){tip=null;}})};
+const gamesHost={classList:{contains:()=>false},prepend(){assert.fail('Jogos não deve receber dica');}};
+const document={getElementById:id=>id==='firstVisitTip'?tip:id==='myTeamTab'?host:id==='gamesTab'?gamesHost:null,createElement:()=>({setAttribute(){},querySelector:selector=>selector==='button'?{addEventListener(_event,handler){close=handler;}}:{textContent:''},remove(){tip=null;}})};
 const saved={document:globalThis.document,window:globalThis.window,localStorage:globalThis.localStorage};
 try{
   globalThis.document=document;globalThis.window={addEventListener(_event,handler){tabListener=handler;}};globalThis.localStorage={getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)};
   installFirstVisitTips();assert.equal(tip,null);
   tabListener({detail:{tabName:'home'}});assert.equal(tip,null);
+  tabListener({detail:{tabName:'games'}});assert.equal(tip,null);
   active='myTeam';hasTeam=false;tabListener({detail:{tabName:'myTeam'}});assert.equal(tip,null);
   hasTeam=true;tabListener({detail:{tabName:'myTeam'}});assert.ok(tip);close();assert.equal(tip,null);
   tabListener({detail:{tabName:'myTeam'}});assert.equal(tip,null);
