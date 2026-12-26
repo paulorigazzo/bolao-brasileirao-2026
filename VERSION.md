@@ -1,5 +1,5 @@
-6.67.8
+6.67.9
 
-Candidata local: refinamentos da dica do time, status e metadados dos cards, capitalização das datas e grafia de estádios. Base publicada v6.67.7; sem alteração de dados ou regras.
+Candidata local: cabeçalho mobile compacto com identidade e conta na mesma faixa, título completo e liga ativa preservada no menu. Base publicada v6.67.8; sem alteração de dados ou regras.
 
-- Escopo: [nota da candidata](docs/releases/v6.67.8-refinamentos-pretemporada-2027.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.9-cabecalho-mobile-compacto.md)
