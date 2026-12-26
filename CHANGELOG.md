@@ -1,3 +1,9 @@
+# v6.67.10 — Liga ativa no cabeçalho
+
+- Nome dinâmico da liga ativa restaurado abaixo da versão, preservando o cabeçalho compacto e o perfil na mesma faixa.
+- Atualização ao trocar de contexto e ocultação quando não há liga ativa; menu e seletor preservados.
+- [Escopo e validação](docs/releases/v6.67.10-liga-no-cabecalho.md).
+
 # v6.67.9 — Cabeçalho mobile compacto
 
 - Identidade e perfil na mesma faixa em celular, com título completo e botão de login acessível.

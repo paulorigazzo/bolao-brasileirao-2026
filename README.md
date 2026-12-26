@@ -4,7 +4,7 @@ Aplicação web mobile-first para palpites do Campeonato Brasileiro, com login G
 
 ## Estado atual
 
-- Versão funcional: `v6.67.9` — Candidata local: cabeçalho mobile compacto com identidade e conta na mesma faixa, título completo e liga ativa preservada no menu. Base publicada v6.67.8; sem alteração de dados ou regras. [Escopo e validação](docs/releases/v6.67.9-cabecalho-mobile-compacto.md).
+- Versão funcional: `v6.67.10` — Candidata local: nome dinâmico da liga ativa restaurado no cabeçalho compacto, abaixo da versão, com perfil na mesma faixa. Base publicada v6.67.9; sem alteração de dados ou regras. [Escopo e validação](docs/releases/v6.67.10-liga-no-cabecalho.md).
 - Prioridade, status e sequência atuais: [`ROADMAP.md`](ROADMAP.md).
 - Evolução para Temporadas e Ligas: conduzida incrementalmente neste aplicativo, com palpites compartilhados, contexto competitivo por liga e designações pendentes no fluxo de aprovação. O [plano vigente](docs/architecture/LIGAS_COM_PALPITES_COMPARTILHADOS.md) substitui o Rigazzo como destino exclusivo; o produto independente permanece congelado como histórico e possível laboratório em [sua documentação](docs/architecture/BOLAO_BRASILEIRAO_RIGAZZO.md).
 - Tela de Jogos: congelada para evolução ampla, salvo correção crítica ou tarefa explícita.

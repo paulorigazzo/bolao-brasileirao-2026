@@ -324,6 +324,7 @@ tbody tr:hover{background:rgba(112,236,165,.045)}
   .topbar .brand{flex:1 1 0;min-width:0;max-width:none;gap:8px!important}
   .topbar .brand-mark{width:38px!important;height:48px!important;flex-basis:38px!important}
   .topbar .brand>div{min-width:0}
+  .topbar .brand-league{max-width:100%;margin-top:2px;line-height:1.15}
   .topbar .brand h1{font-size:clamp(.82rem,3.8vw,1rem)!important;max-width:none;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
   .topbar .header-actions{flex:0 0 clamp(98px,27vw,120px);width:clamp(98px,27vw,120px);margin-left:0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
   .topbar .header-user{width:100%;min-width:0}
