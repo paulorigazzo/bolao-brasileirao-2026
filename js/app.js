@@ -46,7 +46,7 @@ import { lineupShirtTheme } from "./lineup-shirt-themes.js";
 import { buildLineupMatchEventsModel } from "./lineup-match-events.js";
 import { competitionRound, legacyPendingRounds } from "./round-context.js";
 
-const APP_VERSION = "6.67.8";
+const APP_VERSION = "6.67.9";
 installMotionTokens();
 installMotionInteractions();
 installFirstVisitTips();
@@ -1197,11 +1197,6 @@ function renderLeagueContext(){
   show("invertedScoreRule",Number(state.activeLeague?.temporada_ano)===2027);
   const name=activeLeagueName(state.activeLeague);
   if($("leagueShortcutName")) $("leagueShortcutName").textContent=name;
-  if($("headerLeagueName")){
-    $("headerLeagueName").textContent=state.activeLeague?name:"";
-    $("headerLeagueName").title=state.activeLeague?name:"";
-    show("headerLeagueName",Boolean(state.activeLeague));
-  }
   show("adminLeaguesCard",state.leagueManager);
   const options=$("leagueSelectorOptions");
   if(!options) return;

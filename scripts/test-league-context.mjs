@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
@@ -50,10 +51,6 @@ assert.doesNotMatch(app,/state\.leagueContextStatus="error"/);
 assert.match(app,/const COMPETITIVE_READ_MODE="league"/);
 assert.match(app,/loadLegacyCompetitiveContext/);
 assert.match(html,/id="leagueShortcut"[^>]+role="menuitem"/);
-assert.match(html,/id="headerLeagueName"[^>]+brand-league hidden[^>]+aria-live="polite"/);
-assert.match(app,/\$\("headerLeagueName"\)\.textContent=state\.activeLeague\?name:""/);
-assert.match(app,/\$\("headerLeagueName"\)\.title=state\.activeLeague\?name:""/);
-assert.match(app,/show\("headerLeagueName",Boolean\(state\.activeLeague\)\)/);
 assert.match(html,/id="leagueSelectorModal"[^>]+role="dialog"/);
 assert.doesNotMatch(html,/id="leagueAdminButton"/);
 assert.doesNotMatch(html,/id="leagueCreateButton"/);
@@ -61,4 +58,10 @@ assert.match(html,/id="adminLeaguesCard"[^>]+is-collapsed/);
 assert.match(app,/show\("adminLeaguesCard",state\.leagueManager\)/);
 assert.match(html,/id="leagueAdminModal"[^>]+role="dialog"/);
 
-console.log("Contexto de liga na interface verificado com sucesso.");
+assert.doesNotMatch(html,/id="headerLeagueName"/);
+const menuName={textContent:''};
+const renderCode=app.match(/function renderLeagueContext\([^]*?\n\}/)[0];
+const menuState={activeLeague:{liga_nome:'Liga com nome longo para conferência',temporada_ano:2027}};
+runInNewContext(renderCode+';renderLeagueContext();',{state:menuState,$:id=>id==='leagueShortcutName'?menuName:null,show(){},activeLeagueName});
+assert.equal(menuName.textContent,'Liga com nome longo para conferência');
+console.log("Contexto de liga na interface e nome preservado no menu verificados com sucesso.");

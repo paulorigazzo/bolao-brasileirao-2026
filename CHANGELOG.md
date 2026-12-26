@@ -1,3 +1,9 @@
+# v6.67.9 — Cabeçalho mobile compacto
+
+- Identidade e perfil na mesma faixa em celular, com título completo e botão de login acessível.
+- Linha redundante da liga retirada do topo; nome e seleção preservados em Liga ativa no menu.
+- [Escopo e validação](docs/releases/v6.67.9-cabecalho-mobile-compacto.md).
+
 # v6.67.8 — Refinamentos da pré-temporada 2027
 
 - Dica do time restrita a Meu Time, status recolhido como Pendente e selo separado do estádio no card expandido.
