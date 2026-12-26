@@ -1,5 +1,5 @@
-6.67.9
+6.67.10
 
-Candidata local: cabeçalho mobile compacto com identidade e conta na mesma faixa, título completo e liga ativa preservada no menu. Base publicada v6.67.8; sem alteração de dados ou regras.
+Candidata local: nome dinâmico da liga ativa restaurado no cabeçalho compacto, abaixo da versão, com perfil na mesma faixa. Base publicada v6.67.9; sem alteração de dados ou regras.
 
-- Escopo: [nota da candidata](docs/releases/v6.67.9-cabecalho-mobile-compacto.md)
+- Escopo: [nota da candidata](docs/releases/v6.67.10-liga-no-cabecalho.md)

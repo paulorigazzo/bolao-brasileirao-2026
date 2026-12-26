@@ -4,7 +4,7 @@ Este é o roadmap oficial e a fonte única para status e prioridade do produto. 
 
 ## Referência atual
 
-- Versão funcional: `v6.67.9` — Candidata local: cabeçalho mobile compacto com identidade e conta na mesma faixa, título completo e liga ativa preservada no menu. Base publicada v6.67.8; sem alteração de dados ou regras. [Escopo e validação](docs/releases/v6.67.9-cabecalho-mobile-compacto.md).
+- Versão funcional: `v6.67.10` — Candidata local: nome dinâmico da liga ativa restaurado no cabeçalho compacto, abaixo da versão, com perfil na mesma faixa. Base publicada v6.67.9; sem alteração de dados ou regras. [Escopo e validação](docs/releases/v6.67.10-liga-no-cabecalho.md).
 - ✅ Endereço permanente concluído: produção em `bolaorigazzo`, mesmo ID e banco; descartável renomeado/desativado. Sem obrigação de manter o endereço de 2026. [Operação](docs/releases/v6.65.1-endereco-permanente.md#fase-5--operações-autorizadas-e-evidências-remotas).
 - ✅ Temporada 2027 inicializada com apenas Standard, único administrador e limite 30. Login, solicitação pendente, aprovação e acesso de participante comum conferidos; cadastros abertos por decisão do responsável. [Estado operacional](docs/process/ROTEIRO_CORTE_2027.md#consolidação-operacional--08122026).
 - ✅ Integração esportiva anual: isolamento publicado na v6.64.0, PR #300. [Evidências](docs/releases/v6.64.0-isolamento-anual-servidor.md).
